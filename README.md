@@ -5,7 +5,7 @@ Catálogo estático (Astro + TypeScript) de juegos de navegador. Cada portada, t
 Node probado: **24.10.0** (`.nvmrc`). Requiere Node ≥ 22.12.
 
 ```bash
-npm install
+npm ci
 npm run build      # valida datos + astro check + compilación estática en dist/
 npm run preview    # sirve dist/ en http://127.0.0.1:4321
 ```
@@ -18,6 +18,19 @@ npm run preview    # sirve dist/ en http://127.0.0.1:4321
 | `npm test` | Pruebas unitarias (Vitest) |
 | `npm run test:e2e` | Compila y ejecuta Playwright contra el preview (`npx playwright install chromium` la primera vez) |
 | `npm start` | build + preview |
+
+## Publicación
+
+URL de producción: https://xyzgamesonline.com (sitio servido desde `/`).
+GitHub Pages usa **GitHub Actions** como fuente. El workflow
+`.github/workflows/deploy.yml` publica `dist/` con cada push a `main` y permite
+ejecución manual. Usa Node de `.nvmrc`, `npm ci`, validación del catálogo,
+pruebas unitarias y compilación. `npm run check:links` se ejecuta por separado:
+la disponibilidad de proveedores externos no bloquea la publicación.
+
+El dominio personalizado se configura en Settings → Pages del repositorio.
+Con Actions no hace falta un archivo `CNAME`. Mantener el TXT de verificación
+de la cuenta en IONOS y los registros de correo al modificar el DNS web.
 
 ## Datos
 - `catalogo-ps2.json` — inventario principal (copia literal del original).

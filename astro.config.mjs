@@ -2,7 +2,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'http://127.0.0.1:4321',
+  site: 'https://xyzgamesonline.com',
+  base: '/',
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
