@@ -1,0 +1,51 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { t, type Locale } from '../../../i18n/ui.ts';
+import { alternates, gamesById } from '../../../lib/data.ts';
+import { guides, type Guide } from '../../../lib/editorial.ts';
+import { breadcrumbLd, type Crumb } from '../../../lib/seo.ts';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { locale: guide.locale, slug: guide.slug }, props: { guide } }));
+}
+const locale = Astro.params.locale as Locale;
+const { guide } = Astro.props as { guide: Guide };
+const { Content, meta } = guide;
+const path = `/${locale}/guias/${guide.slug}/`;
+const day = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
+const crumbs: Crumb[] = [
+  { name: t(locale, 'breadcrumb.home'), path: `/${locale}/` },
+  { name: t(locale, 'guides.title'), path: `/${locale}/guias/` },
+  { name: meta.title },
+];
+const others = guides.filter((g) => g.locale === locale && g.slug !== guide.slug);
+const examples = meta.games.map((id) => gamesById.get(id)!).filter(Boolean);
+---
+<Base locale={locale} title={meta.title} description={meta.description} path={path} alternates={alternates(`guide:${guide.slug}`)} ogType="article" jsonLd={[breadcrumbLd(crumbs, path)]} nav="guides" ads="guide">
+  <Breadcrumbs locale={locale} items={crumbs} />
+  <article class="prose guide">
+    <h1 class="page-title">{meta.title}</h1>
+    <p class="intro">{meta.description}</p>
+    <Content />
+    <p class="note">{t(locale, 'detail.reviewed', { date: day.format(new Date(`${meta.reviewedAt}T00:00:00Z`)) })}</p>
+  </article>
+  {examples.length > 0 && (
+    <section aria-labelledby="examples-h">
+      <h2 class="section-title" id="examples-h">Fichas citadas</h2>
+      <ul class="related-list">{examples.map((g) => <li><a href={`/${locale}/juego/${g.slug}/`}>{g.title}</a></li>)}</ul>
+    </section>
+  )}
+  <section aria-labelledby="sources-h">
+    <h2 class="section-title" id="sources-h">{t(locale, 'detail.sources')}</h2>
+    <ol class="sources">
+      {meta.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> <span class="note">({t(locale, 'detail.accessed', { date: day.format(new Date(`${s.accessed}T00:00:00Z`)) })})</span></li>)}
+    </ol>
+  </section>
+  {others.length > 0 && (
+    <section aria-labelledby="more-h">
+      <h2 class="section-title" id="more-h">{t(locale, 'guides.title')}</h2>
+      <ul class="related-list">{others.map((g) => <li><a href={`/${locale}/guias/${g.slug}/`}>{g.meta.title}</a></li>)}</ul>
+    </section>
+  )}
+</Base>

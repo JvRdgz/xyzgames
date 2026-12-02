@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import NewsList from '../../../components/NewsList.astro';
+import { LOCALES, t, type Locale } from '../../../i18n/ui.ts';
+import { changelog, games, alternates } from '../../../lib/data.ts';
+import { addedAfterInitial, sortedNews } from '../../../lib/news.ts';
+import { breadcrumbLd, type Crumb } from '../../../lib/seo.ts';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+const path = `/${locale}/novedades/`;
+const entries = sortedNews(changelog);
+const added = addedAfterInitial(changelog);
+const initialCount = games.length - added.length;
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
+const crumbs: Crumb[] = [{ name: t(locale, 'breadcrumb.home'), path: `/${locale}/` }, { name: t(locale, 'nav.news') }];
+---
+<Base locale={locale} title={t(locale, 'news.title')} description={t(locale, 'news.metaDescription')} path={path} alternates={alternates('news')} jsonLd={[breadcrumbLd(crumbs, path)]} nav="news">
+  <Breadcrumbs locale={locale} items={crumbs} />
+  <h1 class="page-title">{t(locale, 'news.h1')}</h1>
+  <p class="intro topic-intro">{t(locale, 'news.intro')}</p>
+  <p><a href="/es/novedades/rss.xml" hreflang="es" type="application/rss+xml">{t(locale, 'news.rss')}</a></p>
+
+  <section aria-labelledby="log-h">
+    <h2 class="section-title" id="log-h">{t(locale, 'news.log')}</h2>
+    <NewsList locale={locale} entries={entries} />
+    <p class="news-initial"><time datetime={changelog.initialCatalog.date}>{fmt.format(new Date(`${changelog.initialCatalog.date}T00:00:00Z`))}</time> · {t(locale, 'news.initial', { n: initialCount })}</p>
+  </section>
+
+  <section aria-labelledby="added-h">
+    <h2 class="section-title" id="added-h">{t(locale, 'news.futureTitle')}</h2>
+    {added.length ? <NewsList locale={locale} entries={added} /> : <p class="empty-state">{t(locale, 'news.futureEmpty')}</p>}
+  </section>
+</Base>

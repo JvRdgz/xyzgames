@@ -1,0 +1,11 @@
+---
+import { t, type Locale } from '../i18n/ui.ts';
+import type { Crumb } from '../lib/seo.ts';
+interface Props { locale: Locale; items: Crumb[] }
+const { locale, items } = Astro.props;
+---
+<nav class="breadcrumb" aria-label={t(locale, 'detail.breadcrumb')}>
+  <ol>
+    {items.map((c, i) => (i === items.length - 1 || !c.path ? <li aria-current="page">{c.name}</li> : <li><a href={c.path} id={c.id}>{c.name}</a></li>))}
+  </ol>
+</nav>

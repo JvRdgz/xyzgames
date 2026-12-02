@@ -1,0 +1,19 @@
+---
+import TopicPage from '../../../../../components/TopicPage.astro';
+import { LOCALES, type Locale } from '../../../../../i18n/ui.ts';
+import { games, PAGE_SIZE } from '../../../../../lib/data.ts';
+import { genreTopics, topicGames, type Topic } from '../../../../../lib/taxonomy.ts';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) =>
+    genreTopics(games).published.flatMap((topic) => {
+      const pages = Math.ceil(topicGames(games, topic).length / PAGE_SIZE);
+      return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => ({ params: { locale, slug: topic.slug, page: String(i + 2) }, props: { topic } }));
+    }),
+  );
+}
+const locale = Astro.params.locale as Locale;
+const { topic } = Astro.props as { topic: Topic };
+const page = Number(Astro.params.page);
+---
+<TopicPage locale={locale} topic={topic} page={page} />

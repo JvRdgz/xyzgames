@@ -1,0 +1,776 @@
+{
+  "description": "Manifiesto de imágenes por ID estable de juego. Solo se integran assets descargados al repositorio con licencia o permiso documentado. Sin entrada \"integrated\" la tarjeta usa la composición tipográfica local.",
+  "checkedAt": "2026-12-02",
+  "schema": {
+    "integrated": "{ status: \"integrated\", file (ruta bajo src/assets/games/), kind (cover | screenshot), represents (juego/edición exacta, p. ej. \"Portada PAL de la edición PS2\"), historicCover (true si es la portada de la plataforma original y no de la versión web), source (URL de la página de origen), holder (titular/atribución), license (nombre de la licencia o permiso), licenseUrl, width, height, obtainedAt (AAAA-MM-DD), fit (contain para cajas verticales | cover para capturas horizontales) }",
+    "pending": "{ status: \"pending\", reason (clave de reasons) }"
+  },
+  "reasons": {
+    "commercial-no-license": "Portadas y capturas con derechos del editor. En la revisión no se encontró licencia libre (Wikimedia Commons no aloja portadas comerciales) ni un kit de prensa público con condiciones de uso; los portales de prensa de Sony, Capcom y EA requieren registro y no publican permisos. Una URL pública o el uso en Wikipedia bajo «uso legítimo» no acredita permiso para este sitio.",
+    "tetris-terms": "Los términos de tetris.com (actualizados el 1 de mayo de 2025) limitan el uso del material del sitio a uso personal no comercial y prohíben reproducirlo o mostrarlo públicamente sin permiso escrito; los Tetriminos y logotipos son marcas de Tetris Holding.",
+    "mojang-guidelines-unread": "Las directrices de uso de Minecraft (minecraft.net/usage-guidelines) no pudieron consultarse en la revisión (tiempo de espera agotado). No se integra ninguna captura hasta leer y registrar sus condiciones.",
+    "no-candidate": "La búsqueda en Wikimedia Commons no devolvió ningún archivo de logotipo para este título, y no se ha encontrado una política del titular que permita usar su portada o capturas en un sitio de terceros.",
+    "no-specific-pd-logo": "Commons tiene archivos relacionados, pero ninguno es el logotipo de este juego concreto marcado como dominio público (PD-textlogo): son de otra entrega, de la saga, de una remasterización, o tienen derechos reservados. No se ha encontrado una política del titular que permita usar su portada o capturas.",
+    "provenance-doubt": "Había un logotipo marcado como PD-textlogo en Commons, pero se retiró porque su originalidad o su procedencia no se pudieron acreditar con evidencia suficiente."
+  },
+  "images": {
+    "g001": {
+      "status": "integrated",
+      "title": "Grand Theft Auto: San Andreas",
+      "file": "src/assets/games/g001-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Grand Theft Auto: San Andreas (juego de 2004)",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AGrand_Theft_Auto_San_Andreas_logo.svg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Grand_Theft_Auto_San_Andreas_logo.svg",
+      "holder": "Rockstar Games",
+      "author": "Rockstar Games",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Rockstar Games",
+      "width": 1198,
+      "height": 1068,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g002": {
+      "status": "pending",
+      "title": "Need for Speed: Most Wanted (2005)",
+      "reason": "no-candidate",
+      "detail": "Commons no devolvió ningún logotipo de Need for Speed: Most Wanted (2005); los resultados son de otras entregas. Falta: logotipo o portada del juego de 2005 con condiciones de uso publicadas por Electronic Arts."
+    },
+    "g003": {
+      "status": "integrated",
+      "title": "Need for Speed: Underground 2",
+      "file": "src/assets/games/g003-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Need for Speed: Underground 2",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3ANFSU2.svg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/48/NFSU2.svg",
+      "holder": "Electronic Arts",
+      "author": "Electronic Arts",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Electronic Arts",
+      "width": 1094,
+      "height": 396,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g004": {
+      "status": "integrated",
+      "title": "Need for Speed: Carbon",
+      "file": "src/assets/games/g004-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Need for Speed: Carbon (versión simplificada)",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3ALogo_Need_for_Speed_Carbon_simple.svg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Logo_Need_for_Speed_Carbon_simple.svg",
+      "holder": "Electronic Arts",
+      "author": "Electronic Arts",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Electronic Arts",
+      "width": 1188,
+      "height": 214,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g005": {
+      "status": "pending",
+      "title": "God Of War",
+      "reason": "no-specific-pd-logo",
+      "detail": "El único candidato (File:God of War Logo.png) es el logotipo de la saga en la categoría general; no se puede verificar que sea el del juego de 2005. Falta: logotipo del God of War de 2005 o permiso de Sony Interactive Entertainment."
+    },
+    "g006": {
+      "status": "pending",
+      "title": "Resident Evil 4",
+      "reason": "provenance-doubt",
+      "detail": "Retirado en la revisión de despliegue: el «4» metálico con sombreado tridimensional puede superar el umbral de originalidad que Commons presupone (PD-textlogo), y el archivo procede del recurso de la tienda Steam de la edición de 2014. Sin evidencia suficiente, vuelve la portada tipográfica. Archivo retirado: https://commons.wikimedia.org/wiki/File%3ARE4_Logo_Steam.png"
+    },
+    "g007": {
+      "status": "integrated",
+      "title": "GTA Vice City",
+      "file": "src/assets/games/g007-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Grand Theft Auto: Vice City",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AGrand_Theft_Auto_Vice_City_logo.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Grand_Theft_Auto_Vice_City_logo.png",
+      "holder": "Rockstar Games",
+      "author": "",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Rockstar Games",
+      "width": 662,
+      "height": 735,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g008": {
+      "status": "pending",
+      "title": "Gran Turismo 3: A-Spec",
+      "reason": "no-specific-pd-logo",
+      "detail": "Solo aparece el logotipo de la saga Gran Turismo (File:Gran Turismo stylised series logo (black).svg), no el de Gran Turismo 3: A-Spec."
+    },
+    "g009": {
+      "status": "integrated",
+      "title": "Gran Turismo 4",
+      "file": "src/assets/games/g009-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Gran Turismo 4",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AGran_Turismo_4_Logo.svg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Gran_Turismo_4_Logo.svg",
+      "holder": "Sony Interactive Entertainment",
+      "author": "Sony Computer Entertainment",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Sony Interactive Entertainment",
+      "width": 1170,
+      "height": 676,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "light"
+    },
+    "g010": {
+      "status": "pending",
+      "title": "Final Fantasy X",
+      "reason": "no-specific-pd-logo",
+      "detail": "File:Final Fantasy X wordmark.png es PD-textlogo en Commons, pero la Material Usage Policy de Square Enix (11 jul 2024) declara que «Use of our logos is not permitted at all» y deja FINAL FANTASY a criterio de Square Enix Japón. Excluido por prudencia hasta tener un permiso explícito."
+    },
+    "g011": {
+      "status": "pending",
+      "title": "Tekken 5",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 1 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g012": {
+      "status": "integrated",
+      "title": "Dragon Ball Z: Budokai Tenkaichi 3",
+      "file": "src/assets/games/g012-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Dragon Ball Z: Budokai Tenkaichi 3 (2007)",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3ADragon_Ball_Z_-_Budokai_Tenkaichi_3_logo.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Dragon_Ball_Z_-_Budokai_Tenkaichi_3_logo.png",
+      "holder": "Bandai Namco Entertainment",
+      "author": "Atari / Namco",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Bandai Namco Entertainment",
+      "width": 568,
+      "height": 392,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "light"
+    },
+    "g013": {
+      "status": "pending",
+      "title": "Burnout 3: Takedown",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g014": {
+      "status": "integrated",
+      "title": "Shadow Of The Colossus",
+      "file": "src/assets/games/g014-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Shadow of the Colossus",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AShadow_of_the_Colossus_logo.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Shadow_of_the_Colossus_logo.png",
+      "holder": "Sony Interactive Entertainment",
+      "author": "Team Ico",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca de Sony Interactive Entertainment",
+      "width": 999,
+      "height": 342,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "light"
+    },
+    "g015": {
+      "status": "pending",
+      "title": "Kingdom Hearts",
+      "reason": "no-specific-pd-logo",
+      "detail": "Logotipos PD-textlogo disponibles, pero Square Enix declara que no permite el uso de sus logotipos y deja KINGDOM HEARTS a criterio de Square Enix Japón. Excluido por prudencia."
+    },
+    "g016": {
+      "status": "pending",
+      "title": "Kingdom Hearts II",
+      "reason": "no-specific-pd-logo",
+      "detail": "Igual que Kingdom Hearts: candidato PD-textlogo disponible (File:Kingdom Hearts 2 logo.svg), excluido por la política de Square Enix sobre logotipos."
+    },
+    "g017": {
+      "status": "integrated",
+      "title": "Need for Speed: Underground",
+      "file": "src/assets/games/g017-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Need for Speed: Underground",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3ANFSU.svg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fd/NFSU.svg",
+      "holder": "Electronic Arts",
+      "author": "Electronic Arts",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Electronic Arts",
+      "width": 1200,
+      "height": 343,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g018": {
+      "status": "pending",
+      "title": "Battle Stadium D.O.N",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g019": {
+      "status": "pending",
+      "title": "BLACK",
+      "reason": "no-specific-pd-logo",
+      "detail": "Los candidatos son de otras obras (Black Flag, Black Eyed Peas, CloudBees). No hay logotipo del juego BLACK (Criterion/EA, 2006)."
+    },
+    "g020": {
+      "status": "integrated",
+      "title": "Canis Canem Edit (Bully)",
+      "file": "src/assets/games/g020-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo con el título «Bully» (en Europa se publicó como Canis Canem Edit)",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3ABully-Logo.svg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/Bully-Logo.svg",
+      "holder": "Rockstar Games",
+      "author": "Rockstar Games",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Rockstar Games",
+      "width": 1200,
+      "height": 272,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g021": {
+      "status": "pending",
+      "title": "Crash Nitro Kart",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g022": {
+      "status": "pending",
+      "title": "Def Jam: Fight for NY",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g023": {
+      "status": "pending",
+      "title": "Devil May Cry 3: Dante's Awakening",
+      "reason": "no-specific-pd-logo",
+      "detail": "Solo el logotipo de la saga Devil May Cry, no el de Devil May Cry 3: Dante's Awakening."
+    },
+    "g024": {
+      "status": "pending",
+      "title": "Downhill Domination",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g025": {
+      "status": "pending",
+      "title": "Dragon Ball Z: Budokai",
+      "reason": "no-specific-pd-logo",
+      "detail": "El único candidato es el logotipo de Budokai Tenkaichi 3, otro juego."
+    },
+    "g026": {
+      "status": "pending",
+      "title": "Dragon Ball Z: Budokai 2",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 1 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g027": {
+      "status": "pending",
+      "title": "Dragon Ball Z: Budokai 3",
+      "reason": "no-specific-pd-logo",
+      "detail": "El único candidato es el logotipo de Budokai Tenkaichi 3, otro juego."
+    },
+    "g028": {
+      "status": "pending",
+      "title": "Dragon Ball Z: Budokai Tenkaichi",
+      "reason": "no-specific-pd-logo",
+      "detail": "El único candidato es el logotipo de Budokai Tenkaichi 3, otro juego."
+    },
+    "g029": {
+      "status": "pending",
+      "title": "Dragon Ball Z: Budokai Tenkaichi 2",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 1 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g030": {
+      "status": "integrated",
+      "title": "DRIV3R",
+      "file": "src/assets/games/g030-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de DRIV3R (Driver 3, 2004)",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3ALogo_Driv3r.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Logo_Driv3r.png",
+      "holder": "Ubisoft",
+      "author": "Reflections / Atari",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Ubisoft",
+      "width": 753,
+      "height": 370,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g031": {
+      "status": "pending",
+      "title": "Enter The Matrix",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g032": {
+      "status": "integrated",
+      "title": "FIFA 10",
+      "file": "src/assets/games/g032-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de FIFA 10",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AFIFA_10_logo.svg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/FIFA_10_logo.svg",
+      "holder": "Electronic Arts",
+      "author": "Electronic Arts",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Electronic Arts",
+      "width": 1165,
+      "height": 301,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "light"
+    },
+    "g033": {
+      "status": "pending",
+      "title": "FIFA 11",
+      "reason": "provenance-doubt",
+      "detail": "Retirado en la revisión de despliegue: además del texto, el archivo incluye la insignia circular de EA SPORTS, más elaborada que un texto, y procede de SteamGridDB (subida de un usuario). La clasificación PD-textlogo del archivo entero no está acreditada para esa insignia. Archivo retirado: https://commons.wikimedia.org/wiki/File%3AFIFA_11_logo_official_(SGDB_13615).png"
+    },
+    "g034": {
+      "status": "integrated",
+      "title": "FIFA 13",
+      "file": "src/assets/games/g034-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo oficial de FIFA 13 (2012)",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AFIFA_13_(2012)_logo_official_(SGDB_76787).png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/FIFA_13_%282012%29_logo_official_%28SGDB_76787%29.png",
+      "holder": "Electronic Arts",
+      "author": "",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Electronic Arts",
+      "width": 405,
+      "height": 100,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g035": {
+      "status": "integrated",
+      "title": "FIFA 14",
+      "file": "src/assets/games/g035-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de FIFA 14",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AFIFA_14_logo_flat_black-red.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/FIFA_14_logo_flat_black-red.png",
+      "holder": "Electronic Arts",
+      "author": "EA Sports",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Electronic Arts",
+      "width": 600,
+      "height": 166,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "light"
+    },
+    "g036": {
+      "status": "pending",
+      "title": "FIFA Street",
+      "reason": "no-specific-pd-logo",
+      "detail": "Los candidatos son de FIFA Street 2, FIFA Street 3 y FIFA Street (2012), no del FIFA Street de 2005."
+    },
+    "g037": {
+      "status": "integrated",
+      "title": "FIFA Street 2",
+      "file": "src/assets/games/g037-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de FIFA Street 2 (versión monocroma)",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AFifa-street-2-mono-logo.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Fifa-street-2-mono-logo.png",
+      "holder": "Electronic Arts",
+      "author": "EA Sports",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca de Electronic Arts",
+      "width": 1200,
+      "height": 465,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g038": {
+      "status": "pending",
+      "title": "Formula One 06",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 3 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g039": {
+      "status": "pending",
+      "title": "Hitman: Blood Money",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g040": {
+      "status": "pending",
+      "title": "Jak and Daxter: The Lost Frontier",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 1 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g041": {
+      "status": "pending",
+      "title": "Jet Li: Rise to Honor",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g042": {
+      "status": "pending",
+      "title": "Killzone",
+      "reason": "no-specific-pd-logo",
+      "detail": "File:KILLZONE.svg es el logotipo de la saga (descrito como serie de PS3), no del Killzone de PS2."
+    },
+    "g043": {
+      "status": "pending",
+      "title": "Madden NFL 08",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g044": {
+      "status": "pending",
+      "title": "Marvel vs. Capcom 2",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 1 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g045": {
+      "status": "pending",
+      "title": "Midnight Club 3: DUB Edition",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g046": {
+      "status": "integrated",
+      "title": "Mortal Kombat: Shaolin Monks",
+      "file": "src/assets/games/g046-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Mortal Kombat: Shaolin Monks",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AMksmlogo.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Mksmlogo.png",
+      "holder": "Warner Bros. Games",
+      "author": "Midway Games",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Warner Bros. Games",
+      "width": 587,
+      "height": 121,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "light"
+    },
+    "g047": {
+      "status": "pending",
+      "title": "Naruto Shippuden: Ultimate Ninja 5",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g048": {
+      "status": "pending",
+      "title": "NBA Street V3",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g049": {
+      "status": "pending",
+      "title": "Need for Speed: Hot Pursuit 2",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 1 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g050": {
+      "status": "pending",
+      "title": "NFL Street",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g051": {
+      "status": "pending",
+      "title": "NFL Street 2",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g052": {
+      "status": "pending",
+      "title": "PES 6",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 7 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g053": {
+      "status": "pending",
+      "title": "Prince Of Persia: The Sands Of Time",
+      "reason": "no-specific-pd-logo",
+      "detail": "File:Prince of Persia - The sands of time.svg es el logotipo de la película de 2010, no del juego de 2003."
+    },
+    "g054": {
+      "status": "pending",
+      "title": "Pro Evolution Soccer 2012",
+      "reason": "provenance-doubt",
+      "detail": "Retirado en la revisión de despliegue: la cadena de procedencia en Commons enlaza la web de PES 2013 aunque la imagen es el logotipo de PES 2012; no se ha podido verificar el origen. Archivo retirado: https://commons.wikimedia.org/wiki/File%3APes_2012_logo.PNG"
+    },
+    "g055": {
+      "status": "integrated",
+      "title": "Pro Evolution Soccer 2014",
+      "file": "src/assets/games/g055-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo oficial de Pro Evolution Soccer 2014",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3APes2014-logo-official.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Pes2014-logo-official.png",
+      "holder": "Konami",
+      "author": "Konami",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Konami",
+      "width": 902,
+      "height": 293,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "light"
+    },
+    "g056": {
+      "status": "pending",
+      "title": "Ratchet & Clank: Size Matters",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 1 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g057": {
+      "status": "integrated",
+      "title": "Resident Evil: Code Veronica",
+      "file": "src/assets/games/g057-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Resident Evil Code: Veronica",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AResident_Evil_Code_Veronica_logo.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Resident_Evil_Code_Veronica_logo.png",
+      "holder": "Capcom",
+      "author": "Capcom",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Capcom",
+      "width": 406,
+      "height": 133,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g058": {
+      "status": "integrated",
+      "title": "Resident Evil: Outbreak",
+      "file": "src/assets/games/g058-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo europeo de Resident Evil: Outbreak",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AResident_Evil_Outbreak_european_logo.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Resident_Evil_Outbreak_european_logo.png",
+      "holder": "Capcom",
+      "author": "Capcom",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Capcom",
+      "width": 1118,
+      "height": 336,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "light"
+    },
+    "g059": {
+      "status": "pending",
+      "title": "Spider-Man 2",
+      "reason": "no-specific-pd-logo",
+      "detail": "Los candidatos son de la película Spider-Man 2 o de Marvel's Spider-Man 2 (2025), no del juego de 2004."
+    },
+    "g060": {
+      "status": "pending",
+      "title": "Spyro: Enter the Dragonfly",
+      "reason": "no-specific-pd-logo",
+      "detail": "Solo el logotipo general de Spyro the Dragon, no el de Spyro: Enter the Dragonfly."
+    },
+    "g061": {
+      "status": "pending",
+      "title": "SSX 3",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 1 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g062": {
+      "status": "pending",
+      "title": "Star Wars: Battlefront 2",
+      "reason": "no-specific-pd-logo",
+      "detail": "El candidato es el logotipo de Star Wars Battlefront II (2017), otro juego distinto del Battlefront 2 de 2005."
+    },
+    "g063": {
+      "status": "pending",
+      "title": "Street Fighter Anniversary Collection",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g064": {
+      "status": "pending",
+      "title": "Street Fighter III: 3rd Strike",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g065": {
+      "status": "pending",
+      "title": "Tekken 4",
+      "reason": "no-specific-pd-logo",
+      "detail": "El candidato es el logotipo de Tekken 8, no el de Tekken 4."
+    },
+    "g066": {
+      "status": "pending",
+      "title": "The Lord Of The Rings: The Return Of The King",
+      "reason": "no-specific-pd-logo",
+      "detail": "Los logotipos de The Return of the King en Commons son los de la película; no hay uno identificado como del videojuego de EA."
+    },
+    "g067": {
+      "status": "pending",
+      "title": "The Warriors",
+      "reason": "no-specific-pd-logo",
+      "detail": "El candidato es el logotipo de la película The Warriors (1979), no del juego de Rockstar."
+    },
+    "g068": {
+      "status": "pending",
+      "title": "Tom Clancy's Splinter Cell: Chaos Theory",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g069": {
+      "status": "pending",
+      "title": "Tony Hawk's American Wasteland",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 1 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g070": {
+      "status": "integrated",
+      "title": "Tony Hawk's Pro Skater 3",
+      "file": "src/assets/games/g070-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Tony Hawk's Pro Skater 3 (2001)",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3ATony_Hawk's_Pro_Skater_3_-_logo.png",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/Tony_Hawk%27s_Pro_Skater_3_-_logo.png",
+      "holder": "Activision",
+      "author": "",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Activision",
+      "width": 2050,
+      "height": 765,
+      "obtainedAt": "2026-12-02",
+      "fit": "contain",
+      "panel": "dark"
+    },
+    "g071": {
+      "status": "pending",
+      "title": "Tony Hawk's Underground 2",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 4 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g072": {
+      "status": "pending",
+      "title": "True Crime: New York City",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g073": {
+      "status": "pending",
+      "title": "UFC Throwdown",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g074": {
+      "status": "pending",
+      "title": "Vexx",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g075": {
+      "status": "pending",
+      "title": "Virtua Tennis 2",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g076": {
+      "status": "pending",
+      "title": "WWE SmackDown vs. Raw 2010",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g077": {
+      "status": "pending",
+      "title": "WWE SmackDown vs. Raw 2011",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g078": {
+      "status": "pending",
+      "title": "WWE SmackDown! Here Comes the Pain",
+      "reason": "no-candidate",
+      "detail": "Commons: 0 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g079": {
+      "status": "pending",
+      "title": "WWE SmackDown! vs. Raw",
+      "reason": "no-specific-pd-logo",
+      "detail": "Los candidatos son logotipos actuales de WWE 2K, no de WWE SmackDown! vs. Raw."
+    },
+    "g080": {
+      "status": "pending",
+      "title": "Call of Duty 4: Modern Warfare",
+      "reason": "no-specific-pd-logo",
+      "detail": "Commons: 3 archivos revisados el 2026-12-02; ninguno es un logotipo de este juego concreto marcado como PD-textlogo."
+    },
+    "g081": {
+      "status": "pending",
+      "title": "Tetris",
+      "reason": "tetris-terms",
+      "detail": "File:Tetris logo 2019.svg es PD-textlogo en Commons, pero los términos de tetris.com (1 may 2025) indican que sus marcas no pueden usarse sin permiso escrito previo. Excluido."
+    },
+    "g082": {
+      "status": "pending",
+      "title": "Minecraft Classic",
+      "reason": "mojang-guidelines-unread",
+      "detail": "Solo el logotipo general de Minecraft (franquicia), no el de Minecraft Classic. Las directrices de uso de minecraft.net no pudieron consultarse (tiempo de espera agotado en tres intentos el 2 dic 2026)."
+    }
+  }
+}

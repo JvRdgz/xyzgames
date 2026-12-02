@@ -15,6 +15,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # AdSense loader mode baked into the build: "auto" (default) or "off".
+      # Emergency switch-off without code changes: set the repository variable
+      # ADSENSE_MODE=off (Settings → Secrets and variables → Actions → Variables)
+      # and re-run this workflow. See src/config/ads.ts.
+      PUBLIC_ADSENSE_MODE: ${{ vars.ADSENSE_MODE || 'auto' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -31,6 +37,8 @@ jobs:
         run: npm test
       - name: Build static site
         run: npm run build
+      - name: Crawl build (links, canonical, hreflang, sitemap)
+        run: npm run check:dist
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact

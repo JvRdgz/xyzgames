@@ -1,0 +1,8 @@
+---
+/** Visible, screen-reader-readable note of the target language of a link, e.g. "(en español)". */
+import { t, type Locale } from '../i18n/ui.ts';
+import { languageName } from '../lib/editorial-links.ts';
+interface Props { reader: Locale; target: Locale }
+const { reader, target } = Astro.props;
+---
+{reader !== target && <span class="lang-note">({t(reader, 'lang.in', { language: languageName(reader, target) })})</span>}

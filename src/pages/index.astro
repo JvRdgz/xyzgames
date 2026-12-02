@@ -1,18 +1,27 @@
 ---
-import { LOCALES, LOCALE_NAMES, HTML_LANG } from '../i18n/ui.ts';
-const site = Astro.site!;
+/**
+ * Root: language selector, also the x-default of the home cluster.
+ * Static hosting cannot send an HTTP redirect by language, so this page is a
+ * real HTML page with links to every locale (crawlable, works without JS).
+ * For people, a small script picks saved preference → browser language →
+ * Spanish and replaces the location; it does not pretend to be a 301.
+ */
+import { LOCALES, LOCALE_NAMES, HTML_LANG, t } from '../i18n/ui.ts';
+import { absolute, serializeJsonLd, websiteLd } from '../lib/seo.ts';
 ---
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>XYZ Games</title>
-    <link rel="canonical" href={new URL('/es/', site).toString()} />
-    {LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={new URL(`/${l}/`, site).toString()} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL('/es/', site).toString()} />
+    <title>{t('es', 'root.title')}</title>
+    <meta name="description" content={t('es', 'root.description')} />
+    <link rel="canonical" href={absolute('/')} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={absolute(`/${l}/`)} />)}
+    <link rel="alternate" hreflang="x-default" href={absolute('/')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#10151D" />
+    <script type="application/ld+json" set:html={serializeJsonLd({ ...websiteLd('es', t('es', 'root.description')), url: absolute('/'), inLanguage: [...LOCALES] })} />
     <script is:inline>
       // Saved preference → browser language → Spanish. Query string is preserved.
       (function () {
@@ -26,11 +35,14 @@ const site = Astro.site!;
         location.replace('/' + (l || 'es') + '/' + location.search + location.hash);
       })();
     </script>
-    <style>body{margin:0;background:#10151d;color:#f1f4f8;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#c6f36a;display:inline-block;padding:10px}</style>
+    <style>body{margin:0;background:#10151d;color:#f1f4f8;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}h1{font-size:22px}a{color:#c6f36a;display:inline-block;padding:10px;min-height:44px}</style>
   </head>
   <body>
-    <nav aria-label="Idioma / Language">
-      {LOCALES.map((l) => <a href={`/${l}/`} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]}>{LOCALE_NAMES[l]}</a>)}
-    </nav>
+    <main>
+      <h1>XYZ Games</h1>
+      <nav aria-label="Idioma / Language">
+        {LOCALES.map((l) => <a href={`/${l}/`} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]}>{LOCALE_NAMES[l]}</a>)}
+      </nav>
+    </main>
   </body>
 </html>

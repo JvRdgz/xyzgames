@@ -1,0 +1,23 @@
+---
+/** Catalogue entry (/{locale}/) and its static pagination (/{locale}/pagina/{n}/). */
+import Base from '../layouts/Base.astro';
+import Catalog from './Catalog.astro';
+import { t, type Locale } from '../i18n/ui.ts';
+import { games, PAGE_SIZE, alternates } from '../lib/data.ts';
+import { collectionLd, websiteLd } from '../lib/seo.ts';
+
+interface Props { locale: Locale; page: number }
+const { locale, page } = Astro.props;
+const total = Math.ceil(games.length / PAGE_SIZE);
+const path = page === 1 ? `/${locale}/` : `/${locale}/pagina/${page}/`;
+const title = page === 1 ? t(locale, 'home.title') : t(locale, 'home.pageTitle', { n: page, total });
+const description = page === 1 ? t(locale, 'meta.description') : t(locale, 'home.pageDescription', { n: page, total });
+const visible = games.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+const jsonLd = [
+  ...(page === 1 ? [websiteLd(locale, description)] : []),
+  collectionLd({ locale, path, name: title, description, offset: (page - 1) * PAGE_SIZE, items: visible.map((g) => ({ name: g.title, path: `/${locale}/juego/${g.slug}/` })) }),
+];
+---
+<Base locale={locale} title={title} description={description} path={path} alternates={alternates(page === 1 ? 'home' : `page:${page}`)} xDefault={page === 1 ? '/' : undefined} jsonLd={jsonLd} nav="games">
+  <Catalog locale={locale} page={page} />
+</Base>

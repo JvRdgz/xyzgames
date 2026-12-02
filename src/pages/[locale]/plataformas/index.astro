@@ -1,0 +1,10 @@
+---
+import TopicIndex from '../../../components/TopicIndex.astro';
+import { LOCALES, type Locale } from '../../../i18n/ui.ts';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+---
+<TopicIndex locale={locale} kind="platform" />

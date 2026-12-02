@@ -1,0 +1,41 @@
+---
+/**
+ * News entries. Editorial events link to the language where the content really
+ * exists (current locale first, then the explicit fallback order) and say so
+ * visibly when it differs from the page language.
+ */
+import { gamesById } from '../lib/data.ts';
+import { fichaLocales, guides } from '../lib/editorial.ts';
+import { resolveContentLocale } from '../lib/editorial-links.ts';
+import type { NewsEntry } from '../lib/news.ts';
+import LangNote from './LangNote.astro';
+import { esc } from '../lib/card-html.ts';
+import { HTML_LANG, t, type Locale, type UiKey } from '../i18n/ui.ts';
+
+interface Props { locale: Locale; entries: NewsEntry[]; compact?: boolean }
+const { locale, entries, compact = false } = Astro.props;
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+const split = (key: UiKey) => t(locale, key, { title: '\u0000' }).split('\u0000');
+
+const items = entries.map((e) => {
+  if (e.type === 'guide') {
+    const versions = guides.filter((x) => x.slug === e.guide);
+    const target = resolveContentLocale(versions.map((v) => v.locale), locale)!;
+    const g = versions.find((v) => v.locale === target)!;
+    return { e, parts: split('news.guide'), title: g.meta.title, titleLang: target, href: `/${target}/guias/${g.slug}/`, target };
+  }
+  const game = gamesById.get(e.gameId!)!;
+  // Extended pages: link where the extension exists. Other events: the game page in this locale (it exists in all).
+  const target = e.type === 'editorial' ? resolveContentLocale(fichaLocales(game.id), locale) ?? locale : locale;
+  return { e, parts: split(`news.${e.type}` as UiKey), title: game.title, titleLang: null, href: `/${target}/juego/${game.slug}/`, target };
+});
+---
+<ul class:list={['news-list', { compact }]}>
+  {items.map(({ e, parts, title, titleLang, href, target }) => (
+    <li>
+      <time datetime={e.date}>{fmt.format(new Date(`${e.date}T00:00:00Z`))}</time>
+      <a href={href} hreflang={target !== locale ? HTML_LANG[target] : undefined} set:html={esc(parts[0]) + (titleLang && titleLang !== locale ? `<span lang="${HTML_LANG[titleLang]}">${esc(title)}</span>` : esc(title)) + esc(parts[1] ?? '')} />
+      <LangNote reader={locale} target={target} />
+    </li>
+  ))}
+</ul>

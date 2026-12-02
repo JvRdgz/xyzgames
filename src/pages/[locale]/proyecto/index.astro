@@ -1,0 +1,58 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { LOCALES, t, type Locale, type UiKey } from '../../../i18n/ui.ts';
+import { alternates } from '../../../lib/data.ts';
+import { imageManifest } from '../../../lib/images.ts';
+import { games, imageAssets } from '../../../lib/data.ts';
+import { imageView } from '../../../lib/view.ts';
+import { breadcrumbLd, type Crumb } from '../../../lib/seo.ts';
+import type { IntegratedImage } from '../../../lib/image-manifest.ts';
+import { adsConfig } from '../../../lib/ads.ts';
+
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+const path = `/${locale}/proyecto/`;
+const integrated = games
+  .filter((g) => imageAssets.has(g.id))
+  .map((g) => ({ game: g, view: imageView(locale, g.title, imageAssets.get(g.id))!, rec: imageManifest.images[g.id] as IntegratedImage }));
+const pendingCount = games.length - integrated.length;
+const crumbs: Crumb[] = [{ name: t(locale, 'breadcrumb.home'), path: `/${locale}/` }, { name: t(locale, 'project.title') }];
+const levels = ['documented', 'accessible', 'playtested'] as const;
+---
+<Base locale={locale} title={t(locale, 'project.title')} description={t(locale, 'project.metaDescription')} path={path} alternates={alternates('project')} jsonLd={[breadcrumbLd(crumbs, path)]}>
+  <Breadcrumbs locale={locale} items={crumbs} />
+  <h1 class="page-title">{t(locale, 'project.h1')}</h1>
+  <div class="prose">
+    <p>{t(locale, 'project.about')}</p>
+    <p>{t(locale, 'project.data')}</p>
+
+    <h2 id="verificacion">{t(locale, 'project.verifyTitle')}</h2>
+    <p>{t(locale, 'project.verifyIntro')}</p>
+    <ol>
+      {levels.map((l) => <li><span class={`ev ev-${l}`}>{t(locale, `evidence.${l}` as UiKey)}</span></li>)}
+    </ol>
+    <p>{t(locale, 'evidence.legend')}</p>
+    <p>{t(locale, 'project.verifyRules')}</p>
+
+    <h2 id="imagenes">{t(locale, 'project.imagesTitle')}</h2>
+    {integrated.length ? (
+      <>
+        <p>{t(locale, 'project.imagesList')} {integrated.length} / {games.length}. {t(locale, 'project.imagesPending', { n: pendingCount })}</p>
+        <ul class="credits">
+          {integrated.map(({ game, view }) => <li><a href={`/${locale}/juego/${game.slug}/`}>{game.title}</a>: {view.caption} {view.creditText} <a href={view.credit.source} target="_blank" rel="noopener noreferrer">{t(locale, 'img.source')}</a></li>)}
+        </ul>
+      </>
+    ) : (
+      <p>{t(locale, 'project.imagesNone')}</p>
+    )}
+    <p>{t(locale, 'project.brandImage')}</p>
+
+    <h2 id="privacidad">{t(locale, 'project.privacyTitle')}</h2>
+    <p>{t(locale, 'project.privacy')}</p>
+    <p id="publicidad">{t(locale, adsConfig.enabled ? 'project.adsOn' : 'project.adsOff')}</p>
+    <p><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">{t(locale, 'project.adsGoogleLink')}</a></p>
+  </div>
+</Base>

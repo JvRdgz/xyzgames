@@ -4,3 +4,7 @@ dist/
 test-results/
 playwright-report/
 .DS_Store
+
+# generated image variants (npm run images:build)
+public/img/games/
+src/data/generated/

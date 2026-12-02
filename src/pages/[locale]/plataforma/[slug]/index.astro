@@ -1,0 +1,13 @@
+---
+import TopicPage from '../../../../components/TopicPage.astro';
+import { LOCALES, type Locale } from '../../../../i18n/ui.ts';
+import { games } from '../../../../lib/data.ts';
+import { platformTopics, type Topic } from '../../../../lib/taxonomy.ts';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => platformTopics(games).published.map((topic) => ({ params: { locale, slug: topic.slug }, props: { topic } })));
+}
+const locale = Astro.params.locale as Locale;
+const { topic } = Astro.props as { topic: Topic };
+---
+<TopicPage locale={locale} topic={topic} page={1} />

@@ -1,0 +1,50 @@
+---
+/** Index of genres or original platforms: published topics as pages, the rest as catalogue filters. */
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { games, alternates } from '../lib/data.ts';
+import { genreTopics, platformTopics, topicPath } from '../lib/taxonomy.ts';
+import { platformLabel } from '../lib/view.ts';
+import { breadcrumbLd, collectionLd, type Crumb } from '../lib/seo.ts';
+import { countLabel, t, type Locale, type UiKey } from '../i18n/ui.ts';
+import type { HistoricPlatform } from '../lib/catalog.ts';
+
+interface Props { locale: Locale; kind: 'genre' | 'platform' }
+const { locale, kind } = Astro.props;
+const isGenre = kind === 'genre';
+const { published, filterOnly } = isGenre ? genreTopics(games) : platformTopics(games);
+const path = `/${locale}/${isGenre ? 'generos' : 'plataformas'}/`;
+const title = t(locale, isGenre ? 'genres.title' : 'platforms.title');
+const h1 = t(locale, isGenre ? 'genres.h1' : 'platforms.h1');
+const description = t(locale, isGenre ? 'genres.metaDescription' : 'platforms.metaDescription');
+const label = (v: string) => (isGenre ? t(locale, `genre.${v}` as UiKey) : platformLabel(locale, v as HistoricPlatform));
+const crumbs: Crumb[] = [{ name: t(locale, 'breadcrumb.home'), path: `/${locale}/` }, { name: t(locale, isGenre ? 'nav.genres' : 'nav.platforms') }];
+const jsonLd = [
+  breadcrumbLd(crumbs, path),
+  collectionLd({ locale, path, name: h1, description, items: published.map((x) => ({ name: t(locale, `topic.${x.copyKey}.title` as UiKey), path: `/${locale}/${topicPath(x)}` })) }),
+];
+---
+<Base locale={locale} title={title} description={description} path={path} alternates={alternates(isGenre ? 'genres' : 'platforms')} jsonLd={jsonLd} nav={isGenre ? 'genres' : 'platforms'}>
+  <Breadcrumbs locale={locale} items={crumbs} />
+  <h1 class="page-title">{h1}</h1>
+  <p class="intro topic-intro">{t(locale, isGenre ? 'genres.intro' : 'platforms.intro')}</p>
+  <ul class="topic-cards">
+    {published.map((x) => (
+      <li class="topic-card">
+        <h2><a href={`/${locale}/${topicPath(x)}`}>{t(locale, `topic.${x.copyKey}.title` as UiKey)}</a></h2>
+        <p class="topic-count">{countLabel(locale, x.count)}</p>
+        <p>{t(locale, `topic.${x.copyKey}.description` as UiKey)}</p>
+      </li>
+    ))}
+  </ul>
+  {filterOnly.length > 0 && (
+    <section class="block" aria-labelledby="filters-h">
+      <h2 class="block-title" id="filters-h">{t(locale, isGenre ? 'genres.asFilter' : 'platforms.asFilter')}</h2>
+      <ul class="chip-list">
+        {filterOnly.map((x) => (
+          <li><a class="chip chip-ghost" href={`/${locale}/?${isGenre ? 'genero' : 'plataforma'}=${encodeURIComponent(x.value)}`}>{label(x.value)} · {x.count}</a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>

@@ -1,0 +1,32 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import { t, type Locale } from '../../../i18n/ui.ts';
+import { alternates } from '../../../lib/data.ts';
+import { guides, guidesIn } from '../../../lib/editorial.ts';
+import { breadcrumbLd, collectionLd, type Crumb } from '../../../lib/seo.ts';
+
+/** Only in locales where guides are actually written. */
+export function getStaticPaths() {
+  return [...new Set(guides.map((g) => g.locale))].map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+const list = guidesIn(locale);
+const path = `/${locale}/guias/`;
+const title = t(locale, 'guides.title');
+const description = list.map((g) => g.meta.title).join(' · ');
+const crumbs: Crumb[] = [{ name: t(locale, 'breadcrumb.home'), path: `/${locale}/` }, { name: title }];
+---
+<Base locale={locale} title={`${title}: jugar en el navegador`} description={description} path={path} alternates={alternates('guides')} jsonLd={[breadcrumbLd(crumbs, path), collectionLd({ locale, path, name: title, description, items: list.map((g) => ({ name: g.meta.title, path: `/${locale}/guias/${g.slug}/` })) })]} nav="guides">
+  <Breadcrumbs locale={locale} items={crumbs} />
+  <h1 class="page-title">Guías para jugar en el navegador</h1>
+  <p class="intro topic-intro">Explicaciones prácticas basadas en los datos del catálogo: cómo elegir entre varias versiones web, qué significa la plataforma original y qué hacer cuando un juego no carga.</p>
+  <ul class="topic-cards">
+    {list.map((g) => (
+      <li class="topic-card">
+        <h2><a href={`/${locale}/guias/${g.slug}/`}>{g.meta.title}</a></h2>
+        <p>{g.meta.description}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

@@ -10,11 +10,17 @@
     "dev": "astro dev --host 127.0.0.1",
     "validate": "node --experimental-strip-types scripts/validate.ts",
     "check:links": "node --experimental-strip-types scripts/check-links.ts",
-    "build": "npm run validate && astro check && astro build",
+    "build": "npm run validate && npm run images:build && astro check && astro build",
+    "check:dist": "node --experimental-strip-types scripts/check-dist.ts",
     "preview": "astro preview --host 127.0.0.1 --port 4321",
     "test": "vitest run",
-    "test:e2e": "astro build && playwright test",
-    "start": "npm run build && npm run preview"
+    "test:e2e": "npm run images:build && astro build && playwright test",
+    "start": "npm run build && npm run preview",
+    "perf": "node --experimental-strip-types scripts/perf.ts",
+    "og:image": "node --experimental-strip-types scripts/make-og-image.ts",
+    "images:build": "node --experimental-strip-types scripts/images/build-variants.ts",
+    "images:research": "node --experimental-strip-types scripts/images/research-commons-logos.ts",
+    "images:fetch": "node --experimental-strip-types scripts/images/fetch-approved.ts"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.0",
@@ -24,6 +30,7 @@
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "^1.65.2",
     "@types/node": "^26.6.11",
+    "sharp": "0.35.6",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"
   }

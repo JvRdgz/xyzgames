@@ -1,0 +1,133 @@
+{
+  "description": "Revisión manual (2026-12-02) de los candidatos de image-research.json. Solo se aprueba un archivo de Wikimedia Commons que sea el logotipo de ESE juego concreto (no de la saga, otra entrega, una remasterización o una película) y que Commons marque como dominio público PD-textlogo. Las marcas siguen perteneciendo a sus titulares. 'rejected' explica por qué se descartaron candidatos concretos.",
+  "approved": {
+    "g001": {
+      "file": "File:Grand Theft Auto San Andreas logo.svg",
+      "holder": "Rockstar Games",
+      "represents": "Logotipo de Grand Theft Auto: San Andreas (juego de 2004)",
+      "author": "Rockstar Games"
+    },
+    "g003": {
+      "file": "File:NFSU2.svg",
+      "holder": "Electronic Arts",
+      "represents": "Logotipo de Need for Speed: Underground 2"
+    },
+    "g004": {
+      "file": "File:Logo Need for Speed Carbon simple.svg",
+      "holder": "Electronic Arts",
+      "represents": "Logotipo de Need for Speed: Carbon (versión simplificada)"
+    },
+    "g007": {
+      "file": "File:Grand Theft Auto Vice City logo.png",
+      "holder": "Rockstar Games",
+      "represents": "Logotipo de Grand Theft Auto: Vice City",
+      "author": ""
+    },
+    "g009": {
+      "file": "File:Gran Turismo 4 Logo.svg",
+      "holder": "Sony Interactive Entertainment",
+      "represents": "Logotipo de Gran Turismo 4"
+    },
+    "g012": {
+      "file": "File:Dragon Ball Z - Budokai Tenkaichi 3 logo.png",
+      "holder": "Bandai Namco Entertainment",
+      "represents": "Logotipo de Dragon Ball Z: Budokai Tenkaichi 3 (2007)"
+    },
+    "g014": {
+      "file": "File:Shadow of the Colossus logo.png",
+      "holder": "Sony Interactive Entertainment",
+      "represents": "Logotipo de Shadow of the Colossus"
+    },
+    "g017": {
+      "file": "File:NFSU.svg",
+      "holder": "Electronic Arts",
+      "represents": "Logotipo de Need for Speed: Underground"
+    },
+    "g020": {
+      "file": "File:Bully-Logo.svg",
+      "holder": "Rockstar Games",
+      "represents": "Logotipo con el título «Bully» (en Europa se publicó como Canis Canem Edit)"
+    },
+    "g030": {
+      "file": "File:Logo Driv3r.png",
+      "holder": "Ubisoft",
+      "represents": "Logotipo de DRIV3R (Driver 3, 2004)"
+    },
+    "g032": {
+      "file": "File:FIFA 10 logo.svg",
+      "holder": "Electronic Arts",
+      "represents": "Logotipo de FIFA 10",
+      "author": "Electronic Arts"
+    },
+    "g034": {
+      "file": "File:FIFA 13 (2012) logo official (SGDB 76787).png",
+      "holder": "Electronic Arts",
+      "represents": "Logotipo oficial de FIFA 13 (2012)",
+      "author": ""
+    },
+    "g035": {
+      "file": "File:FIFA 14 logo flat black-red.png",
+      "holder": "Electronic Arts",
+      "represents": "Logotipo de FIFA 14"
+    },
+    "g037": {
+      "file": "File:Fifa-street-2-mono-logo.png",
+      "holder": "Electronic Arts",
+      "represents": "Logotipo de FIFA Street 2 (versión monocroma)"
+    },
+    "g046": {
+      "file": "File:Mksmlogo.png",
+      "holder": "Warner Bros. Games",
+      "represents": "Logotipo de Mortal Kombat: Shaolin Monks"
+    },
+    "g055": {
+      "file": "File:Pes2014-logo-official.png",
+      "holder": "Konami",
+      "represents": "Logotipo oficial de Pro Evolution Soccer 2014"
+    },
+    "g057": {
+      "file": "File:Resident Evil Code Veronica logo.png",
+      "holder": "Capcom",
+      "represents": "Logotipo de Resident Evil Code: Veronica"
+    },
+    "g058": {
+      "file": "File:Resident Evil Outbreak european logo.png",
+      "holder": "Capcom",
+      "represents": "Logotipo europeo de Resident Evil: Outbreak"
+    },
+    "g070": {
+      "file": "File:Tony Hawk's Pro Skater 3 - logo.png",
+      "holder": "Activision",
+      "represents": "Logotipo de Tony Hawk's Pro Skater 3 (2001)",
+      "author": ""
+    }
+  },
+  "rejected": {
+    "g002": "Commons no devolvió ningún logotipo de Need for Speed: Most Wanted (2005); los resultados son de otras entregas. Falta: logotipo o portada del juego de 2005 con condiciones de uso publicadas por Electronic Arts.",
+    "g005": "El único candidato (File:God of War Logo.png) es el logotipo de la saga en la categoría general; no se puede verificar que sea el del juego de 2005. Falta: logotipo del God of War de 2005 o permiso de Sony Interactive Entertainment.",
+    "g008": "Solo aparece el logotipo de la saga Gran Turismo (File:Gran Turismo stylised series logo (black).svg), no el de Gran Turismo 3: A-Spec.",
+    "g010": "File:Final Fantasy X wordmark.png es PD-textlogo en Commons, pero la Material Usage Policy de Square Enix (11 jul 2024) declara que «Use of our logos is not permitted at all» y deja FINAL FANTASY a criterio de Square Enix Japón. Excluido por prudencia hasta tener un permiso explícito.",
+    "g015": "Logotipos PD-textlogo disponibles, pero Square Enix declara que no permite el uso de sus logotipos y deja KINGDOM HEARTS a criterio de Square Enix Japón. Excluido por prudencia.",
+    "g016": "Igual que Kingdom Hearts: candidato PD-textlogo disponible (File:Kingdom Hearts 2 logo.svg), excluido por la política de Square Enix sobre logotipos.",
+    "g019": "Los candidatos son de otras obras (Black Flag, Black Eyed Peas, CloudBees). No hay logotipo del juego BLACK (Criterion/EA, 2006).",
+    "g023": "Solo el logotipo de la saga Devil May Cry, no el de Devil May Cry 3: Dante's Awakening.",
+    "g025": "El único candidato es el logotipo de Budokai Tenkaichi 3, otro juego.",
+    "g027": "El único candidato es el logotipo de Budokai Tenkaichi 3, otro juego.",
+    "g028": "El único candidato es el logotipo de Budokai Tenkaichi 3, otro juego.",
+    "g036": "Los candidatos son de FIFA Street 2, FIFA Street 3 y FIFA Street (2012), no del FIFA Street de 2005.",
+    "g042": "File:KILLZONE.svg es el logotipo de la saga (descrito como serie de PS3), no del Killzone de PS2.",
+    "g053": "File:Prince of Persia - The sands of time.svg es el logotipo de la película de 2010, no del juego de 2003.",
+    "g059": "Los candidatos son de la película Spider-Man 2 o de Marvel's Spider-Man 2 (2025), no del juego de 2004.",
+    "g060": "Solo el logotipo general de Spyro the Dragon, no el de Spyro: Enter the Dragonfly.",
+    "g062": "El candidato es el logotipo de Star Wars Battlefront II (2017), otro juego distinto del Battlefront 2 de 2005.",
+    "g065": "El candidato es el logotipo de Tekken 8, no el de Tekken 4.",
+    "g066": "Los logotipos de The Return of the King en Commons son los de la película; no hay uno identificado como del videojuego de EA.",
+    "g067": "El candidato es el logotipo de la película The Warriors (1979), no del juego de Rockstar.",
+    "g079": "Los candidatos son logotipos actuales de WWE 2K, no de WWE SmackDown! vs. Raw.",
+    "g081": "File:Tetris logo 2019.svg es PD-textlogo en Commons, pero los términos de tetris.com (1 may 2025) indican que sus marcas no pueden usarse sin permiso escrito previo. Excluido.",
+    "g082": "Solo el logotipo general de Minecraft (franquicia), no el de Minecraft Classic. Las directrices de uso de minecraft.net no pudieron consultarse (tiempo de espera agotado en tres intentos el 2 dic 2026).",
+    "g006": "Retirado en la revisión de despliegue: el «4» metálico con sombreado tridimensional puede superar el umbral de originalidad que Commons presupone (PD-textlogo), y el archivo procede del recurso de la tienda Steam de la edición de 2014. Sin evidencia suficiente, vuelve la portada tipográfica.",
+    "g033": "Retirado en la revisión de despliegue: además del texto, el archivo incluye la insignia circular de EA SPORTS, más elaborada que un texto, y procede de SteamGridDB (subida de un usuario). La clasificación PD-textlogo del archivo entero no está acreditada para esa insignia.",
+    "g054": "Retirado en la revisión de despliegue: la cadena de procedencia en Commons enlaza la web de PES 2013 aunque la imagen es el logotipo de PES 2012; no se ha podido verificar el origen."
+  }
+}

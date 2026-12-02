@@ -1,0 +1,55 @@
+---
+/** Static thematic page: one genre or original platform, paginated when needed. */
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { games, PAGE_SIZE, view, alternates } from '../lib/data.ts';
+import { cardStrings, platformLabel } from '../lib/view.ts';
+import { cardsHtml, paginationHtml } from '../lib/card-html.ts';
+import { genreTopics, platformTopics, topicGames, topicPath, type Topic } from '../lib/taxonomy.ts';
+import { breadcrumbLd, collectionLd, type Crumb } from '../lib/seo.ts';
+import { countLabel, t, type Locale, type UiKey } from '../i18n/ui.ts';
+import type { HistoricPlatform } from '../lib/catalog.ts';
+
+interface Props { locale: Locale; topic: Topic; page: number }
+const { locale, topic, page } = Astro.props;
+const strings = cardStrings(locale);
+const list = topicGames(games, topic);
+const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+const visible = list.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+const path = `/${locale}/${topicPath(topic, page)}`;
+const baseTitle = t(locale, `topic.${topic.copyKey}.title` as UiKey);
+const title = page > 1 ? t(locale, 'topic.pageTitle', { title: baseTitle, n: page, total: pages }) : baseTitle;
+const description = t(locale, `topic.${topic.copyKey}.description` as UiKey);
+const isGenre = topic.kind === 'genre';
+const label = isGenre ? t(locale, `genre.${topic.value}` as UiKey) : platformLabel(locale, topic.value as HistoricPlatform);
+const crumbs: Crumb[] = [
+  { name: t(locale, 'breadcrumb.home'), path: `/${locale}/` },
+  isGenre ? { name: t(locale, 'nav.genres'), path: `/${locale}/generos/` } : { name: t(locale, 'nav.platforms'), path: `/${locale}/plataformas/` },
+  ...(page > 1 ? [{ name: label, path: `/${locale}/${topicPath(topic)}` }, { name: t(locale, 'pagination.status', { n: page, total: pages }) }] : [{ name: label }]),
+];
+const filterHref = `/${locale}/?${isGenre ? 'genero' : 'plataforma'}=${encodeURIComponent(topic.value)}`;
+const others = [...genreTopics(games).published, ...platformTopics(games).published].filter((x) => x.slug !== topic.slug || x.kind !== topic.kind);
+const topicLabel = (x: Topic) => t(locale, `topic.${x.copyKey}.title` as UiKey);
+const jsonLd = [
+  breadcrumbLd(crumbs, path),
+  collectionLd({ locale, path, name: title, description, offset: (page - 1) * PAGE_SIZE, items: visible.map((g) => ({ name: g.title, path: `/${locale}/juego/${g.slug}/` })) }),
+];
+---
+<Base locale={locale} title={title} description={description} path={path} alternates={alternates(`${topic.kind}:${topic.slug}:${page}`)} jsonLd={jsonLd} nav={isGenre ? 'genres' : 'platforms'}>
+  <Breadcrumbs locale={locale} items={crumbs} />
+  <h1 class="page-title">{baseTitle}</h1>
+  <p class="intro topic-intro">{t(locale, `topic.${topic.copyKey}.intro` as UiKey)}</p>
+  <div class="toolbar">
+    <p class="count">{countLabel(locale, list.length)}</p>
+    <a class="btn" href={filterHref}>{t(locale, 'topic.filterLink')}</a>
+  </div>
+  <div class="grid" set:html={cardsHtml(visible.map((g) => view(locale, g)), strings)} />
+  <Fragment set:html={paginationHtml(strings, page, pages, (n) => `/${locale}/${topicPath(topic, n)}`)} />
+  <section class="block related-topics" aria-labelledby="explore-h">
+    <h2 class="block-title" id="explore-h">{t(locale, 'topic.explore')}</h2>
+    <ul class="chip-list">
+      {others.map((x) => <li><a class="chip" href={`/${locale}/${topicPath(x)}`}>{topicLabel(x)}</a></li>)}
+      <li><a class="chip chip-ghost" href={`/${locale}/`}>{t(locale, 'nav.games')}</a></li>
+    </ul>
+  </section>
+</Base>

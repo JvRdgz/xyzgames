@@ -1,0 +1,20 @@
+{
+  "description": "Novedades documentadas. Tipos: added (juego incorporado después del catálogo inicial, con fecha real), editorial (ficha ampliada o corregida), guide (guía nueva), availability (cambio documentado de disponibilidad: un destino retirado, recuperado o añadido). Una comprobación HTTP rutinaria NO es una novedad. Los juegos sin entrada «added» pertenecen al catálogo inicial: su fecha histórica de incorporación no se conoce y no se inventa.",
+  "initialCatalog": {
+    "date": "2026-12-02",
+    "note": "Importación de catalogo-ps2.json y de los ejemplos de other-platforms.json (revisión de datos 2026-12-02)."
+  },
+  "entries": [
+    { "date": "2026-12-02", "type": "editorial", "gameId": "g001" },
+    { "date": "2026-12-02", "type": "editorial", "gameId": "g002" },
+    { "date": "2026-12-02", "type": "editorial", "gameId": "g003" },
+    { "date": "2026-12-02", "type": "editorial", "gameId": "g005" },
+    { "date": "2026-12-02", "type": "editorial", "gameId": "g006" },
+    { "date": "2026-12-02", "type": "editorial", "gameId": "g009" },
+    { "date": "2026-12-02", "type": "editorial", "gameId": "g081" },
+    { "date": "2026-12-02", "type": "editorial", "gameId": "g082" },
+    { "date": "2026-12-02", "type": "guide", "guide": "como-elegir-version-web" },
+    { "date": "2026-12-02", "type": "guide", "guide": "plataforma-original-y-version-navegador" },
+    { "date": "2026-12-02", "type": "guide", "guide": "problemas-de-carga" }
+  ]
+}

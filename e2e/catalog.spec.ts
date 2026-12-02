@@ -76,7 +76,7 @@ test.describe('recorrido principal', () => {
 
   test('Detalles abre la ficha y Atrás devuelve el listado filtrado', async ({ page }) => {
     await openFiltered(page);
-    await page.locator('.card').nth(1).getByRole('link', { name: /Detalles de/ }).click();
+    await page.locator('.card').nth(1).getByRole('link', { name: /Ficha de/ }).click();
     await expect(page).toHaveURL('/es/juego/need-for-speed-underground-2/');
     await expect(page.locator('h1')).toHaveText('Need for Speed: Underground 2');
     await expect(page.locator('.dest')).toHaveCount(4);
@@ -116,9 +116,10 @@ test.describe('búsqueda, filtros y paginación', () => {
   test('paginación en la URL y Atrás', async ({ page }) => {
     await page.goto('/es/');
     await page.locator('#pager a[data-page="2"]').first().click();
-    await expect(page).toHaveURL('/es/?pagina=2');
+    // Unfiltered pagination now navigates to the static page (PROMPT-CLAUDE-CORRECCIONES.md, A).
+    await expect(page).toHaveURL('/es/pagina/2/');
     await expect(page.locator('.page-num.is-current')).toHaveText('2');
-    await page.getByLabel('Género').selectOption('racing');
+    await page.getByLabel('Género', { exact: true }).selectOption('racing');
     await expect(page).toHaveURL('/es/?genero=racing'); // page resets when filters change
     await page.goBack();
     await expect(page).toHaveURL('/es/');

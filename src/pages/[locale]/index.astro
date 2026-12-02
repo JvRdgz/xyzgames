@@ -1,13 +1,10 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Catalog from '../../components/Catalog.astro';
-import { LOCALES, t, type Locale } from '../../i18n/ui.ts';
+import CatalogPage from '../../components/CatalogPage.astro';
+import { LOCALES, type Locale } from '../../i18n/ui.ts';
 
 export function getStaticPaths() {
   return LOCALES.map((locale) => ({ params: { locale } }));
 }
 const locale = Astro.params.locale as Locale;
 ---
-<Base locale={locale} title="XYZ Games" path="">
-  <Catalog locale={locale} page={1} />
-</Base>
+<CatalogPage locale={locale} page={1} />

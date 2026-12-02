@@ -3,6 +3,8 @@
  * provide exactly the same keys (enforced by TypeScript and by npm run validate).
  * Brand names and official game titles are never translated.
  */
+import { esExtra, extra } from './extra.ts';
+
 export const LOCALES = ['es', 'en', 'fr', 'de', 'pt', 'ru', 'pl', 'it'] as const;
 export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'es';
@@ -11,7 +13,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 };
 export const HTML_LANG: Record<Locale, string> = { es: 'es', en: 'en', fr: 'fr', de: 'de', pt: 'pt', ru: 'ru', pl: 'pl', it: 'it' };
 
-const es = {
+const esBase = {
   'meta.description': 'Catálogo de juegos de navegador: busca por nombre o consola y abre la versión web en un clic.',
   'nav.language': 'Idioma',
   'nav.skip': 'Saltar al contenido',
@@ -36,8 +38,8 @@ const es = {
   'card.openAria': 'Abrir {title} en {host}, pestaña nueva',
   'card.versions': 'Ver versiones ({n})',
   'card.versionsAria': 'Elegir otro dominio para {title}',
-  'card.details': 'Detalles',
-  'card.detailsAria': 'Detalles de {title}',
+  'card.details': 'Ficha',
+  'card.detailsAria': 'Ficha de {title}',
   'card.unavailable': 'Sin destino disponible',
   'card.releasedOn': 'Salió en',
   'card.webBuild': 'Versión web',
@@ -106,10 +108,12 @@ const es = {
   'root.choose': 'Elige idioma',
 };
 
+const es = { ...esBase, ...esExtra };
 export type UiKey = keyof typeof es;
 type Dict = Record<UiKey, string>;
+type BaseDict = Record<keyof typeof esBase, string>;
 
-const en: Dict = {
+const en: BaseDict = {
   'meta.description': 'Browser games catalogue: search by name or console and open the web version in one click.',
   'nav.language': 'Language',
   'nav.skip': 'Skip to content',
@@ -134,8 +138,8 @@ const en: Dict = {
   'card.openAria': 'Open {title} on {host}, new tab',
   'card.versions': 'See versions ({n})',
   'card.versionsAria': 'Choose another domain for {title}',
-  'card.details': 'Details',
-  'card.detailsAria': 'Details for {title}',
+  'card.details': 'Game page',
+  'card.detailsAria': 'Game page for {title}',
   'card.unavailable': 'No destination available',
   'card.releasedOn': 'Released on',
   'card.webBuild': 'Web version',
@@ -204,7 +208,7 @@ const en: Dict = {
   'root.choose': 'Choose language',
 };
 
-const fr: Dict = {
+const fr: BaseDict = {
   'meta.description': 'Catalogue de jeux par navigateur : cherchez par nom ou console et ouvrez la version web en un clic.',
   'nav.language': 'Langue',
   'nav.skip': 'Aller au contenu',
@@ -229,8 +233,8 @@ const fr: Dict = {
   'card.openAria': 'Ouvrir {title} sur {host}, nouvel onglet',
   'card.versions': 'Voir les versions ({n})',
   'card.versionsAria': 'Choisir un autre domaine pour {title}',
-  'card.details': 'Détails',
-  'card.detailsAria': 'Détails de {title}',
+  'card.details': 'Fiche',
+  'card.detailsAria': 'Fiche de {title}',
   'card.unavailable': 'Aucune destination disponible',
   'card.releasedOn': 'Sorti sur',
   'card.webBuild': 'Version web',
@@ -299,7 +303,7 @@ const fr: Dict = {
   'root.choose': 'Choisir la langue',
 };
 
-const de: Dict = {
+const de: BaseDict = {
   'meta.description': 'Katalog für Browserspiele: nach Name oder Konsole suchen und die Webversion mit einem Klick öffnen.',
   'nav.language': 'Sprache',
   'nav.skip': 'Zum Inhalt springen',
@@ -324,8 +328,8 @@ const de: Dict = {
   'card.openAria': '{title} auf {host} öffnen, neuer Tab',
   'card.versions': 'Versionen ansehen ({n})',
   'card.versionsAria': 'Andere Domain für {title} wählen',
-  'card.details': 'Details',
-  'card.detailsAria': 'Details zu {title}',
+  'card.details': 'Steckbrief',
+  'card.detailsAria': 'Steckbrief zu {title}',
   'card.unavailable': 'Kein Ziel verfügbar',
   'card.releasedOn': 'Erschienen für',
   'card.webBuild': 'Webversion',
@@ -394,7 +398,7 @@ const de: Dict = {
   'root.choose': 'Sprache wählen',
 };
 
-const pt: Dict = {
+const pt: BaseDict = {
   'meta.description': 'Catálogo de jogos de navegador: pesquise por nome ou consola e abra a versão web num clique.',
   'nav.language': 'Idioma',
   'nav.skip': 'Saltar para o conteúdo',
@@ -419,8 +423,8 @@ const pt: Dict = {
   'card.openAria': 'Abrir {title} em {host}, novo separador',
   'card.versions': 'Ver versões ({n})',
   'card.versionsAria': 'Escolher outro domínio para {title}',
-  'card.details': 'Detalhes',
-  'card.detailsAria': 'Detalhes de {title}',
+  'card.details': 'Ficha',
+  'card.detailsAria': 'Ficha de {title}',
   'card.unavailable': 'Sem destino disponível',
   'card.releasedOn': 'Lançado em',
   'card.webBuild': 'Versão web',
@@ -489,7 +493,7 @@ const pt: Dict = {
   'root.choose': 'Escolher idioma',
 };
 
-const ru: Dict = {
+const ru: BaseDict = {
   'meta.description': 'Каталог браузерных игр: ищите по названию или консоли и открывайте веб-версию в один клик.',
   'nav.language': 'Язык',
   'nav.skip': 'Перейти к содержимому',
@@ -514,8 +518,8 @@ const ru: Dict = {
   'card.openAria': 'Открыть {title} на {host}, новая вкладка',
   'card.versions': 'Другие версии ({n})',
   'card.versionsAria': 'Выбрать другой домен для {title}',
-  'card.details': 'Подробнее',
-  'card.detailsAria': 'Подробнее о {title}',
+  'card.details': 'Карточка',
+  'card.detailsAria': 'Карточка игры {title}',
   'card.unavailable': 'Нет доступного адреса',
   'card.releasedOn': 'Вышла на',
   'card.webBuild': 'Веб-версия',
@@ -584,7 +588,7 @@ const ru: Dict = {
   'root.choose': 'Выберите язык',
 };
 
-const pl: Dict = {
+const pl: BaseDict = {
   'meta.description': 'Katalog gier przeglądarkowych: szukaj po nazwie lub konsoli i otwieraj wersję webową jednym kliknięciem.',
   'nav.language': 'Język',
   'nav.skip': 'Przejdź do treści',
@@ -609,8 +613,8 @@ const pl: Dict = {
   'card.openAria': 'Otwórz {title} w {host}, nowa karta',
   'card.versions': 'Zobacz wersje ({n})',
   'card.versionsAria': 'Wybierz inną domenę dla {title}',
-  'card.details': 'Szczegóły',
-  'card.detailsAria': 'Szczegóły: {title}',
+  'card.details': 'Karta gry',
+  'card.detailsAria': 'Karta gry {title}',
   'card.unavailable': 'Brak dostępnego adresu',
   'card.releasedOn': 'Wydano na',
   'card.webBuild': 'Wersja webowa',
@@ -679,7 +683,7 @@ const pl: Dict = {
   'root.choose': 'Wybierz język',
 };
 
-const it: Dict = {
+const it: BaseDict = {
   'meta.description': 'Catalogo di giochi per browser: cerca per nome o console e apri la versione web con un clic.',
   'nav.language': 'Lingua',
   'nav.skip': 'Vai al contenuto',
@@ -704,8 +708,8 @@ const it: Dict = {
   'card.openAria': 'Apri {title} su {host}, nuova scheda',
   'card.versions': 'Vedi versioni ({n})',
   'card.versionsAria': 'Scegli un altro dominio per {title}',
-  'card.details': 'Dettagli',
-  'card.detailsAria': 'Dettagli di {title}',
+  'card.details': 'Scheda',
+  'card.detailsAria': 'Scheda di {title}',
   'card.unavailable': 'Nessuna destinazione disponibile',
   'card.releasedOn': 'Uscito su',
   'card.webBuild': 'Versione web',
@@ -774,7 +778,16 @@ const it: Dict = {
   'root.choose': 'Scegli la lingua',
 };
 
-export const UI: Record<Locale, Dict> = { es, en, fr, de, pt, ru, pl, it };
+export const UI: Record<Locale, Dict> = {
+  es,
+  en: { ...en, ...extra.en },
+  fr: { ...fr, ...extra.fr },
+  de: { ...de, ...extra.de },
+  pt: { ...pt, ...extra.pt },
+  ru: { ...ru, ...extra.ru },
+  pl: { ...pl, ...extra.pl },
+  it: { ...it, ...extra.it },
+};
 
 export function t(locale: Locale, key: UiKey, vars: Record<string, string | number> = {}): string {
   const s = UI[locale][key] ?? UI[DEFAULT_LOCALE][key];

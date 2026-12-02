@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { t } from '../i18n/ui.ts';
 ---
-<Base locale="es" title={`${t('es', 'notFound.title')} · XYZ Games`} path="">
+<Base locale="es" title={t('es', 'notFound.title')} description={t('es', 'notFound.title')} path="/404.html" noindex alternates={{ es: '/404.html' }}>
   <h1 class="page-title">{t('es', 'notFound.title')}</h1>
   <p><a class="btn" href="/es/">{t('es', 'notFound.back')}</a></p>
 </Base>

@@ -16,8 +16,21 @@ npm run preview    # sirve dist/ en http://127.0.0.1:4321
 | `npm run validate` | Títulos, slugs, duplicados, URLs HTTPS, destinos principales y traducciones (falla con errores; los avisos no bloquean) |
 | `npm run check:links` | Comprobación técnica de todos los destinos → `src/data/link-status.json` (un proveedor caído no bloquea al resto) |
 | `npm test` | Pruebas unitarias (Vitest) |
-| `npm run test:e2e` | Compila y ejecuta Playwright contra el preview (`npx playwright install chromium` la primera vez) |
+| `npm run test:e2e` | Compila y ejecuta Playwright contra un preview propio en 127.0.0.1:4322 (nunca reutiliza otro servidor) (`npx playwright install chromium` la primera vez) |
 | `npm start` | build + preview |
+| `npm run check:dist` | Rastrea `dist/`: enlaces internos, assets, canonical, hreflang recíproco, JSON-LD, H1, sitemap ↔ páginas indexables, noindex, robots y RSS |
+| `npm run perf` | Medición de laboratorio local (perfil móvil documentado) contra el preview |
+| `npm run og:image` | Regenera la imagen social de marca `public/og/xyz-games.png` |
+| `npm run images:build` | (lo ejecuta `build`) genera variantes AVIF/WebP e imagen social de cada imagen integrada, sin red, en `public/img/games/` (ignorado por Git) |
+| `npm run images:research` | Mantenimiento con red: busca en Wikimedia Commons logotipos PD-textlogo por título → `src/data/image-research.json` |
+| `npm run images:fetch` | Mantenimiento con red: descarga lo aprobado en `src/data/image-selection.json` a `src/assets/games/` y actualiza `images.json` |
+| `node --experimental-strip-types scripts/images/contrast-report.ts [--write]` | Sin red: contraste de cada logotipo contra el panel claro y el oscuro (`--write` aplica el mejor) |
+
+**Publicidad (Google AdSense):** el cargador oficial (`ca-pub-2723602559746005`) se inserta una vez en `<head>` de las fichas ampliadas y guías, solo en `xyzgamesonline.com`; nunca en localhost, 127.0.0.1 ni `astro preview`. El modo lo fija el workflow desde la variable del repositorio `ADSENSE_MODE` (por defecto `auto`; `off` lo apaga sin tocar código). Aprobación, anuncios automáticos y consentimiento se gestionan en la cuenta de AdSense. Detalles: `src/config/ads.ts`, [SEO-IMPLEMENTATION.md](SEO-IMPLEMENTATION.md) y [RESULTADO-DESPLIEGUE.md](RESULTADO-DESPLIEGUE.md). `public/ads.txt` contiene la línea del publisher.
+
+En Windows, detén el preview antes de `npm run build`: mientras sirve `dist/`, Astro no puede vaciar la carpeta (EPERM).
+
+Además del catálogo y las fichas, el portal tiene páginas de géneros y plataformas con contenido suficiente, novedades con RSS en español, guías en español, una página del proyecto (criterios de verificación y créditos de imágenes) y favoritos e historial guardados solo en el navegador. Decisiones SEO, rutas y mantenimiento de portadas y contenido: [SEO-IMPLEMENTATION.md](SEO-IMPLEMENTATION.md).
 
 ## Publicación
 
@@ -39,5 +52,8 @@ de la cuenta en IONOS y los registros de correo al modificar el DNS web.
 - `src/data/link-status.json` — última comprobación técnica («página accesible»).
 - `src/data/playtests.json` — pruebas propias de partida («partida probada» solo con `result: "pass"`).
 - `src/data/candidates.json` — candidatos pendientes, no publicados.
+- `src/data/images.json` — manifiesto de imágenes por ID (procedencia y licencia, o motivo de que esté pendiente).
+- `src/data/changelog.json` — novedades documentadas. El catálogo inicial no se presenta como nuevo.
+- `src/content/fichas/{locale}/` y `src/content/guias/{locale}/` — contenido editorial en Markdown con frontmatter JSON. Solo se publica en los idiomas en que existe.
 
 Niveles de evidencia: **enlace documentado** (la URL está en una fuente) → **página accesible** (respondió en la última comprobación) → **partida probada** (se entró en una partida real). Un destino retirado o que redirige a una portada genérica sale de las acciones de lanzamiento; un error transitorio lo deja «en revisión» detrás de las alternativas, sin borrarlo.

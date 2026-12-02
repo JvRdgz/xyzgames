@@ -1,23 +1,46 @@
 ---
 import { GENRES, HISTORIC_PLATFORMS } from '../lib/catalog.ts';
-import { games, PAGE_SIZE } from '../lib/data.ts';
-import { cardView, cardStrings, platformLabel } from '../lib/view.ts';
-import { cardHtml, countText, paginationHtml } from '../lib/card-html.ts';
+import { games, PAGE_SIZE, view, changelog } from '../lib/data.ts';
+import { cardStrings, platformLabel } from '../lib/view.ts';
+import { cardsHtml, countText, paginationHtml } from '../lib/card-html.ts';
 import { paginate } from '../lib/search.ts';
-import { t, type Locale, type UiKey } from '../i18n/ui.ts';
+import { genreTopics, topicPath } from '../lib/taxonomy.ts';
+import { fichas, guides } from '../lib/editorial.ts';
+import { resolveContentLocale } from '../lib/editorial-links.ts';
+import LangNote from './LangNote.astro';
+import { sortedNews } from '../lib/news.ts';
+import NewsList from './NewsList.astro';
+import { HTML_LANG, t, type Locale, type UiKey } from '../i18n/ui.ts';
 
 interface Props { locale: Locale; page: number }
 const { locale, page } = Astro.props;
 const strings = cardStrings(locale);
-const views = games.map((g) => cardView(locale, g));
+const views = games.map((g) => view(locale, g));
 const { slice, pages } = paginate(views, page, PAGE_SIZE);
 const pageHref = (n: number) => (n === 1 ? `/${locale}/` : `/${locale}/pagina/${n}/`);
 const genres = [...GENRES].filter((g) => games.some((x) => x.genre === g))
   .sort((a, b) => t(locale, `genre.${a}` as UiKey).localeCompare(t(locale, `genre.${b}` as UiKey), locale));
+const quickGenres = genreTopics(games).published;
 const config = { locale, strings, pageSize: PAGE_SIZE, indexUrl: `/${locale}/index.json`, total: views.length, ssrPage: page };
+
+// Editorial blocks: first page only, after the full catalogue.
+const featured = page === 1
+  ? games
+      .map((g) => ({ g, target: resolveContentLocale(fichas.filter((f) => f.meta.gameId === g.id).map((f) => f.locale), locale) }))
+      .filter((x): x is { g: (typeof games)[number]; target: Locale } => x.target !== null)
+  : [];
+const latestNews = page === 1 ? sortedNews(changelog).slice(0, 3) : [];
+// One entry per guide slug, in the language resolved for this reader.
+const guideList = page === 1
+  ? [...new Set(guides.map((g) => g.slug))].map((slug) => {
+      const versions = guides.filter((g) => g.slug === slug);
+      const target = resolveContentLocale(versions.map((v) => v.locale), locale)!;
+      return versions.find((v) => v.locale === target)!;
+    }).sort((a, b) => a.meta.order - b.meta.order)
+  : [];
 ---
-<h1 class="page-title">XYZ Games</h1>
-<p class="intro">{t(locale, 'catalog.intro')}</p>
+<h1 class="page-title">{t(locale, 'home.h1')}</h1>
+<p class="intro">{t(locale, 'home.intro')}</p>
 
 <form class="filters" id="filters" role="search" action={`/${locale}/`} method="get">
   <div class="field field-search">
@@ -41,6 +64,13 @@ const config = { locale, strings, pageSize: PAGE_SIZE, indexUrl: `/${locale}/ind
   <noscript><button class="btn" type="submit">{t(locale, 'search.label')}</button></noscript>
 </form>
 
+<nav class="quick-genres" aria-label={t(locale, 'home.quickGenres')}>
+  <ul>
+    {quickGenres.map((topic) => <li><a class="chip" href={`/${locale}/${topicPath(topic)}`}>{t(locale, `genre.${topic.value}` as UiKey)}</a></li>)}
+    <li><a class="chip chip-ghost" href={`/${locale}/generos/`}>{t(locale, 'home.seeAll')}</a></li>
+  </ul>
+</nav>
+
 <div class="toolbar">
   <p class="count" id="count" aria-live="polite">{countText(strings, locale, views.length)}</p>
   <button type="button" class="btn btn-clear" id="clear" hidden>{t(locale, 'filter.clear')}</button>
@@ -51,10 +81,35 @@ const config = { locale, strings, pageSize: PAGE_SIZE, indexUrl: `/${locale}/ind
   <button type="button" class="btn" id="empty-clear">{t(locale, 'filter.clear')}</button>
 </div>
 
-<div id="grid" class="grid" set:html={slice.map((v) => cardHtml(v, strings)).join('')} />
+<div id="grid" class="grid" set:html={cardsHtml(slice, strings)} />
 <div id="pager" set:html={paginationHtml(strings, page, pages, pageHref)} />
 
 <p class="legend">{t(locale, 'evidence.legend')}</p>
+
+{page === 1 && (
+  <div class="home-blocks">
+    <section class="block" aria-labelledby="featured-h">
+      <h2 class="block-title" id="featured-h">{t(locale, 'home.featured')}</h2>
+      <p class="block-intro">{t(locale, 'home.featuredIntro')}</p>
+      <ul class="link-list">
+        {featured.map(({ g, target }) => <li><a href={`/${target}/juego/${g.slug}/`} hreflang={target !== locale ? HTML_LANG[target] : undefined}>{g.title}</a> <LangNote reader={locale} target={target} /></li>)}
+      </ul>
+    </section>
+    <section class="block" aria-labelledby="news-h">
+      <h2 class="block-title" id="news-h">{t(locale, 'nav.news')}</h2>
+      <p class="block-intro">{t(locale, 'home.newsIntro')}</p>
+      <NewsList locale={locale} entries={latestNews} compact />
+      <p><a class="more" href={`/${locale}/novedades/`}>{t(locale, 'home.seeAll')}<span class="sr-only">: {t(locale, 'nav.news')}</span></a></p>
+    </section>
+    <section class="block" aria-labelledby="guides-h">
+      <h2 class="block-title" id="guides-h">{t(locale, 'nav.guides')}</h2>
+      <p class="block-intro">{t(locale, 'home.guidesIntro')}</p>
+      <ul class="link-list">
+        {guideList.map((g) => <li><a href={`/${g.locale}/guias/${g.slug}/`} hreflang={g.locale !== locale ? HTML_LANG[g.locale] : undefined} lang={g.locale !== locale ? HTML_LANG[g.locale] : undefined}>{g.meta.title}</a> <LangNote reader={locale} target={g.locale} /></li>)}
+      </ul>
+    </section>
+  </div>
+)}
 
 <script type="application/json" id="catalog-config" set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
 <script>
