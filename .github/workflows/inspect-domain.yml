@@ -1,0 +1,39 @@
+name: Inspect domain DNS and TLS
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query authoritative DNS servers
+        run: |
+          for server in ns1034.ui-dns.org ns1124.ui-dns.com ns1033.ui-dns.biz ns1032.ui-dns.de; do
+            echo "Authoritative server: $server"
+            dig +time=5 +tries=1 +norecurse "@$server" xyzgamesonline.com A
+            dig +time=5 +tries=1 +norecurse "@$server" xyzgamesonline.com AAAA
+            dig +time=5 +tries=1 +norecurse "@$server" www.xyzgamesonline.com CNAME
+            dig +time=5 +tries=1 +norecurse "@$server" _github-pages-challenge-JvRdgz.xyzgamesonline.com TXT
+          done
+      - name: Query public resolvers
+        run: |
+          for server in 1.1.1.1 8.8.8.8; do
+            echo "Public resolver: $server"
+            dig +time=5 +tries=1 "@$server" xyzgamesonline.com A
+            dig +time=5 +tries=1 "@$server" xyzgamesonline.com AAAA
+            dig +time=5 +tries=1 "@$server" www.xyzgamesonline.com CNAME
+          done
+      - name: Inspect HTTP and TLS availability
+        run: |
+          getent ahostsv4 xyzgamesonline.com
+          for url in http://xyzgamesonline.com/es/ https://xyzgamesonline.com/es/ https://www.xyzgamesonline.com/es/; do
+            echo "Inspecting $url"
+            if curl --head --silent --show-error --max-time 20 "$url"; then
+              echo "Response received with normal certificate validation."
+            else
+              echo "::warning::This URL is not ready yet: $url"
+            fi
+          done
