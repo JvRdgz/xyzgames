@@ -1,6 +1,6 @@
 import { test, expect, type Page, type APIRequestContext, type BrowserContext } from '@playwright/test';
 
-/** Second review (PROMPT-CLAUDE-REVISION-ADSENSE §2): gaps not covered by corrections.spec.ts. */
+/** Second review (docs/encargos/PROMPT-CLAUDE-REVISION-ADSENSE.md §2): gaps not covered by corrections.spec.ts. */
 const shownIds = (page: Page) => page.locator('#grid .card').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.id));
 async function staticIds(request: APIRequestContext, path: string) {
   const html = await (await request.get(path)).text();

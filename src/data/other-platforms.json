@@ -1,5 +1,5 @@
 {
-  "description": "Inventario secundario: ejemplos del catálogo general tomados de XYZ-Games-Claude.md. El título de otras plataformas incluido en catalogo-ps2.json se importa directamente desde ese archivo.",
+  "description": "Inventario secundario: ejemplos del catálogo general tomados de docs/proyecto/XYZ-Games-Claude.md. El título de otras plataformas incluido en catalogo-ps2.json se importa directamente desde ese archivo.",
   "games": [
     {
       "title": "Tetris",

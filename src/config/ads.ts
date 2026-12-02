@@ -1,5 +1,5 @@
 /**
- * Central Google AdSense configuration. See SEO-IMPLEMENTATION.md § Publicidad.
+ * Central Google AdSense configuration. See docs/implementacion/SEO-IMPLEMENTATION.md § Publicidad.
  *
  * The official loader (adsbygoogle.js?client=ca-pub-2723602559746005) is
  * inserted once per document when ALL of these hold:

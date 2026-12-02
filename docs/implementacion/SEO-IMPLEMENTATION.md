@@ -52,7 +52,7 @@ En total, 798 páginas HTML: 788 en el sitemap, 8 de favoritos con `noindex`, la
 
 ## Imágenes: cobertura real
 
-> Revisado de nuevo en la revisión AdSense del 2 de diciembre de 2026 ([RESULTADO-REVISION-ADSENSE.md](RESULTADO-REVISION-ADSENSE.md)). Recuentos comprobados en `images.json` y en el HTML generado.
+> Revisado de nuevo en la revisión AdSense del 2 de diciembre de 2026 ([RESULTADO-REVISION-ADSENSE.md](../informes/RESULTADO-REVISION-ADSENSE.md)). Recuentos comprobados en `images.json` y en el HTML generado.
 
 - **Integradas: 19 de 82** (primera página: 9 de 24). En el despliegue del 2 de diciembre de 2026 se retiraron 3 logotipos cuestionados (RE4 `g006`, FIFA 11 `g033`, PES 2012 `g054`: motivo `provenance-doubt` en `images.json`).
 - **Tipo:** todas son **logotipos** del propio juego. **0 portadas y 0 capturas.**
@@ -85,7 +85,7 @@ En total, 798 páginas HTML: 788 en el sitemap, 8 de favoritos con `noindex`, la
 
 ## Comprobaciones (locales)
 
-Resultados de la revisión AdSense del 2 de diciembre de 2026, contra una compilación recién generada. Detalle: [RESULTADO-REVISION-ADSENSE.md](RESULTADO-REVISION-ADSENSE.md) (y antes [RESULTADO-CORRECCIONES.md](RESULTADO-CORRECCIONES.md)).
+Resultados de la revisión AdSense del 2 de diciembre de 2026, contra una compilación recién generada. Detalle: [RESULTADO-REVISION-ADSENSE.md](../informes/RESULTADO-REVISION-ADSENSE.md) (y antes [RESULTADO-CORRECCIONES.md](../informes/RESULTADO-CORRECCIONES.md)).
 
 | Comando | Resultado |
 |---|---|
@@ -115,7 +115,7 @@ Objetivos (LCP ≤ 2,5 s, CLS ≤ 0,1, JS propio ≤ 60 KB): **se cumplen en est
 
 ## Publicidad (Google AdSense)
 
-Estado y verificación pública del despliegue: [RESULTADO-DESPLIEGUE.md](RESULTADO-DESPLIEGUE.md).
+Estado y verificación pública del despliegue: [RESULTADO-DESPLIEGUE.md](../informes/RESULTADO-DESPLIEGUE.md).
 
 - **Configuración central:** `src/config/ads.ts` (publisher `ca-pub-2723602559746005`, URL del cargador, hostnames de producción, modo por defecto, política de páginas). Cargador: `src/lib/ads.ts`. ads.txt: `public/ads.txt`, comprobado por `src/lib/ads-txt.ts`.
 - **Cuándo se carga el tag:** modo `auto` en el build + hostname `xyzgamesonline.com` o `www.xyzgamesonline.com` + página elegible. Una sola etiqueta por documento, en `<head>`, con `async` y `crossorigin="anonymous"`. En localhost, 127.0.0.1 y cualquier servidor de pruebas no se inserta, aunque el build sea el de producción.
@@ -136,4 +136,4 @@ Estado y verificación pública del despliegue: [RESULTADO-DESPLIEGUE.md](RESULT
 4. Inspeccionar varias URL (`/es/`, una ficha ampliada, `/es/genero/lucha/`, `/es/guias/problemas-de-carga/`) y revisar el informe de páginas y el de hreflang tras el primer rastreo.
 5. Revisar los informes de mejoras (rutas de exploración) sin esperar resultados enriquecidos. El marcado `VideoGame` no garantiza ninguno.
 6. Revisar los Core Web Vitals de campo cuando haya tráfico suficiente. Hasta entonces solo hay datos de laboratorio.
-7. AdSense: seguir los pasos de cuenta de [RESULTADO-DESPLIEGUE.md](RESULTADO-DESPLIEGUE.md). Que Google detecte `ads.txt` o apruebe el sitio solo se sabrá después.
+7. AdSense: seguir los pasos de cuenta de [RESULTADO-DESPLIEGUE.md](../informes/RESULTADO-DESPLIEGUE.md). Que Google detecte `ads.txt` o apruebe el sitio solo se sabrá después.

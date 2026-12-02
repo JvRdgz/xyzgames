@@ -1,6 +1,6 @@
 # XYZ Games
 
-Catálogo estático (Astro + TypeScript) de juegos de navegador. Cada portada, título y botón «Abrir juego ↗» es un enlace HTML directo al destino principal con `target="_blank" rel="noopener noreferrer"`; la pestaña del catálogo conserva búsqueda, filtros y posición. Diseño y reglas: [XYZ-Games-Claude.md](XYZ-Games-Claude.md).
+Catálogo estático (Astro + TypeScript) de juegos de navegador. Cada portada, título y botón «Abrir juego ↗» es un enlace HTML directo al destino principal con `target="_blank" rel="noopener noreferrer"`; la pestaña del catálogo conserva búsqueda, filtros y posición. Diseño y reglas: [XYZ-Games-Claude.md](docs/proyecto/XYZ-Games-Claude.md). Toda la documentación (implementación, informes y encargos) está en [docs/](docs/README.md).
 
 Node probado: **24.10.0** (`.nvmrc`). Requiere Node ≥ 22.12.
 
@@ -26,11 +26,11 @@ npm run preview    # sirve dist/ en http://127.0.0.1:4321
 | `npm run images:fetch` | Mantenimiento con red: descarga lo aprobado en `src/data/image-selection.json` a `src/assets/games/` y actualiza `images.json` |
 | `node --experimental-strip-types scripts/images/contrast-report.ts [--write]` | Sin red: contraste de cada logotipo contra el panel claro y el oscuro (`--write` aplica el mejor) |
 
-**Publicidad (Google AdSense):** el cargador oficial (`ca-pub-2723602559746005`) se inserta una vez en `<head>` de las fichas ampliadas y guías, solo en `xyzgamesonline.com`; nunca en localhost, 127.0.0.1 ni `astro preview`. El modo lo fija el workflow desde la variable del repositorio `ADSENSE_MODE` (por defecto `auto`; `off` lo apaga sin tocar código). Aprobación, anuncios automáticos y consentimiento se gestionan en la cuenta de AdSense. Detalles: `src/config/ads.ts`, [SEO-IMPLEMENTATION.md](SEO-IMPLEMENTATION.md) y [RESULTADO-DESPLIEGUE.md](RESULTADO-DESPLIEGUE.md). `public/ads.txt` contiene la línea del publisher.
+**Publicidad (Google AdSense):** el cargador oficial (`ca-pub-2723602559746005`) se inserta una vez en `<head>` de las fichas ampliadas y guías, solo en `xyzgamesonline.com`; nunca en localhost, 127.0.0.1 ni `astro preview`. El modo lo fija el workflow desde la variable del repositorio `ADSENSE_MODE` (por defecto `auto`; `off` lo apaga sin tocar código). Aprobación, anuncios automáticos y consentimiento se gestionan en la cuenta de AdSense. Detalles: `src/config/ads.ts`, [SEO-IMPLEMENTATION.md](docs/implementacion/SEO-IMPLEMENTATION.md) y [RESULTADO-DESPLIEGUE.md](docs/informes/RESULTADO-DESPLIEGUE.md). `public/ads.txt` contiene la línea del publisher.
 
 En Windows, detén el preview antes de `npm run build`: mientras sirve `dist/`, Astro no puede vaciar la carpeta (EPERM).
 
-Además del catálogo y las fichas, el portal tiene páginas de géneros y plataformas con contenido suficiente, novedades con RSS en español, guías en español, una página del proyecto (criterios de verificación y créditos de imágenes) y favoritos e historial guardados solo en el navegador. Decisiones SEO, rutas y mantenimiento de portadas y contenido: [SEO-IMPLEMENTATION.md](SEO-IMPLEMENTATION.md).
+Además del catálogo y las fichas, el portal tiene páginas de géneros y plataformas con contenido suficiente, novedades con RSS en español, guías en español, una página del proyecto (criterios de verificación y créditos de imágenes) y favoritos e historial guardados solo en el navegador. Decisiones SEO, rutas y mantenimiento de portadas y contenido: [SEO-IMPLEMENTATION.md](docs/implementacion/SEO-IMPLEMENTATION.md).
 
 ## Publicación
 

@@ -116,7 +116,7 @@ test.describe('búsqueda, filtros y paginación', () => {
   test('paginación en la URL y Atrás', async ({ page }) => {
     await page.goto('/es/');
     await page.locator('#pager a[data-page="2"]').first().click();
-    // Unfiltered pagination now navigates to the static page (PROMPT-CLAUDE-CORRECCIONES.md, A).
+    // Unfiltered pagination now navigates to the static page (encargo de correcciones, punto A; ver docs/informes/RESULTADO-CORRECCIONES.md).
     await expect(page).toHaveURL('/es/pagina/2/');
     await expect(page.locator('.page-num.is-current')).toHaveText('2');
     await page.getByLabel('Género', { exact: true }).selectOption('racing');
