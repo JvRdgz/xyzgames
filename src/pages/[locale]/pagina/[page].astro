@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Catalog from '../../../components/Catalog.astro';
+import { LOCALES, t, type Locale } from '../../../i18n/ui.ts';
+import { games, PAGE_SIZE } from '../../../lib/data.ts';
+
+export function getStaticPaths() {
+  const pages = Math.ceil(games.length / PAGE_SIZE);
+  return LOCALES.flatMap((locale) =>
+    Array.from({ length: pages - 1 }, (_, i) => ({ params: { locale, page: String(i + 2) } })),
+  );
+}
+const locale = Astro.params.locale as Locale;
+const page = Number(Astro.params.page);
+---
+<Base locale={locale} title={`XYZ Games · ${t(locale, 'pagination.status', { n: page, total: Math.ceil(games.length / PAGE_SIZE) })}`} path={`pagina/${page}/`}>
+  <Catalog locale={locale} page={page} />
+</Base>

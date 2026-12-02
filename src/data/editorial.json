@@ -1,0 +1,686 @@
+{
+  "reviewDate": "2026-12-02",
+  "rankReason": "Prioridad editorial importada de catalogo-ps2.json (campo editorialRank, revisión 2026-12-02): apreciación editorial explícita de reconocimiento general, sin cifras de ventas.",
+  "games": {
+    "Grand Theft Auto: San Andreas": {
+      "id": "g001",
+      "slug": "grand-theft-auto-san-andreas",
+      "genre": "action",
+      "aliases": [
+        "GTA SA",
+        "GTA San Andreas",
+        "San Andreas",
+        "SA-MP",
+        "SAMP"
+      ]
+    },
+    "Need for Speed: Most Wanted (2005)": {
+      "id": "g002",
+      "slug": "need-for-speed-most-wanted-2005",
+      "genre": "racing",
+      "aliases": [
+        "NFS MW",
+        "NFSMW",
+        "Most Wanted",
+        "NFS Most Wanted"
+      ]
+    },
+    "Need for Speed: Underground 2": {
+      "id": "g003",
+      "slug": "need-for-speed-underground-2",
+      "genre": "racing",
+      "aliases": [
+        "NFSU2",
+        "NFS U2",
+        "Underground 2",
+        "NFS Underground 2"
+      ]
+    },
+    "Need for Speed: Carbon": {
+      "id": "g004",
+      "slug": "need-for-speed-carbon",
+      "genre": "racing",
+      "aliases": [
+        "NFS Carbon",
+        "NFSC",
+        "Carbon"
+      ]
+    },
+    "God Of War": {
+      "id": "g005",
+      "slug": "god-of-war",
+      "genre": "action",
+      "aliases": [
+        "GoW",
+        "God of War"
+      ]
+    },
+    "Resident Evil 4": {
+      "id": "g006",
+      "slug": "resident-evil-4",
+      "genre": "action",
+      "aliases": [
+        "RE4",
+        "Biohazard 4"
+      ]
+    },
+    "GTA Vice City": {
+      "id": "g007",
+      "slug": "gta-vice-city",
+      "genre": "action",
+      "aliases": [
+        "Grand Theft Auto: Vice City",
+        "Vice City",
+        "GTA VC"
+      ]
+    },
+    "Gran Turismo 3: A-Spec": {
+      "id": "g008",
+      "slug": "gran-turismo-3-a-spec",
+      "genre": "racing",
+      "aliases": [
+        "GT3",
+        "Gran Turismo 3"
+      ]
+    },
+    "Gran Turismo 4": {
+      "id": "g009",
+      "slug": "gran-turismo-4",
+      "genre": "racing",
+      "aliases": [
+        "GT4"
+      ]
+    },
+    "Final Fantasy X": {
+      "id": "g010",
+      "slug": "final-fantasy-x",
+      "genre": "rpg",
+      "aliases": [
+        "FFX",
+        "FF10",
+        "Final Fantasy 10"
+      ]
+    },
+    "Tekken 5": {
+      "id": "g011",
+      "slug": "tekken-5",
+      "genre": "fighting",
+      "aliases": []
+    },
+    "Dragon Ball Z: Budokai Tenkaichi 3": {
+      "id": "g012",
+      "slug": "dragon-ball-z-budokai-tenkaichi-3",
+      "genre": "fighting",
+      "aliases": [
+        "BT3",
+        "Budokai Tenkaichi 3",
+        "Sparking! Meteor"
+      ]
+    },
+    "Burnout 3: Takedown": {
+      "id": "g013",
+      "slug": "burnout-3-takedown",
+      "genre": "racing",
+      "aliases": [
+        "Burnout 3"
+      ]
+    },
+    "Shadow Of The Colossus": {
+      "id": "g014",
+      "slug": "shadow-of-the-colossus",
+      "genre": "adventure",
+      "aliases": [
+        "SotC",
+        "Shadow of the Colossus",
+        "Wander to Kyozou"
+      ]
+    },
+    "Kingdom Hearts": {
+      "id": "g015",
+      "slug": "kingdom-hearts",
+      "genre": "rpg",
+      "aliases": [
+        "KH"
+      ]
+    },
+    "Kingdom Hearts II": {
+      "id": "g016",
+      "slug": "kingdom-hearts-ii",
+      "genre": "rpg",
+      "aliases": [
+        "KH2",
+        "Kingdom Hearts 2"
+      ]
+    },
+    "Need for Speed: Underground": {
+      "id": "g017",
+      "slug": "need-for-speed-underground",
+      "genre": "racing",
+      "aliases": [
+        "NFSU",
+        "NFS U",
+        "NFS Underground"
+      ]
+    },
+    "Battle Stadium D.O.N": {
+      "id": "g018",
+      "slug": "battle-stadium-d-o-n",
+      "genre": "fighting",
+      "aliases": [
+        "Battle Stadium DON"
+      ]
+    },
+    "BLACK": {
+      "id": "g019",
+      "slug": "black",
+      "genre": "shooter",
+      "aliases": [
+        "Black"
+      ]
+    },
+    "Canis Canem Edit (Bully)": {
+      "id": "g020",
+      "slug": "canis-canem-edit-bully",
+      "genre": "action",
+      "aliases": [
+        "Bully",
+        "Canis Canem Edit"
+      ]
+    },
+    "Crash Nitro Kart": {
+      "id": "g021",
+      "slug": "crash-nitro-kart",
+      "genre": "racing",
+      "aliases": [
+        "CNK"
+      ]
+    },
+    "Def Jam: Fight for NY": {
+      "id": "g022",
+      "slug": "def-jam-fight-for-ny",
+      "genre": "fighting",
+      "aliases": [
+        "Def Jam Fight for New York"
+      ]
+    },
+    "Devil May Cry 3: Dante's Awakening": {
+      "id": "g023",
+      "slug": "devil-may-cry-3-dante-s-awakening",
+      "genre": "action",
+      "aliases": [
+        "DMC3",
+        "Devil May Cry 3"
+      ]
+    },
+    "Downhill Domination": {
+      "id": "g024",
+      "slug": "downhill-domination",
+      "genre": "racing",
+      "aliases": []
+    },
+    "Dragon Ball Z: Budokai": {
+      "id": "g025",
+      "slug": "dragon-ball-z-budokai",
+      "genre": "fighting",
+      "aliases": [
+        "Budokai 1",
+        "DBZ Budokai"
+      ]
+    },
+    "Dragon Ball Z: Budokai 2": {
+      "id": "g026",
+      "slug": "dragon-ball-z-budokai-2",
+      "genre": "fighting",
+      "aliases": [
+        "Budokai 2"
+      ]
+    },
+    "Dragon Ball Z: Budokai 3": {
+      "id": "g027",
+      "slug": "dragon-ball-z-budokai-3",
+      "genre": "fighting",
+      "aliases": [
+        "Budokai 3"
+      ]
+    },
+    "Dragon Ball Z: Budokai Tenkaichi": {
+      "id": "g028",
+      "slug": "dragon-ball-z-budokai-tenkaichi",
+      "genre": "fighting",
+      "aliases": [
+        "BT1",
+        "Budokai Tenkaichi"
+      ]
+    },
+    "Dragon Ball Z: Budokai Tenkaichi 2": {
+      "id": "g029",
+      "slug": "dragon-ball-z-budokai-tenkaichi-2",
+      "genre": "fighting",
+      "aliases": [
+        "BT2",
+        "Budokai Tenkaichi 2"
+      ]
+    },
+    "DRIV3R": {
+      "id": "g030",
+      "slug": "driv3r",
+      "genre": "action",
+      "aliases": [
+        "Driver 3"
+      ]
+    },
+    "Enter The Matrix": {
+      "id": "g031",
+      "slug": "enter-the-matrix",
+      "genre": "action",
+      "aliases": [
+        "Matrix"
+      ]
+    },
+    "FIFA 10": {
+      "id": "g032",
+      "slug": "fifa-10",
+      "genre": "sports",
+      "aliases": []
+    },
+    "FIFA 11": {
+      "id": "g033",
+      "slug": "fifa-11",
+      "genre": "sports",
+      "aliases": []
+    },
+    "FIFA 13": {
+      "id": "g034",
+      "slug": "fifa-13",
+      "genre": "sports",
+      "aliases": []
+    },
+    "FIFA 14": {
+      "id": "g035",
+      "slug": "fifa-14",
+      "genre": "sports",
+      "aliases": []
+    },
+    "FIFA Street": {
+      "id": "g036",
+      "slug": "fifa-street",
+      "genre": "sports",
+      "aliases": []
+    },
+    "FIFA Street 2": {
+      "id": "g037",
+      "slug": "fifa-street-2",
+      "genre": "sports",
+      "aliases": []
+    },
+    "Formula One 06": {
+      "id": "g038",
+      "slug": "formula-one-06",
+      "genre": "racing",
+      "aliases": [
+        "F1 06",
+        "Formula 1 06"
+      ]
+    },
+    "Hitman: Blood Money": {
+      "id": "g039",
+      "slug": "hitman-blood-money",
+      "genre": "stealth",
+      "aliases": [
+        "Hitman 4"
+      ]
+    },
+    "Jak and Daxter: The Lost Frontier": {
+      "id": "g040",
+      "slug": "jak-and-daxter-the-lost-frontier",
+      "genre": "platformer",
+      "aliases": [
+        "Jak and Daxter"
+      ]
+    },
+    "Jet Li: Rise to Honor": {
+      "id": "g041",
+      "slug": "jet-li-rise-to-honor",
+      "genre": "action",
+      "aliases": [
+        "Rise to Honor"
+      ]
+    },
+    "Killzone": {
+      "id": "g042",
+      "slug": "killzone",
+      "genre": "shooter",
+      "aliases": []
+    },
+    "Madden NFL 08": {
+      "id": "g043",
+      "slug": "madden-nfl-08",
+      "genre": "sports",
+      "aliases": [
+        "Madden 08"
+      ]
+    },
+    "Marvel vs. Capcom 2": {
+      "id": "g044",
+      "slug": "marvel-vs-capcom-2",
+      "genre": "fighting",
+      "aliases": [
+        "MvC2",
+        "Marvel vs Capcom 2"
+      ]
+    },
+    "Midnight Club 3: DUB Edition": {
+      "id": "g045",
+      "slug": "midnight-club-3-dub-edition",
+      "genre": "racing",
+      "aliases": [
+        "Midnight Club 3",
+        "MC3"
+      ]
+    },
+    "Mortal Kombat: Shaolin Monks": {
+      "id": "g046",
+      "slug": "mortal-kombat-shaolin-monks",
+      "genre": "fighting",
+      "aliases": [
+        "MK Shaolin Monks",
+        "Shaolin Monks"
+      ]
+    },
+    "Naruto Shippuden: Ultimate Ninja 5": {
+      "id": "g047",
+      "slug": "naruto-shippuden-ultimate-ninja-5",
+      "genre": "fighting",
+      "aliases": [
+        "Ultimate Ninja 5",
+        "Naruto Shippuden Ultimate Ninja 5"
+      ]
+    },
+    "NBA Street V3": {
+      "id": "g048",
+      "slug": "nba-street-v3",
+      "genre": "sports",
+      "aliases": [
+        "NBA Street Vol. 3"
+      ]
+    },
+    "Need for Speed: Hot Pursuit 2": {
+      "id": "g049",
+      "slug": "need-for-speed-hot-pursuit-2",
+      "genre": "racing",
+      "aliases": [
+        "NFS HP2",
+        "NFSHP2",
+        "Hot Pursuit 2"
+      ]
+    },
+    "NFL Street": {
+      "id": "g050",
+      "slug": "nfl-street",
+      "genre": "sports",
+      "aliases": []
+    },
+    "NFL Street 2": {
+      "id": "g051",
+      "slug": "nfl-street-2",
+      "genre": "sports",
+      "aliases": []
+    },
+    "PES 6": {
+      "id": "g052",
+      "slug": "pes-6",
+      "genre": "sports",
+      "aliases": [
+        "Pro Evolution Soccer 6",
+        "Winning Eleven 10",
+        "PES6"
+      ]
+    },
+    "Prince Of Persia: The Sands Of Time": {
+      "id": "g053",
+      "slug": "prince-of-persia-the-sands-of-time",
+      "genre": "action",
+      "aliases": [
+        "Prince of Persia",
+        "PoP Sands of Time"
+      ]
+    },
+    "Pro Evolution Soccer 2012": {
+      "id": "g054",
+      "slug": "pro-evolution-soccer-2012",
+      "genre": "sports",
+      "aliases": [
+        "PES 2012",
+        "PES12"
+      ]
+    },
+    "Pro Evolution Soccer 2014": {
+      "id": "g055",
+      "slug": "pro-evolution-soccer-2014",
+      "genre": "sports",
+      "aliases": [
+        "PES 2014",
+        "PES14"
+      ]
+    },
+    "Ratchet & Clank: Size Matters": {
+      "id": "g056",
+      "slug": "ratchet-and-clank-size-matters",
+      "genre": "platformer",
+      "aliases": [
+        "Ratchet and Clank Size Matters"
+      ]
+    },
+    "Resident Evil: Code Veronica": {
+      "id": "g057",
+      "slug": "resident-evil-code-veronica",
+      "genre": "action",
+      "aliases": [
+        "RE Code Veronica",
+        "Code Veronica X"
+      ]
+    },
+    "Resident Evil: Outbreak": {
+      "id": "g058",
+      "slug": "resident-evil-outbreak",
+      "genre": "action",
+      "aliases": [
+        "RE Outbreak"
+      ]
+    },
+    "Spider-Man 2": {
+      "id": "g059",
+      "slug": "spider-man-2",
+      "genre": "action",
+      "aliases": [
+        "Spiderman 2"
+      ]
+    },
+    "Spyro: Enter the Dragonfly": {
+      "id": "g060",
+      "slug": "spyro-enter-the-dragonfly",
+      "genre": "platformer",
+      "aliases": [
+        "Spyro"
+      ]
+    },
+    "SSX 3": {
+      "id": "g061",
+      "slug": "ssx-3",
+      "genre": "sports",
+      "aliases": [
+        "SSX3"
+      ]
+    },
+    "Star Wars: Battlefront 2": {
+      "id": "g062",
+      "slug": "star-wars-battlefront-2",
+      "genre": "shooter",
+      "aliases": [
+        "SWBF2",
+        "Battlefront II",
+        "Star Wars Battlefront II"
+      ]
+    },
+    "Street Fighter Anniversary Collection": {
+      "id": "g063",
+      "slug": "street-fighter-anniversary-collection",
+      "genre": "fighting",
+      "aliases": [
+        "SF Anniversary"
+      ]
+    },
+    "Street Fighter III: 3rd Strike": {
+      "id": "g064",
+      "slug": "street-fighter-iii-3rd-strike",
+      "genre": "fighting",
+      "aliases": [
+        "SF3",
+        "Street Fighter 3 Third Strike"
+      ]
+    },
+    "Tekken 4": {
+      "id": "g065",
+      "slug": "tekken-4",
+      "genre": "fighting",
+      "aliases": []
+    },
+    "The Lord Of The Rings: The Return Of The King": {
+      "id": "g066",
+      "slug": "the-lord-of-the-rings-the-return-of-the-king",
+      "genre": "action",
+      "aliases": [
+        "LOTR Return of the King",
+        "El Retorno del Rey"
+      ]
+    },
+    "The Warriors": {
+      "id": "g067",
+      "slug": "the-warriors",
+      "genre": "action",
+      "aliases": []
+    },
+    "Tom Clancy's Splinter Cell: Chaos Theory": {
+      "id": "g068",
+      "slug": "tom-clancy-s-splinter-cell-chaos-theory",
+      "genre": "stealth",
+      "aliases": [
+        "Splinter Cell Chaos Theory"
+      ]
+    },
+    "Tony Hawk's American Wasteland": {
+      "id": "g069",
+      "slug": "tony-hawk-s-american-wasteland",
+      "genre": "sports",
+      "aliases": [
+        "THAW"
+      ]
+    },
+    "Tony Hawk's Pro Skater 3": {
+      "id": "g070",
+      "slug": "tony-hawk-s-pro-skater-3",
+      "genre": "sports",
+      "aliases": [
+        "THPS3"
+      ]
+    },
+    "Tony Hawk's Underground 2": {
+      "id": "g071",
+      "slug": "tony-hawk-s-underground-2",
+      "genre": "sports",
+      "aliases": [
+        "THUG2"
+      ]
+    },
+    "True Crime: New York City": {
+      "id": "g072",
+      "slug": "true-crime-new-york-city",
+      "genre": "action",
+      "aliases": [
+        "True Crime NYC"
+      ]
+    },
+    "UFC Throwdown": {
+      "id": "g073",
+      "slug": "ufc-throwdown",
+      "genre": "fighting",
+      "aliases": [
+        "UFC 2: Tapout"
+      ]
+    },
+    "Vexx": {
+      "id": "g074",
+      "slug": "vexx",
+      "genre": "platformer",
+      "aliases": []
+    },
+    "Virtua Tennis 2": {
+      "id": "g075",
+      "slug": "virtua-tennis-2",
+      "genre": "sports",
+      "aliases": [
+        "Tennis 2K2"
+      ]
+    },
+    "WWE SmackDown vs. Raw 2010": {
+      "id": "g076",
+      "slug": "wwe-smackdown-vs-raw-2010",
+      "genre": "fighting",
+      "aliases": [
+        "SvR 2010",
+        "SmackDown vs Raw 2010"
+      ]
+    },
+    "WWE SmackDown vs. Raw 2011": {
+      "id": "g077",
+      "slug": "wwe-smackdown-vs-raw-2011",
+      "genre": "fighting",
+      "aliases": [
+        "SvR 2011",
+        "SmackDown vs Raw 2011"
+      ]
+    },
+    "WWE SmackDown! Here Comes the Pain": {
+      "id": "g078",
+      "slug": "wwe-smackdown-here-comes-the-pain",
+      "genre": "fighting",
+      "aliases": [
+        "HCTP",
+        "Here Comes the Pain"
+      ]
+    },
+    "WWE SmackDown! vs. Raw": {
+      "id": "g079",
+      "slug": "wwe-smackdown-vs-raw",
+      "genre": "fighting",
+      "aliases": [
+        "SvR",
+        "SmackDown vs Raw"
+      ]
+    },
+    "Call of Duty 4: Modern Warfare": {
+      "id": "g080",
+      "slug": "call-of-duty-4-modern-warfare",
+      "genre": "shooter",
+      "aliases": [
+        "COD4",
+        "CoD 4",
+        "Modern Warfare"
+      ]
+    },
+    "Tetris": {
+      "id": "g081",
+      "slug": "tetris",
+      "genre": "puzzle",
+      "aliases": []
+    },
+    "Minecraft Classic": {
+      "id": "g082",
+      "slug": "minecraft-classic",
+      "genre": "sandbox",
+      "aliases": [
+        "Minecraft"
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '../styles/global.css';
+import { LOCALES, LOCALE_NAMES, HTML_LANG, t, type Locale } from '../i18n/ui.ts';
+import { reviewDate } from '../lib/data.ts';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description?: string;
+  /** Path after the locale segment, e.g. "" or "juego/tetris/". Used for canonical/hreflang. */
+  path: string;
+}
+const { locale, title, description = t(locale, 'meta.description'), path } = Astro.props;
+const site = Astro.site!;
+const href = (l: string) => new URL(`/${l}/${path}`, site).toString();
+---
+<!doctype html>
+<html lang={HTML_LANG[locale]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={href(locale)} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={href(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={href('es')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={HTML_LANG[locale]} />
+    <meta name="theme-color" content="#10151D" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t(locale, 'nav.skip')}</a>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href={`/${locale}/`} aria-label={t(locale, 'nav.home')}>
+          <span class="brand-mark" aria-hidden="true">XYZ</span><span>XYZ Games</span>
+        </a>
+        <div class="lang">
+          <label for="lang-select">{t(locale, 'nav.language')}</label>
+          <select id="lang-select" data-current={locale}>
+            {LOCALES.map((l) => <option value={l} lang={HTML_LANG[l]} selected={l === locale}>{LOCALE_NAMES[l]}</option>)}
+          </select>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>{t(locale, 'footer.note')}</p>
+        <p>{t(locale, 'footer.review', { date: reviewDate })}</p>
+        <ul class="lang-links" aria-label={t(locale, 'nav.language')}>
+          {LOCALES.map((l) => <li><a href={`/${l}/${path}`} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]} data-lang-link={l}>{LOCALE_NAMES[l]}</a></li>)}
+        </ul>
+      </div>
+    </footer>
+    <script>
+      import { initLanguage } from '../scripts/language.ts';
+      initLanguage();
+    </script>
+  </body>
+</html>

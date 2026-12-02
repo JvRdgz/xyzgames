@@ -1,0 +1,36 @@
+---
+import { LOCALES, LOCALE_NAMES, HTML_LANG } from '../i18n/ui.ts';
+const site = Astro.site!;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XYZ Games</title>
+    <link rel="canonical" href={new URL('/es/', site).toString()} />
+    {LOCALES.map((l) => <link rel="alternate" hreflang={HTML_LANG[l]} href={new URL(`/${l}/`, site).toString()} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/es/', site).toString()} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#10151D" />
+    <script is:inline>
+      // Saved preference → browser language → Spanish. Query string is preserved.
+      (function () {
+        var ok = ['es', 'en', 'fr', 'de', 'pt', 'ru', 'pl', 'it'], l = null;
+        try { l = localStorage.getItem('xyz-locale'); } catch (e) {}
+        if (ok.indexOf(l) < 0) {
+          l = null;
+          var langs = navigator.languages || [navigator.language || ''];
+          for (var i = 0; i < langs.length && !l; i++) { var b = String(langs[i]).toLowerCase().split('-')[0]; if (ok.indexOf(b) >= 0) l = b; }
+        }
+        location.replace('/' + (l || 'es') + '/' + location.search + location.hash);
+      })();
+    </script>
+    <style>body{margin:0;background:#10151d;color:#f1f4f8;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}a{color:#c6f36a;display:inline-block;padding:10px}</style>
+  </head>
+  <body>
+    <nav aria-label="Idioma / Language">
+      {LOCALES.map((l) => <a href={`/${l}/`} hreflang={HTML_LANG[l]} lang={HTML_LANG[l]}>{LOCALE_NAMES[l]}</a>)}
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "description": "Inventario secundario: ejemplos del catálogo general tomados de XYZ-Games-Claude.md. El título de otras plataformas incluido en catalogo-ps2.json se importa directamente desde ese archivo.",
+  "games": [
+    {
+      "title": "Tetris",
+      "platforms": ["Otras"],
+      "platformSource": "https://tetris.com/",
+      "editorialRank": 81,
+      "destinations": [
+        {
+          "url": "https://play.tetris.com/",
+          "source": "https://tetris.com/",
+          "edition": "Tetris® oficial · navegador",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
+    },
+    {
+      "title": "Minecraft Classic",
+      "platforms": ["PC"],
+      "platformSource": "https://classic.minecraft.net/",
+      "editorialRank": 82,
+      "destinations": [
+        {
+          "url": "https://classic.minecraft.net/",
+          "source": "https://classic.minecraft.net/",
+          "edition": "Classic · edición web oficial",
+          "variant": "original",
+          "browserPlatform": "Web",
+          "requirements": ["keyboard", "webgl"]
+        }
+      ]
+    }
+  ]
+}

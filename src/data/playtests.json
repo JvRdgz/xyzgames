@@ -1,0 +1,37 @@
+{
+  "description": "Pruebas de interacción propias («partida probada»). Solo 'pass' cuenta como partida probada: se ha entrado en una partida real. 'partial' documenta lo observado sin llegar a jugar. Campos obligatorios: url, date, browser, device, result, notes.",
+  "tests": [
+    {
+      "url": "https://play.samp.directory/es",
+      "date": "2026-12-02",
+      "browser": "Chromium (navegador integrado de Claude)",
+      "device": "Escritorio macOS",
+      "result": "pass",
+      "notes": "Entrada como invitado sin cuenta: carga el servidor con chat de jugadores, minimapa y selección de rol."
+    },
+    {
+      "url": "https://nfsmwonline.com/",
+      "date": "2026-12-02",
+      "browser": "Chromium (navegador integrado de Claude)",
+      "device": "Escritorio macOS",
+      "result": "partial",
+      "notes": "«Play free» lleva a /login: exige iniciar sesión o crear cuenta. No se creó cuenta."
+    },
+    {
+      "url": "https://nfsmwested.lauta.site/",
+      "date": "2026-12-02",
+      "browser": "Chromium (navegador integrado de Claude)",
+      "device": "Escritorio macOS",
+      "result": "partial",
+      "notes": "Arranca la versión PS2 por WebGPU (~10 MB) y reproduce las cinemáticas a 60 fps. No se llegó a conducir."
+    },
+    {
+      "url": "https://nfscrb.xyz/",
+      "date": "2026-12-02",
+      "browser": "Chromium (navegador integrado de Claude)",
+      "device": "Escritorio macOS",
+      "result": "partial",
+      "notes": "Modo «Play alone»: descarga datos y prepara recursos (315/316). Prueba detenida a petición del usuario antes de conducir."
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "description": "Candidatos pendientes de verificación. No se publican en el catálogo hasta pasar a catalogo-ps2.json u other-platforms.json.",
+  "candidates": []
+}

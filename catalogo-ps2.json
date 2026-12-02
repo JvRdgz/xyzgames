@@ -1,0 +1,1133 @@
+{
+  "reviewDate": "2026-12-02",
+  "verification": "Destinos documentados. Prueba interactiva pendiente.",
+  "games": [
+    {
+      "title": "Grand Theft Auto: San Andreas",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://play.samp.directory/es",
+          "source": "https://play.samp.directory/es",
+          "edition": "SA-MP · multijugador"
+        },
+        {
+          "url": "https://bigpicture.playtab.fun/game/gta-san-andreas-ps2-version",
+          "source": "https://bigpicture.playtab.fun/game/gta-san-andreas-ps2-version",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 1
+    },
+    {
+      "title": "Need for Speed: Most Wanted (2005)",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://nfsmwonline.com/",
+          "source": "https://nfsonline.org/nfs-most-wanted-online/browser/",
+          "edition": "Cuenta"
+        },
+        {
+          "url": "https://nfsmwested.lauta.site/",
+          "source": "https://www.inxanitylabs.com/games/nfs-most-wanted",
+          "edition": ""
+        },
+        {
+          "url": "https://nfsmostwanted.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "Xbox 360"
+        },
+        {
+          "url": "https://web.nfsmwo.com/",
+          "source": "https://nfsonline.org/nfs-most-wanted-online/browser/",
+          "edition": "MWO"
+        }
+      ],
+      "editorialRank": 2
+    },
+    {
+      "title": "Need for Speed: Underground 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://nfsu2.xyz/",
+          "source": "https://github.com/th0mk/nfsu2-web",
+          "edition": "PC"
+        },
+        {
+          "url": "https://bigpicture.playtab.fun/game/nfsu2-online",
+          "source": "https://bigpicture.playtab.fun/game/nfsu2-online",
+          "edition": ""
+        },
+        {
+          "url": "https://nfsunderground2.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PS2"
+        },
+        {
+          "url": "https://nfsunderground2.site/",
+          "source": "https://www.inxanitylabs.com/games/need-for-speed-underground-2",
+          "edition": "PS2"
+        }
+      ],
+      "editorialRank": 3
+    },
+    {
+      "title": "Need for Speed: Carbon",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://nfscrb.xyz/",
+          "source": "https://portedgames.com/need-for-speed-carbon-browser/",
+          "edition": "PC"
+        }
+      ],
+      "editorialRank": 4
+    },
+    {
+      "title": "God Of War",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/god-of-war",
+          "source": "https://bigpicture.playtab.fun/game/god-of-war",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 5
+    },
+    {
+      "title": "Resident Evil 4",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/resident-evil-4",
+          "source": "https://bigpicture.playtab.fun/game/resident-evil-4",
+          "edition": ""
+        },
+        {
+          "url": "https://residentevil4.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/resident-evil-4",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 6
+    },
+    {
+      "title": "GTA Vice City",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/gta-vice-city",
+          "source": "https://bigpicture.playtab.fun/game/gta-vice-city",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 7
+    },
+    {
+      "title": "Gran Turismo 3: A-Spec",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/gran-turismo-3",
+          "source": "https://bigpicture.playtab.fun/game/gran-turismo-3",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 8
+    },
+    {
+      "title": "Gran Turismo 4",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://granturismo4.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/gran-turismo-4",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 9
+    },
+    {
+      "title": "Final Fantasy X",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/final-fantasy-x",
+          "source": "https://bigpicture.playtab.fun/game/final-fantasy-x",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 10
+    },
+    {
+      "title": "Tekken 5",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://tekken5.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/tekken-5",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 11
+    },
+    {
+      "title": "Dragon Ball Z: Budokai Tenkaichi 3",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/budokai-tenkaichi-3",
+          "source": "https://bigpicture.playtab.fun/game/budokai-tenkaichi-3",
+          "edition": ""
+        },
+        {
+          "url": "https://dragonballbt3.online/",
+          "source": "https://www.inxanitylabs.com/games/ps2",
+          "edition": ""
+        },
+        {
+          "url": "https://dragonballbt3.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PS2"
+        }
+      ],
+      "editorialRank": 12
+    },
+    {
+      "title": "Burnout 3: Takedown",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/burnout-3-takedown-ps2",
+          "source": "https://bigpicture.playtab.fun/game/burnout-3-takedown-ps2",
+          "edition": ""
+        },
+        {
+          "url": "https://burnout3.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PS2"
+        }
+      ],
+      "editorialRank": 13
+    },
+    {
+      "title": "Shadow Of The Colossus",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/shadow-of-the-colossus",
+          "source": "https://bigpicture.playtab.fun/game/shadow-of-the-colossus",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 14
+    },
+    {
+      "title": "Kingdom Hearts",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/kingdom-hearts",
+          "source": "https://bigpicture.playtab.fun/game/kingdom-hearts",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 15
+    },
+    {
+      "title": "Kingdom Hearts II",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/kingdom-hearts-2",
+          "source": "https://bigpicture.playtab.fun/game/kingdom-hearts-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 16
+    },
+    {
+      "title": "Need for Speed: Underground",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://nfsu.lol/",
+          "source": "https://nfsu.lol/",
+          "edition": "PC"
+        },
+        {
+          "url": "https://nfsu.cc/",
+          "source": "https://nfsu.cc/blog/en/play-need-for-speed-underground-online.html",
+          "edition": "PC"
+        }
+      ],
+      "editorialRank": 17
+    },
+    {
+      "title": "Battle Stadium D.O.N",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://battlestadium.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/battle-stadium-don",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 18
+    },
+    {
+      "title": "BLACK",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/black",
+          "source": "https://bigpicture.playtab.fun/game/black",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/noir/",
+          "source": "https://www.inxanitylabs.com/games/black",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 19
+    },
+    {
+      "title": "Canis Canem Edit (Bully)",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/canis-canem-edit-bully",
+          "source": "https://bigpicture.playtab.fun/game/canis-canem-edit-bully",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 20
+    },
+    {
+      "title": "Crash Nitro Kart",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://crashnitrokart.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/crash-nitro-kart",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 21
+    },
+    {
+      "title": "Def Jam: Fight for NY",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/def-jam-fight-for-ny-2",
+          "source": "https://bigpicture.playtab.fun/game/def-jam-fight-for-ny-2",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/djffny/",
+          "source": "https://www.inxanitylabs.com/games/def-jam-fight-for-ny",
+          "edition": ""
+        },
+        {
+          "url": "https://def-jam.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PS2"
+        }
+      ],
+      "editorialRank": 22
+    },
+    {
+      "title": "Devil May Cry 3: Dante's Awakening",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/dmc-3-dantes-awakening",
+          "source": "https://bigpicture.playtab.fun/game/dmc-3-dantes-awakening",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/dmc3da/",
+          "source": "https://www.inxanitylabs.com/games/devil-may-cry-3",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 23
+    },
+    {
+      "title": "Downhill Domination",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/downhill-domination-2",
+          "source": "https://bigpicture.playtab.fun/game/downhill-domination-2",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/dhd/",
+          "source": "https://www.inxanitylabs.com/games/downhill-domination",
+          "edition": ""
+        },
+        {
+          "url": "https://downhilldomination.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PS2"
+        }
+      ],
+      "editorialRank": 24
+    },
+    {
+      "title": "Dragon Ball Z: Budokai",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://budokai1online.win/",
+          "source": "https://www.inxanitylabs.com/games/dragon-ball-z-budokai",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 25
+    },
+    {
+      "title": "Dragon Ball Z: Budokai 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://budokai2onlline.cc/",
+          "source": "https://www.inxanitylabs.com/games/dragon-ball-z-budokai-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 26
+    },
+    {
+      "title": "Dragon Ball Z: Budokai 3",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://dragonballbudokai3.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/dragon-ball-z-budokai-3",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 27
+    },
+    {
+      "title": "Dragon Ball Z: Budokai Tenkaichi",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/budokai-tenkaichi",
+          "source": "https://bigpicture.playtab.fun/game/budokai-tenkaichi",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 28
+    },
+    {
+      "title": "Dragon Ball Z: Budokai Tenkaichi 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/budokai-tenkaichi-2-2",
+          "source": "https://bigpicture.playtab.fun/game/budokai-tenkaichi-2-2",
+          "edition": ""
+        },
+        {
+          "url": "https://dragonballbt2.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/dragon-ball-z-budokai-tenkaichi-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 29
+    },
+    {
+      "title": "DRIV3R",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/driv3r",
+          "source": "https://bigpicture.playtab.fun/game/driv3r",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/dvr3/",
+          "source": "https://www.inxanitylabs.com/games/driv3r",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 30
+    },
+    {
+      "title": "Enter The Matrix",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/enter-the-matrix",
+          "source": "https://bigpicture.playtab.fun/game/enter-the-matrix",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/etm/",
+          "source": "https://www.inxanitylabs.com/games/enter-the-matrix",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 31
+    },
+    {
+      "title": "FIFA 10",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://fifa10.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PSP"
+        }
+      ],
+      "editorialRank": 32
+    },
+    {
+      "title": "FIFA 11",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://fifa11.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/fifa-11",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 33
+    },
+    {
+      "title": "FIFA 13",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/fifa-13",
+          "source": "https://bigpicture.playtab.fun/game/fifa-13",
+          "edition": ""
+        },
+        {
+          "url": "https://fifa13.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PS2"
+        }
+      ],
+      "editorialRank": 34
+    },
+    {
+      "title": "FIFA 14",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://fifa14.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PSP"
+        }
+      ],
+      "editorialRank": 35
+    },
+    {
+      "title": "FIFA Street",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/fifa-street",
+          "source": "https://bigpicture.playtab.fun/game/fifa-street",
+          "edition": ""
+        },
+        {
+          "url": "https://fifastreet.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PS2"
+        }
+      ],
+      "editorialRank": 36
+    },
+    {
+      "title": "FIFA Street 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/fifa-street-2-2",
+          "source": "https://bigpicture.playtab.fun/game/fifa-street-2-2",
+          "edition": ""
+        },
+        {
+          "url": "https://fifastreet2.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PS2"
+        }
+      ],
+      "editorialRank": 37
+    },
+    {
+      "title": "Formula One 06",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://f12006.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/f1-06",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 38
+    },
+    {
+      "title": "Hitman: Blood Money",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/hitman-blood-money",
+          "source": "https://bigpicture.playtab.fun/game/hitman-blood-money",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/hitbm/",
+          "source": "https://www.inxanitylabs.com/games/hitman-blood-money",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 39
+    },
+    {
+      "title": "Jak and Daxter: The Lost Frontier",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://jakdaxterlostfrontier.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PSP"
+        }
+      ],
+      "editorialRank": 40
+    },
+    {
+      "title": "Jet Li: Rise to Honor",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/jet-li-rise-to-honor",
+          "source": "https://bigpicture.playtab.fun/game/jet-li-rise-to-honor",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 41
+    },
+    {
+      "title": "Killzone",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/killzone",
+          "source": "https://bigpicture.playtab.fun/game/killzone",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/kz/",
+          "source": "https://www.inxanitylabs.com/games/killzone",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 42
+    },
+    {
+      "title": "Madden NFL 08",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://maddennfl08.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/madden-nfl-08",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 43
+    },
+    {
+      "title": "Marvel vs. Capcom 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://marvelvscapcom2.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/marvel-vs-capcom-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 44
+    },
+    {
+      "title": "Midnight Club 3: DUB Edition",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://midnighhtclub3.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PSP"
+        }
+      ],
+      "editorialRank": 45
+    },
+    {
+      "title": "Mortal Kombat: Shaolin Monks",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://mortalkombatsm.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/mk-shaolin-monks",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 46
+    },
+    {
+      "title": "Naruto Shippuden: Ultimate Ninja 5",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://narutoshippuden5.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/naruto-shippuden-ultimate-ninja-5",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 47
+    },
+    {
+      "title": "NBA Street V3",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://nbastreet3.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/nba-street-v3",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 48
+    },
+    {
+      "title": "Need for Speed: Hot Pursuit 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://nfshp2.fyi/",
+          "source": "https://www.inxanitylabs.com/games/need-for-speed-hot-pursuit-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 49
+    },
+    {
+      "title": "NFL Street",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://nflstreet.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/nfl-street",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 50
+    },
+    {
+      "title": "NFL Street 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://nilstreet.playthecombine.com/",
+          "source": "https://www.inxanitylabs.com/games/nfl-street-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 51
+    },
+    {
+      "title": "PES 6",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/pes-6",
+          "source": "https://bigpicture.playtab.fun/game/pes-6",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 52
+    },
+    {
+      "title": "Prince Of Persia: The Sands Of Time",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/prince-of-persia-the-sands-of-time",
+          "source": "https://bigpicture.playtab.fun/game/prince-of-persia-the-sands-of-time",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/pop1/",
+          "source": "https://www.inxanitylabs.com/games/prince-of-persia-the-sands-of-time",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 53
+    },
+    {
+      "title": "Pro Evolution Soccer 2012",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://pes12.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/pes-2012",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 54
+    },
+    {
+      "title": "Pro Evolution Soccer 2014",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://pes14.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PSP"
+        }
+      ],
+      "editorialRank": 55
+    },
+    {
+      "title": "Ratchet & Clank: Size Matters",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://ratchetclanksizematters.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PSP"
+        }
+      ],
+      "editorialRank": 56
+    },
+    {
+      "title": "Resident Evil: Code Veronica",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/resident-evil-code-veronica",
+          "source": "https://bigpicture.playtab.fun/game/resident-evil-code-veronica",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/recv/",
+          "source": "https://www.inxanitylabs.com/games/resident-evil-code-veronica-x",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 57
+    },
+    {
+      "title": "Resident Evil: Outbreak",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/resident-evil-outbreak",
+          "source": "https://bigpicture.playtab.fun/game/resident-evil-outbreak",
+          "edition": ""
+        },
+        {
+          "url": "https://outbreakweb.com/",
+          "source": "https://www.inxanitylabs.com/games/resident-evil-outbreak",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 58
+    },
+    {
+      "title": "Spider-Man 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://spiderman2.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/spider-man-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 59
+    },
+    {
+      "title": "Spyro: Enter the Dragonfly",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/spyro-enter-the-dragonfly",
+          "source": "https://bigpicture.playtab.fun/game/spyro-enter-the-dragonfly",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/spyr1/",
+          "source": "https://www.inxanitylabs.com/games/spyro-enter-the-dragonfly",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 60
+    },
+    {
+      "title": "SSX 3",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://ssx3.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/ssx-3",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 61
+    },
+    {
+      "title": "Star Wars: Battlefront 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/star-wars-battlefront-2",
+          "source": "https://bigpicture.playtab.fun/game/star-wars-battlefront-2",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/swbf2/",
+          "source": "https://www.inxanitylabs.com/games/star-wars-battlefront-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 62
+    },
+    {
+      "title": "Street Fighter Anniversary Collection",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://streetfighteranniversary.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/street-fighter-anniversary-collection",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 63
+    },
+    {
+      "title": "Street Fighter III: 3rd Strike",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://streetfighter3.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/street-fighter-iii-3rd-strike",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 64
+    },
+    {
+      "title": "Tekken 4",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://tekken4.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/tekken-4",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 65
+    },
+    {
+      "title": "The Lord Of The Rings: The Return Of The King",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/the-lord-of-the-ring-trotk",
+          "source": "https://bigpicture.playtab.fun/game/the-lord-of-the-ring-trotk",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 66
+    },
+    {
+      "title": "The Warriors",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://thewarriors.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/the-warriors",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 67
+    },
+    {
+      "title": "Tom Clancy's Splinter Cell: Chaos Theory",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/splinter-cell-chaos-theory",
+          "source": "https://bigpicture.playtab.fun/game/splinter-cell-chaos-theory",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 68
+    },
+    {
+      "title": "Tony Hawk's American Wasteland",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/american-wasteland",
+          "source": "https://bigpicture.playtab.fun/game/american-wasteland",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/thaw/",
+          "source": "https://www.inxanitylabs.com/games/tony-hawks-american-wasteland",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 69
+    },
+    {
+      "title": "Tony Hawk's Pro Skater 3",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://tonyhawkpro3.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/tony-hawks-pro-skater-3",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 70
+    },
+    {
+      "title": "Tony Hawk's Underground 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://tonyhawksunderground2.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/tony-hawks-underground-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 71
+    },
+    {
+      "title": "True Crime: New York City",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/true-crime-new-york-city",
+          "source": "https://bigpicture.playtab.fun/game/true-crime-new-york-city",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/tcnyc/",
+          "source": "https://www.inxanitylabs.com/games/true-crime-new-york-city",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 72
+    },
+    {
+      "title": "UFC Throwdown",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://ufc2.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/ufc-throwdown",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 73
+    },
+    {
+      "title": "Vexx",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://bigpicture.playtab.fun/game/vexx",
+          "source": "https://bigpicture.playtab.fun/game/vexx",
+          "edition": ""
+        },
+        {
+          "url": "https://ps2.playtab.fun/vxx/",
+          "source": "https://www.inxanitylabs.com/games/vexx",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 74
+    },
+    {
+      "title": "Virtua Tennis 2",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://virtuatennis2.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/virtua-tennis-2",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 75
+    },
+    {
+      "title": "WWE SmackDown vs. Raw 2010",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://wwe2010.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/wwe-smackdown-vs-raw-2010",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 76
+    },
+    {
+      "title": "WWE SmackDown vs. Raw 2011",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://wwe2011.gamingretro.online/",
+          "source": "https://gamingretro.online/",
+          "edition": "PSP"
+        }
+      ],
+      "editorialRank": 77
+    },
+    {
+      "title": "WWE SmackDown! Here Comes the Pain",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://wwepain.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/wwe-here-comes-the-pain",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 78
+    },
+    {
+      "title": "WWE SmackDown! vs. Raw",
+      "platform": "PS2",
+      "destinations": [
+        {
+          "url": "https://smackdownvsraw.gamingretro.online/",
+          "source": "https://www.inxanitylabs.com/games/wwe-smackdown-vs-raw",
+          "edition": ""
+        }
+      ],
+      "editorialRank": 79
+    }
+  ],
+  "otherPlatforms": [
+    {
+      "title": "Call of Duty 4: Modern Warfare",
+      "platform": "PC / PS3",
+      "url": "https://mw.slqnt.dev/",
+      "edition": "PC · campaña · requiere los archivos originales de Steam",
+      "source": "https://playable.wtf/games/modern-warfare-browser/"
+    }
+  ]
+}

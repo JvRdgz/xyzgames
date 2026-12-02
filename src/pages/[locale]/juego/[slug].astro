@@ -1,0 +1,109 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LOCALES, t, type Locale, type UiKey } from '../../../i18n/ui.ts';
+import { games } from '../../../lib/data.ts';
+import { cardView, editionName, platformLabel } from '../../../lib/view.ts';
+import { hueOf } from '../../../lib/card-html.ts';
+import type { Game } from '../../../lib/catalog.ts';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) => games.map((game) => ({ params: { locale, slug: game.slug }, props: { game } })));
+}
+const locale = Astro.params.locale as Locale;
+const { game } = Astro.props as { game: Game };
+const view = cardView(locale, game);
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+const date = (iso: string) => fmt.format(new Date(iso));
+const platforms = game.platforms.map((p) => platformLabel(locale, p)).join(' / ');
+const launchable = new Set([game.primary, ...game.alternatives].filter(Boolean).map((d) => d!.id));
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+---
+<Base locale={locale} title={`${game.title} · XYZ Games`} description={t(locale, 'detail.description', { title: game.title, platforms })} path={`juego/${game.slug}/`}>
+  <nav class="breadcrumb" aria-label={t(locale, 'detail.breadcrumb')}>
+    <ol>
+      <li><a href={`/${locale}/`}>XYZ Games</a></li>
+      <li><a href={`/${locale}/`} id="back-to-catalog">{t(locale, 'detail.catalog')}</a></li>
+      <li aria-current="page">{game.title}</li>
+    </ol>
+  </nav>
+
+  <div class="detail-head">
+    <div>
+      {view.primary ? (
+        <a class="card-cover" href={view.primary.url} {...ext} tabindex="-1" aria-label={t(locale, 'card.openAria', { title: game.title, host: view.primary.host })}>
+          <span class="cover" style={`--hue:${hueOf(game.id)}`} aria-hidden="true"><span class="cover-platform">{platforms}</span><span class="cover-title">{game.title}</span></span>
+        </a>
+      ) : (
+        <span class="cover" style={`--hue:${hueOf(game.id)}`} aria-hidden="true"><span class="cover-platform">{platforms}</span><span class="cover-title">{game.title}</span></span>
+      )}
+    </div>
+    <div>
+      <h1 class="page-title">{game.title}</h1>
+      <p class="intro">{t(locale, 'detail.description', { title: game.title, platforms })}</p>
+      <dl class="facts">
+        <dt>{t(locale, 'detail.historic')}</dt><dd>{platforms}</dd>
+        <dt>{t(locale, 'detail.genre')}</dt><dd>{view.genreLabel}</dd>
+        <dt>{t(locale, 'card.webBuild')}</dt><dd>{view.webBuild}</dd>
+        <dt>{t(locale, 'detail.rank')}</dt><dd>{game.editorialRank}</dd>
+      </dl>
+      <div class="detail-cta">
+        {view.primary ? (
+          <a class="btn-play" href={view.primary.url} {...ext} aria-label={t(locale, 'card.openAria', { title: game.title, host: view.primary.host })} data-launch="detail">
+            <span class="btn-label">{view.playable ? t(locale, 'card.play') : t(locale, 'card.open')} <span aria-hidden="true">↗</span></span>
+            <span class="btn-host">{view.primary.host}</span>
+          </a>
+        ) : (
+          <p class="note" role="status">{t(locale, 'detail.noLaunch')}</p>
+        )}
+      </div>
+      <p class="note">{t(locale, 'detail.languageNote')}</p>
+    </div>
+  </div>
+
+  <h2 class="section-title" id="versiones">{t(locale, 'detail.editions')}</h2>
+  {game.editions.map((e) => (
+    <section class="edition" aria-labelledby={`${e.id}-h`}>
+      <h3 id={`${e.id}-h`}>{editionName(locale, e)}</h3>
+      <p class="ed-meta">
+        {t(locale, 'detail.modality')}: {t(locale, `variant.${e.variant}` as UiKey)} ·{' '}
+        {t(locale, 'card.webBuild')}: {e.browserPlatform ?? t(locale, 'card.unknown')} ·{' '}
+        {t(locale, 'detail.requirements')}: {e.requirements.length ? e.requirements.map((r) => t(locale, `req.${r}` as UiKey)).join(', ') : t(locale, 'req.none')}
+      </p>
+      <ul class="dest-list">
+        {e.destinations.map((d) => (
+          <li class:list={['dest', { 'is-primary': d.id === game.primary?.id }]}>
+            <div class="dest-top">
+              {launchable.has(d.id) ? (
+                <a class="dest-link" href={d.url} {...ext} data-launch="detail-version">{d.host} <span aria-hidden="true">↗</span><span class="sr-only"> {t(locale, 'common.newTab')}</span></a>
+              ) : (
+                <span class="dest-link">{d.host}</span>
+              )}
+              {d.id === game.primary?.id && <span class="tag-primary">{t(locale, 'detail.primary')}</span>}
+              {d.health === 'excluded' && <span class="tag-excluded">{t(locale, 'health.excluded')}</span>}
+            </div>
+            <dl>
+              <dt>{t(locale, 'detail.evidence')}</dt>
+              <dd><span class={`ev ev-${d.evidence}`}>{t(locale, `evidence.${d.evidence}` as UiKey)}</span> · {t(locale, `health.${d.health}` as UiKey)}</dd>
+              <dt>{t(locale, 'detail.lastCheck')}</dt>
+              <dd>{d.technicalCheck ? `${date(d.technicalCheck.date)} · ${d.technicalCheck.detail}` : t(locale, 'health.unchecked')}</dd>
+              <dt>{t(locale, 'detail.lastPlaytest')}</dt>
+              <dd>{d.playtest ? `${date(d.playtest.date)} · ${d.playtest.browser} · ${d.playtest.device} · ${d.playtest.result}` : t(locale, 'detail.notPlaytested')}</dd>
+              <dt>{t(locale, 'detail.source')}</dt>
+              <dd><a href={d.source} {...ext}>{new URL(d.source).hostname}</a></dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <script>
+    import { LAST_CATALOG_KEY } from '../../../scripts/catalog.ts';
+    // «Juegos» returns to the catalogue with the last search and filters.
+    const a = document.getElementById('back-to-catalog') as HTMLAnchorElement | null;
+    try {
+      const search = sessionStorage.getItem(LAST_CATALOG_KEY);
+      if (a && search) a.href = a.pathname + search;
+    } catch { /* storage disabled */ }
+  </script>
+</Base>

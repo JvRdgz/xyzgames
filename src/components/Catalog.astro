@@ -1,0 +1,63 @@
+---
+import { GENRES, HISTORIC_PLATFORMS } from '../lib/catalog.ts';
+import { games, PAGE_SIZE } from '../lib/data.ts';
+import { cardView, cardStrings, platformLabel } from '../lib/view.ts';
+import { cardHtml, countText, paginationHtml } from '../lib/card-html.ts';
+import { paginate } from '../lib/search.ts';
+import { t, type Locale, type UiKey } from '../i18n/ui.ts';
+
+interface Props { locale: Locale; page: number }
+const { locale, page } = Astro.props;
+const strings = cardStrings(locale);
+const views = games.map((g) => cardView(locale, g));
+const { slice, pages } = paginate(views, page, PAGE_SIZE);
+const pageHref = (n: number) => (n === 1 ? `/${locale}/` : `/${locale}/pagina/${n}/`);
+const genres = [...GENRES].filter((g) => games.some((x) => x.genre === g))
+  .sort((a, b) => t(locale, `genre.${a}` as UiKey).localeCompare(t(locale, `genre.${b}` as UiKey), locale));
+const config = { locale, strings, pageSize: PAGE_SIZE, indexUrl: `/${locale}/index.json`, total: views.length, ssrPage: page };
+---
+<h1 class="page-title">XYZ Games</h1>
+<p class="intro">{t(locale, 'catalog.intro')}</p>
+
+<form class="filters" id="filters" role="search" action={`/${locale}/`} method="get">
+  <div class="field field-search">
+    <label for="q">{t(locale, 'search.label')}</label>
+    <input id="q" name="q" type="search" placeholder={t(locale, 'search.placeholder')} autocomplete="off" spellcheck="false" enterkeyhint="search" />
+  </div>
+  <div class="field">
+    <label for="plataforma">{t(locale, 'filter.platform')}</label>
+    <select id="plataforma" name="plataforma">
+      <option value="">{t(locale, 'filter.allPlatforms')}</option>
+      {HISTORIC_PLATFORMS.map((p) => <option value={p}>{platformLabel(locale, p)}</option>)}
+    </select>
+  </div>
+  <div class="field">
+    <label for="genero">{t(locale, 'filter.genre')}</label>
+    <select id="genero" name="genero">
+      <option value="">{t(locale, 'filter.allGenres')}</option>
+      {genres.map((g) => <option value={g}>{t(locale, `genre.${g}` as UiKey)}</option>)}
+    </select>
+  </div>
+  <noscript><button class="btn" type="submit">{t(locale, 'search.label')}</button></noscript>
+</form>
+
+<div class="toolbar">
+  <p class="count" id="count" aria-live="polite">{countText(strings, locale, views.length)}</p>
+  <button type="button" class="btn btn-clear" id="clear" hidden>{t(locale, 'filter.clear')}</button>
+</div>
+
+<div class="empty" id="empty" hidden>
+  <p id="empty-text"></p>
+  <button type="button" class="btn" id="empty-clear">{t(locale, 'filter.clear')}</button>
+</div>
+
+<div id="grid" class="grid" set:html={slice.map((v) => cardHtml(v, strings)).join('')} />
+<div id="pager" set:html={paginationHtml(strings, page, pages, pageHref)} />
+
+<p class="legend">{t(locale, 'evidence.legend')}</p>
+
+<script type="application/json" id="catalog-config" set:html={JSON.stringify(config).replace(/</g, '\\u003c')} />
+<script>
+  import { initCatalog } from '../scripts/catalog.ts';
+  initCatalog();
+</script>
