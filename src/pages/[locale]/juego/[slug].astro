@@ -12,7 +12,7 @@ export function getStaticPaths() {
 const locale = Astro.params.locale as Locale;
 const { game } = Astro.props as { game: Game };
 const view = cardView(locale, game);
-const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
+const fmt = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'Europe/Madrid' });
 const date = (iso: string) => fmt.format(new Date(iso));
 const platforms = game.platforms.map((p) => platformLabel(locale, p)).join(' / ');
 const launchable = new Set([game.primary, ...game.alternatives].filter(Boolean).map((d) => d!.id));
