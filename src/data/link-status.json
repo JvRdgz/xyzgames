@@ -1044,6 +1044,15 @@
       "title": "SmackDown! Here Comes the Pain Online | Juega gratis",
       "outcome": "ok",
       "detail": "HTTP 200"
+    },
+    "https://wix3.com/ps2/gtfor/": {
+      "url": "https://wix3.com/ps2/gtfor/",
+      "checkedAt": "2026-12-04T19:08:17.722422Z",
+      "httpStatus": 200,
+      "finalUrl": "https://wix3.com/ps2/gtfor/",
+      "title": "GTA IV",
+      "outcome": "ok",
+      "detail": "HTTP 200; página de lanzamiento GTA IV accesible. Partida no probada."
     }
   }
 }

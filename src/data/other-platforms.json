@@ -3,7 +3,9 @@
   "games": [
     {
       "title": "Tetris",
-      "platforms": ["Otras"],
+      "platforms": [
+        "Otras"
+      ],
       "platformSource": "https://tetris.com/",
       "editorialRank": 81,
       "destinations": [
@@ -18,7 +20,9 @@
     },
     {
       "title": "Minecraft Classic",
-      "platforms": ["PC"],
+      "platforms": [
+        "PC"
+      ],
       "platformSource": "https://classic.minecraft.net/",
       "editorialRank": 82,
       "destinations": [
@@ -28,7 +32,29 @@
           "edition": "Classic · edición web oficial",
           "variant": "original",
           "browserPlatform": "Web",
-          "requirements": ["keyboard", "webgl"]
+          "requirements": [
+            "keyboard",
+            "webgl"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Grand Theft Auto IV",
+      "platforms": [
+        "PS3",
+        "PC"
+      ],
+      "platformSource": "https://www.rockstargames.com/games/IV",
+      "editorialRank": 0,
+      "rankReason": "Prioridad editorial solicitada por el propietario el 2026-12-04: GTA IV encabeza el catálogo.",
+      "reviewDate": "2026-12-04",
+      "destinations": [
+        {
+          "url": "https://wix3.com/ps2/gtfor/",
+          "source": "https://wix3.com/ps2/gtfor/",
+          "edition": "GTA IV · navegador",
+          "variant": "unspecified"
         }
       ]
     }

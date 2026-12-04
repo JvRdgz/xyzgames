@@ -32,7 +32,7 @@ describe('importación del catálogo', () => {
     expect(byTitle('Call of Duty 4: Modern Warfare').platforms).toEqual(['PC', 'PS3']);
     expect(byTitle('Tetris')).toBeDefined();
     expect(byTitle('Minecraft Classic')).toBeDefined();
-    expect(games).toHaveLength(82);
+    expect(games).toHaveLength(83);
   });
   it('conserva todos los destinos alternativos', () => {
     const mw = byTitle('Need for Speed: Most Wanted (2005)');
@@ -42,8 +42,8 @@ describe('importación del catálogo', () => {
     expect(validateCatalog(inputs, games).filter((i) => i.level === 'error')).toEqual([]);
   });
   it('ordena por prioridad editorial ascendente', () => {
-    expect(games.slice(0, 4).map((g) => g.title)).toEqual([
-      'Grand Theft Auto: San Andreas', 'Need for Speed: Most Wanted (2005)', 'Need for Speed: Underground 2', 'Need for Speed: Carbon',
+    expect(games.slice(0, 5).map((g) => g.title)).toEqual([
+      'Grand Theft Auto IV', 'Grand Theft Auto: San Andreas', 'Need for Speed: Most Wanted (2005)', 'Need for Speed: Underground 2', 'Need for Speed: Carbon',
     ]);
     for (let i = 1; i < games.length; i++) expect(games[i].editorialRank).toBeGreaterThanOrEqual(games[i - 1].editorialRank);
   });
@@ -137,7 +137,7 @@ describe('búsqueda', () => {
     ]);
   });
   it('filtra por plataforma y género', () => {
-    expect(titles('', 'PS3')).toEqual(['Call of Duty 4: Modern Warfare']);
+    expect(titles('', 'PS3')).toEqual(['Grand Theft Auto IV', 'Call of Duty 4: Modern Warfare']);
     expect(titles('', '', 'puzzle')).toEqual(['Tetris']);
     expect(titles('', 'PS2', 'racing').every((t) => byTitle(t).genre === 'racing')).toBe(true);
   });

@@ -24,7 +24,7 @@ export interface RawDestination { url: string; source: string; edition: string; 
 export interface RawPs2Game { title: string; platform: string; destinations: RawDestination[]; editorialRank: number }
 export interface RawOtherGame { title: string; platform: string; url: string; edition: string; source: string }
 export interface RawCatalog { reviewDate: string; verification: string; games: RawPs2Game[]; otherPlatforms: RawOtherGame[] }
-export interface RawExtraGame { title: string; platforms: HistoricPlatform[]; platformSource: string; editorialRank: number; destinations: RawDestination[] }
+export interface RawExtraGame { rankReason?: string; reviewDate?: string; title: string; platforms: HistoricPlatform[]; platformSource: string; editorialRank: number; destinations: RawDestination[] }
 export interface EditorialEntry { id: string; slug: string; genre: Genre; aliases: string[] }
 export interface Editorial { reviewDate: string; rankReason: string; games: Record<string, EditorialEntry> }
 export interface LinkStatus { url: string; checkedAt: string; outcome: string; httpStatus: number | null; finalUrl: string | null; title: string | null; detail: string }
@@ -132,6 +132,8 @@ function tierOf(d: Destination) {
 }
 
 interface PendingGame {
+  rankReason?: string;
+  reviewDate?: string;
   title: string;
   platforms: HistoricPlatform[];
   platformSource: string;
@@ -160,6 +162,8 @@ export function buildCatalog(inputs: Inputs): Game[] {
       destinations: [{ url: g.url, source: g.source, edition: g.edition }],
     })),
     ...extra.games.map((g) => ({
+      rankReason: g.rankReason,
+      reviewDate: g.reviewDate,
       title: g.title,
       platforms: g.platforms,
       platformSource: g.platformSource,
@@ -229,8 +233,8 @@ export function buildCatalog(inputs: Inputs): Game[] {
       platforms: p.platforms,
       platformSource: p.platformSource,
       editorialRank: p.editorialRank,
-      rankReason: p.inventory === 'ps2' ? editorial.rankReason : 'Inventario secundario: se ordena tras el inventario principal PS2 importado.',
-      reviewDate: catalog.reviewDate,
+      rankReason: p.rankReason ?? (p.inventory === 'ps2' ? editorial.rankReason : 'Inventario secundario: se ordena tras el inventario principal PS2 importado.'),
+      reviewDate: p.reviewDate ?? catalog.reviewDate,
       inventory: p.inventory,
       editions,
       primary: launchable[0] ?? null,

@@ -771,6 +771,26 @@
       "title": "Minecraft Classic",
       "reason": "mojang-guidelines-unread",
       "detail": "Solo el logotipo general de Minecraft (franquicia), no el de Minecraft Classic. Las directrices de uso de minecraft.net no pudieron consultarse (tiempo de espera agotado en tres intentos el 2 dic 2026)."
+    },
+    "g083": {
+      "status": "integrated",
+      "title": "Grand Theft Auto IV",
+      "file": "src/assets/games/g083-logo.png",
+      "kind": "logo",
+      "represents": "Logotipo de Grand Theft Auto IV (juego de 2008)",
+      "historicCover": false,
+      "source": "https://commons.wikimedia.org/wiki/File%3AGTA_IV_logo.svg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/1/17/GTA_IV_logo.svg",
+      "holder": "Rockstar Games",
+      "author": "Rockstar Games; vectorización de IceWelder",
+      "license": "PD-textlogo",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Template:PD-textlogo",
+      "restrictions": "Marca registrada de Rockstar Games",
+      "width": 1146,
+      "height": 904,
+      "obtainedAt": "2026-12-04",
+      "fit": "contain",
+      "panel": "dark"
     }
   }
 }

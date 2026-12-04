@@ -171,7 +171,7 @@ describe('novedades', () => {
   const ids = new Set(games.map((g) => g.id));
   it('el registro es válido y no presenta el catálogo inicial como nuevo', () => {
     expect(validateChangelog(changelog, ids, new Set(guides.map((g) => g.slug)), new Set(fichas.map((f) => f.data.gameId)))).toEqual([]);
-    expect(addedAfterInitial(changelog)).toEqual([]);
+    expect(addedAfterInitial(changelog).map((e) => e.gameId)).toEqual(['g083']);
   });
   it('rechaza un juego inventado y una ficha ampliada inexistente', () => {
     const bad: Changelog = { initialCatalog: { date: '2026-12-02', note: '' }, entries: [{ date: '2026-12-03', type: 'added', gameId: 'g999' }, { date: '2026-12-03', type: 'editorial', gameId: 'g050' }] };

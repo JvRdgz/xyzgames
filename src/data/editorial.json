@@ -681,6 +681,17 @@
       "aliases": [
         "Minecraft"
       ]
+    },
+    "Grand Theft Auto IV": {
+      "id": "g083",
+      "slug": "grand-theft-auto-iv",
+      "genre": "action",
+      "aliases": [
+        "GTA IV",
+        "GTA 4",
+        "Grand Theft Auto 4",
+        "GTAIV"
+      ]
     }
   }
 }

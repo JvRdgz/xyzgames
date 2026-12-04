@@ -96,7 +96,7 @@ test.describe('búsqueda, filtros y paginación', () => {
     await expect(page.locator('#empty-text')).toContainText('zzzz');
     await page.locator('#empty-clear').click();
     await expect(page).toHaveURL('/es/');
-    await expect(page.locator('#count')).toHaveText('82 juegos');
+    await expect(page.locator('#count')).toHaveText('83 juegos');
   });
 
   test('coincidencia exacta primero', async ({ page }) => {
@@ -110,7 +110,7 @@ test.describe('búsqueda, filtros y paginación', () => {
     await expect(page.locator('#count')).toHaveText('79 juegos');
     await page.getByLabel('Plataforma').selectOption('');
     await page.getByLabel('Buscar juego o saga').fill('');
-    await expect(page.locator('#count')).toHaveText('82 juegos');
+    await expect(page.locator('#count')).toHaveText('83 juegos');
   });
 
   test('paginación en la URL y Atrás', async ({ page }) => {

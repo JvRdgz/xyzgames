@@ -92,7 +92,7 @@ test.describe('A · paginación, historial y SEO dinámico', () => {
     await page.getByRole('button', { name: 'Filter zurücksetzen' }).click();
     await expect(page).toHaveURL('/de/');
     await expect(page.locator('.home-blocks')).toBeVisible();
-    await expect(page.locator('#count')).toHaveText('82 Spiele');
+    await expect(page.locator('#count')).toHaveText('83 Spiele');
     await page.getByLabel('Spiel oder Reihe suchen').fill('zzzz');
     await expect(page.locator('#empty')).toBeVisible();
     await expect(page.locator('#grid .card')).toHaveCount(0);

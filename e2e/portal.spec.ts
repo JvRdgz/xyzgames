@@ -109,7 +109,7 @@ test.describe('favoritos y abiertos recientemente', () => {
     await expect(page.locator('.card').first().locator('button.fav')).toHaveAttribute('aria-pressed', 'true');
     await page.goto('/ru/favoritos/');
     await expect(page.locator('#fav-grid .card')).toHaveCount(1);
-    await expect(page.locator('#fav-grid .card-title')).toContainText('Grand Theft Auto: San Andreas');
+    await expect(page.locator('#fav-grid .card-title')).toContainText('Grand Theft Auto IV');
     await page.getByRole('button', { name: 'Очистить избранное' }).click();
     await expect(page.locator('#fav-grid .card')).toHaveCount(0);
     await expect(page.locator('#fav-empty')).toBeVisible();
@@ -174,7 +174,7 @@ test.describe('sin JavaScript', () => {
     await page.goto('/es/guias/como-elegir-version-web/');
     await expect(page.locator('h1')).toHaveText('Cómo elegir una versión web de un juego');
     await page.goto('/es/novedades/');
-    await expect(page.locator('.news-list li')).toHaveCount(11);
+    await expect(page.locator('.news-list li')).toHaveCount(13);
   });
   test('favoritos explica que necesita JavaScript y los botones quedan ocultos', async ({ page, request }) => {
     // Playwright no activa el modo «sin scripts» del analizador, así que <noscript> se comprueba en el HTML servido.
