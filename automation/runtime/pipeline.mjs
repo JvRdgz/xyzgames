@@ -265,6 +265,15 @@ export class Pipeline {
     if (expected.length && expected.every(([n])=>this.store.post(job.id,n)?.state==='sent')) {
       this.store.update(job.id,'complete',{completedAt:new Date().toISOString()});
       this.event(job,'complete',`${job.data.research.title}: incorporación y publicaciones completadas.`);
+    } else if (expected.some(([n])=>{
+      const post=this.store.post(job.id,n);
+      return post?.state==='failed' || (post?.state==='rejected' && post.data.attempts>=this.cfg.maxAttemptsPerStage);
+    })) {
+      this.store.update(job.id,'needs_review',{lastError:{stage:'monitor',code:'social_delivery_failed',at:Date.now()}});
+      this.event(job,'attention',`${job.data.research.title}: se agotaron los reintentos de publicación. Revisar Buffer; los IDs se conservan y los demás juegos continúan.`);
+    } else {
+      // Rotate unresolved jobs so one slow/ambiguous delivery cannot starve the queue.
+      this.store.update(job.id,'publishing');
     }
     return {posts:this.store.posts(job.id).map(p=>({network:p.network,state:p.state}))};
   }
@@ -302,6 +311,11 @@ export class Pipeline {
     if(!job || job.state!=='needs_review' || !INPUT_STATES[stage])throw new Rejected('job_not_retryable');
     const attempts={...job.attempts,[stage]:0};
     this.store.db.prepare('UPDATE jobs SET attempts=? WHERE id=?').run(JSON.stringify(attempts),id);
+    if(stage==='monitor')for(const post of this.store.posts(id)) {
+      if(!NETWORKS.includes(post.network))continue;
+      if(post.state==='failed' && post.data.postId)this.store.savePost(id,post.network,'submitted',{...post.data,retries:0,retryAt:0});
+      if(post.state==='rejected')this.store.savePost(id,post.network,'rejected',{...post.data,attempts:0,retryAt:0});
+    }
     this.store.update(id,INPUT_STATES[stage][0],{lastError:null},0);
     this.event(job,'job_retry','Se ha reprogramado la etapa fallida; los posts existentes se conservan.');
     return {id,state:INPUT_STATES[stage][0]};

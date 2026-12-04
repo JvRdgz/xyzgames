@@ -2,7 +2,7 @@ XYZ Games — comprobaciones del código preparado
 Fecha: 2026-12-05 (Europe/Madrid)
 
 Ejecutado sin instalar dependencias ni contenedores:
-- npm test: 25 pruebas correctas (Instagram, X/Twitter y TikTok; YouTube excluido).
+- npm test: 27 pruebas correctas (Instagram, X/Twitter y TikTok; YouTube excluido).
 - npm run verify: sintaxis JS, 47 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - bash -n xyz y tools/bootstrap-ubuntu.sh: sintaxis correcta.
@@ -30,3 +30,7 @@ Integraciones comprobadas aparte:
 La acción manual automation-image.yml prepara comprobaciones de construcción,
 arranque, herramientas, navegador y render para cuando se decida ejecutarla.
 Las integraciones reales necesitan las cuentas, permisos y secretos del propietario.
+
+La cola rota los juegos pendientes y aparta entregas con reintentos agotados.
+Pruebas adicionales: una entrega pendiente permite comprobar el juego siguiente;
+la recuperación de un fallo conserva el mismo ID de publicación.

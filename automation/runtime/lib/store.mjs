@@ -37,7 +37,7 @@ export class Store {
   }
   job(id) { const r = this.db.prepare('SELECT * FROM jobs WHERE id=?').get(id); return r ? { ...r, data: JSON.parse(r.data), attempts: JSON.parse(r.attempts) } : null; }
   jobs(states, limit = 1) {
-    return this.db.prepare(`SELECT id FROM jobs WHERE state IN (${states.map(() => '?').join(',')}) AND next_at<=? ORDER BY created_at LIMIT ?`)
+    return this.db.prepare(`SELECT id FROM jobs WHERE state IN (${states.map(() => '?').join(',')}) AND next_at<=? ORDER BY updated_at,created_at,id LIMIT ?`)
       .all(...states, Date.now(), limit).map(x => this.job(x.id));
   }
   update(id, state, patch = {}, nextAt = 0) {

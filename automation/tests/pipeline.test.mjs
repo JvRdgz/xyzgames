@@ -67,6 +67,37 @@ test('discovery deduplicates persisted sources across cycles',async t=>{
   assert.equal(store.jobs(['discovered'],100).length,1);
   assert.equal(store.pendingEvents(100).filter(x=>x.action==='discovered').length,1);
 });
+test('a pending delivery yields to another game instead of monopolizing monitoring',async t=>{
+  const {p,store,buffer}=await fixture(t);
+  await through(p,'publish');
+  const first=store.jobs(['publishing'])[0];
+  const second=store.insert({title:'Second Game',sourceUrl:'https://example.org/second/'});
+  store.update(second.id,'publishing',{...first.data,research:{...research,title:'Second Game'}});
+  for(const post of store.posts(first.id))store.savePost(second.id,post.network,'submitted',{...post.data,postId:'second-'+post.data.postId});
+  store.db.prepare('UPDATE jobs SET updated_at=? WHERE id=?').run(1,first.id);
+  store.db.prepare('UPDATE jobs SET updated_at=? WHERE id=?').run(2,second.id);
+  buffer.get=async id=>({id,status:id.startsWith('second-')?'sent':'scheduled'});
+  await p.stage('monitor');
+  assert.equal(store.job(first.id).state,'publishing');
+  await p.stage('monitor');
+  assert.equal(store.job(second.id).state,'complete');
+});
+test('exhausted social delivery moves aside and retries retain the existing provider ID',async t=>{
+  const {p,store,buffer,calls}=await fixture(t);
+  await through(p,'publish');
+  const job=store.jobs(['publishing'])[0], post=store.post(job.id,'instagram');
+  store.savePost(job.id,'instagram','submitted',{...post.data,retries:p.cfg.maxAttemptsPerStage});
+  buffer.get=async id=>({id,status:id===post.data.postId?'error':'sent'});
+  await p.stage('monitor');
+  assert.equal(store.job(job.id).state,'needs_review');
+  p.retryJob(job.id);
+  await p.stage('publish');await p.stage('monitor');
+  assert.equal(calls.created.length,3,'no new announcements on retry');
+  assert.deepEqual(calls.retried,[post.data.postId]);
+  buffer.get=async id=>({id,status:'sent'});
+  await p.stage('monitor');
+  assert.equal(store.job(job.id).state,'complete');
+});
 test('legacy YouTube configuration and pending posts cannot publish or block the three active networks',async t=>{
   const {p,cfg,store,calls,buffer}=await fixture(t);
   cfg.channels.youtube='old-youtube';
