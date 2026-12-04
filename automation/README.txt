@@ -1,0 +1,197 @@
+XYZ GAMES — AUTOMATIZACIÓN N8N EN UNA IMAGEN DOCKER
+
+ESTADO DE ENTREGA
+Código y flujos completos preparados. No se ha instalado Docker ni ninguna
+herramienta en el Mac. No se ha construido/arrancado la imagen. Telegram ya tiene token/chat y una prueba de envío confirmada;
+Instagram y TikTok están conectados a Buffer. Falta completar X, la clave de
+Buffer y las sesiones de los agentes dentro del contenedor.
+Las pruebas sin Docker simulan los proveedores externos;
+no acreditan publicación real ni compatibilidad de cada juego de Internet.
+
+La acción .github/workflows/automation-image.yml del repositorio
+construye ARM64 y AMD64, publica en GHCR y realiza un smoke test del contenedor.
+Se ejecuta manualmente o al subir cambios a automation-infrastructure.
+GitHub aplica sus cuotas de Actions/Packages; no requiere
+contratar n8n Cloud. Esperar al éxito de esa acción antes de usar la imagen.
+
+PLAN ELEGIDO
+Buffer Free: Instagram, X/Twitter y TikTok, sin YouTube Shorts. Tres canales.
+La API está incluida. El plan limita la cola a 10 publicaciones pendientes por
+canal; los huecos se liberan al publicar. No contratar Essentials para este flujo.
+
+ARQUITECTURA
+Un solo servicio Compose: n8n Community, SQLite, trabajador interno, Codex CLI,
+Claude Code, Chromium/Playwright, FFmpeg, Pillow, Git y clientes HTTP.
+Las instalaciones se declaran en el Dockerfile y se ejecutan al construir
+la imagen, nunca al ejecutar estos comandos de verificación del código.
+La web existente conserva Astro + GitHub Pages; el trabajador actualiza datos.
+
+Los workflows n8n están en workflows/:
+- pipeline.json: manual o cada 30 minutos, 47 nodos, etapas y espera/polling.
+- errors.json: recoge fallos de n8n y los registra/avisa por Telegram.
+- infrastructure.json: comprobación manual de configuración/estado.
+Todos se entregan desactivados. No contienen tokens ni claves API.
+
+ETAPAS IMPLEMENTADAS
+1. Buscar en GitHub con consultas de ports de juegos de consola/PC, cada 6 h.
+   Se pueden añadir fuentes RSS/Atom e inbox.json. Fuentes rotatorias para
+   evitar que la primera monopolice los candidatos. No rastrea toda la web.
+2. Codex analiza README/página fuente y extrae título, edición web, fuentes,
+   plataformas históricas y destino. Descarta emuladores genéricos, vídeos,
+   descargas, cuentas obligatorias y sitios que exigen archivos propios.
+3. Playwright abre Chromium. Codex prepara controles a partir de la pantalla;
+   tras ejecutarlos, una auditoría visual compara tres capturas y exige una
+   escena de juego que responda a controles. Una carga HTTP no basta.
+   Si no hay evidencia concluyente, no se incorpora ni se anuncia el juego.
+4. Claude Code prepara metadatos estructurados. No modifica scripts ni recibe
+   credenciales de GitHub, Buffer o Telegram. Ambos clientes usan suscripciones;
+   se rechaza autenticación por claves API guardadas y no hay recarga automática.
+5. En una copia del repositorio se modifican solo seis archivos de datos.
+   Se conserva todo lo anterior. Se ejecutan npm ci (sin scripts de instalación),
+   pruebas unitarias, compilación/validación, rastreo de dist y Playwright E2E.
+6. Se crea un commit local y, si está habilitado, se hace push normal a main.
+   No hay force-push. Si main avanzó, se recalcula el cambio y se repiten checks.
+   Un push de respuesta perdida se reconoce por el SHA remoto.
+7. Se espera al workflow deploy.yml de ese SHA y se comprueba que la ficha
+   pública inglesa devuelve el título y el enlace de lanzamiento esperados.
+8. Se busca un logo PD-textlogo del juego exacto en Wikimedia Commons o se
+   utiliza material con permiso en media-rights.json. Se genera JPG 1080x1920,
+   JPG 1200x675 para X y MP4 vertical de 10 s con marca XYZ Games.
+   Si falta arte, se avisa y queda pendiente; no se inventa una portada.
+   allowTypographicFallback puede habilitar una alternativa tipográfica explícita.
+   La música solo se incorpora si hay un archivo y permiso registrado; si no,
+   se usa una pista silenciosa. No se busca ni descarga un soundtrack sin permiso.
+9. Se suben archivos directamente al servicio de uploads de Buffer (tus), se
+   adjuntan por asset ID y se crean Reel, vídeo TikTok y post con imagen
+   en X. No requiere dominio ni archivos públicos. El servidor local de media
+   sirve solo como vista previa privada y no es necesario para publicar.
+   Si la última partida comprobada tiene más de 24 h, se repite antes de anunciar.
+10. Se consulta Buffer hasta confirmar sent y recuperar el enlace externo.
+    Aceptado por Buffer no significa publicado. Errores de entrega reintentan
+    el MISMO post ID. Un create de resultado ambiguo se reconcilia buscando
+    el anuncio; no se repite a ciegas. Se comprueba también antes de crear
+    cada post para reducir duplicados tras restaurar una copia anterior.
+11. Cada acción genera un evento persistente y un aviso Telegram con ID.
+    Si Telegram falla, la salida pendiente se reintenta. Una respuesta perdida
+    de Telegram puede duplicar un aviso con el mismo ID; no un anuncio social.
+
+ALCANCE DEL CATÁLOGO EXISTENTE
+El catálogo actual tiene filtros PS2, PS3, PC y Otras. Los títulos PS1/PS4/Xbox/
+Nintendo siguen siendo candidatos válidos pero se clasifican como Otras; no
+se cambia silenciosamente la interfaz ni se inventa compatibilidad de consola.
+El título, la edición y la investigación conservan la información documentada.
+La imagen de la ficha web puede seguir usando su fallback tipográfico; la
+creatividad social utiliza el logo/portada encontrado después del despliegue.
+
+CONFIGURACIÓN INICIAL, CUANDO HAYA DOCKER
+  ./xyz init
+  ./xyz up
+Abrir http://localhost:5678 y crear el propietario de n8n. Después:
+  ./xyz codex-login
+  ./xyz claude-login
+  ./xyz import
+  ./xyz preflight
+
+Editar .env en privado:
+- GITHUB_TOKEN: acceso al repositorio, Contents read/write y Actions read.
+  Las reglas de protección de main deben admitir al actor de automatización.
+- BUFFER_API_KEY: lectura de cuenta/canales/posts, escritura de posts,
+  assets:read y assets:write. No es una clave de OpenAI/Anthropic.
+- TELEGRAM_BOT_TOKEN: crear con BotFather, abrir el bot y pulsar Start.
+- TELEGRAM_CHAT_ID: chat destinatario que ya ha iniciado conversación.
+- CLAUDE_CODE_OAUTH_TOKEN: opcional; claude setup-token genera un token de
+  suscripción para CI/scripts. Alternativamente usar claude-login persistente.
+
+Editar state/config/settings.json (se copia de config/ la primera vez):
+- repository/branch/productionUrl/deployWorkflow ya apuntan a XYZ Games.
+- bufferOrganizationId: preflight muestra organizaciones si la clave funciona.
+- channels: IDs exactos de Instagram, twitter y tiktok. Preflight
+  lista los canales y comprueba tipo/conexión. Desactivar acortamiento de URLs
+  en Buffer para poder reconciliar anuncios por la URL estable de la ficha.
+- Presupuesto inicial: 12 llamadas de agentes/día, hasta 3 anuncios de juegos/día
+  (cada uno genera 3 publicaciones), una tarea pesada simultánea.
+- Sources, reintentos, derechos de arte y música son configurables.
+
+Recrear tras editar .env:
+  ./xyz start
+  ./xyz preflight
+  ./xyz telegram-test
+Conectar las tres cuentas en Buffer y verificar publicación automática.
+Para activar el flujo completo, fijar XYZ_DEPLOY_ENABLED=true y
+XYZ_PUBLISH_ENABLED=true, ejecutar ./xyz start y después ./xyz activate.
+Se mantienen las cuotas de las suscripciones: al agotarse se espera y avisa.
+La configuración por sí sola no acredita sesiones/autorizaciones válidas.
+
+CONTROLES
+  ./xyz integrations    Estado y contadores, sin mostrar secretos
+  ./xyz preflight       Herramientas, autenticación, GitHub, Buffer y Telegram
+  ./xyz check           Salud de n8n y trabajador
+  ./xyz pause           Detiene futuras ejecuciones; la iniciada puede continuar
+  ./xyz retry ID        Reprograma un caso needs_review conservando los posts
+  ./xyz stop            Para todo el contenedor
+  ./xyz logs            Logs de procesos
+Los códigos y resultados por etapa quedan en pipeline.sqlite, los informes
+web en state/jobs/ID/checks.json, y las capturas en state/jobs/ID/playtest/.
+Un caso needs_review no bloquea el resto del catálogo. Un anuncio uncertain
+queda retenido para evitar un duplicado; una excepción puede necesitar revisión.
+No ejecutar dos copias activas del mismo estado, local y servidor a la vez.
+
+PORTABILIDAD MAC ARM -> NETCUP AMD64
+No hay que volver a instalar aplicaciones en el servidor: van en la imagen.
+Sí hacen falta Docker/Compose en el host, datos y autorizaciones iniciales.
+
+Opción GitHub sin instalar Docker en el Mac:
+1. Subir los cambios a automation-infrastructure (construcción automática)
+   o incorporar la acción a main y ejecutarla manualmente desde Actions.
+2. Abrir Actions -> Build XYZ automation image para seguir la construcción.
+3. Esperar a build y smoke test correctos. GHCR genera una imagen multiarch:
+   ghcr.io/jvrdgz/xyzgames-automation:SHA_DEL_COMMIT
+4. Fijar esa referencia (preferiblemente SHA/digest) en XYZ_IMAGE de .env.
+   Si el paquete es privado, autenticar docker login ghcr.io en el host.
+5. ./xyz start usa esa imagen, sin reconstruir.
+
+Opción de construcción con Docker disponible:
+  docker buildx build --platform linux/arm64,linux/amd64     -t REGISTRO/xyz-automation:VERSION --push .
+
+Migrar estado ya utilizado:
+1. ./xyz backup detiene el contenedor mientras copia las dos SQLite y sesiones.
+   Preserva si antes estaba parado y excluye node_modules/dist regenerables.
+2. Transferir el directorio automation, el archivo de copia y la referencia de
+   imagen a un directorio nuevo del servidor. La copia contiene secretos.
+3. Extraer allí la copia exterior y state.tar.gz dentro de state/.
+4. Conservar .env y N8N_ENCRYPTION_KEY; no regenerar esta clave en una restauración.
+5. Apagar la instancia local, ejecutar ./xyz start y ./xyz check en el servidor.
+6. Abrir el editor con túnel SSH:
+   ssh -L 5678:127.0.0.1:5678 usuario@IP_DEL_SERVIDOR
+7. Verificar sesiones/preflight. Un proveedor puede pedir reautorizar al cambiar IP.
+
+Mantener editor/media enlazados a localhost. No es necesario exponer n8n ni
+configurar HTTPS público para el flujo actual: las peticiones son salientes.
+Las copias de trabajo de juegos completos se limpian pasados 7 días; el historial
+para deduplicar y la evidencia se conserva. n8n poda ejecuciones tras 7 días.
+La pérdida completa del VPS requiere un monitor y una copia fuera de él; esas
+cuentas/destinos externos no se pueden configurar hasta que se elijan.
+
+PRUEBAS SIN INSTALAR DEPENDENCIAS
+Con Node 24 ya disponible:
+  npm test
+  npm run verify
+  bash -n xyz
+Comprueban persistencia/deduplicación, ciclo simulado, tres formatos, bloqueo
+antes de producción, resultados ambiguos, reintentos por ID, credenciales de
+suscripción y ausencia de secretos en respuestas, entre otros contratos.
+No importan Playwright ni Pillow en el Mac ni contactan redes reales.
+La acción de construcción futura comprueba arranque, herramientas, navegador y render;
+las autorizaciones y publicaciones reales requieren sus cuentas y prueba inicial.
+
+PRIMER DESPLIEGUE SIN ESTADO DE DOCKER LOCAL
+1. Esperar al éxito de la imagen y fijar su SHA/digest en .env (XYZ_IMAGE).
+2. ./xyz bundle genera un paquete privado con .env, configuración y scripts;
+   no lo subas a GitHub ni lo guardes dentro de la imagen.
+3. Transferir el paquete por scp a un directorio privado del VPS y extraerlo.
+4. Solo en Ubuntu 24.04: sudo bash tools/bootstrap-ubuntu.sh instala Docker
+   desde el repositorio oficial si todavía no existe; no modifica macOS.
+5. Si GHCR requiere acceso, sudo docker login ghcr.io; después sudo ./xyz start.
+6. Abrir túnel SSH, crear propietario n8n, iniciar sesiones de agentes, importar
+   flujos y completar ./xyz preflight antes de activar la programación.
+Fuente de instalación Docker: https://docs.docker.com/engine/install/ubuntu/

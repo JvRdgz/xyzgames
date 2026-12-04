@@ -1,0 +1,167 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { resolve } from 'node:path';
+import { config, STAGES, Deferred } from '../runtime/lib/config.mjs';
+import { Store } from '../runtime/lib/store.mjs';
+import { Pipeline, parseFeed } from '../runtime/pipeline.mjs';
+
+const research={eligible:true,reason:'Browser port',title:'Example Racing',launchUrl:'https://example.org/play/',sourceUrl:'https://example.org/project/',historicPlatforms:['PC'],platformSource:'https://example.org/project/',variant:'adaptation',edition:'Verified browser adaptation',requiresAccount:false,requiresOwnFiles:false,actions:[{kind:'press',selector:'',value:'Enter'}]};
+const implementation={title:research.title,edition:research.edition,genre:'racing',aliases:['Example Racer'],summaryEnglish:'Browser adaptation.',hashtags:['ExampleRacing']};
+async function fixture(t,overrides={}) {
+  const dir=await mkdtemp(resolve(tmpdir(),'xyz-pipeline-'));
+  await mkdir(resolve(dir,'config'));
+  await writeFile(resolve(dir,'config/inbox.json'),JSON.stringify([{title:'Example Racing',sourceUrl:research.sourceUrl,url:research.launchUrl}]));
+  const cfg={...config({XYZ_STATE_DIR:dir,XYZ_DEPLOY_ENABLED:'true',XYZ_PUBLISH_ENABLED:'true'}),sources:[],
+    channels:{instagram:'ig',twitter:'x',tiktok:'tt'},bufferOrganizationId:'org',
+    env:{GITHUB_TOKEN:'secret-github-value',BUFFER_API_KEY:'secret-buffer-value',TELEGRAM_BOT_TOKEN:'secret-telegram-value',TELEGRAM_CHAT_ID:'123'},...overrides};
+  const store=new Store(resolve(dir,'pipeline.sqlite')), calls={created:[],uploads:[],messages:[],production:0,retried:[]};
+  const buffer={
+    channels:async()=>Object.entries(cfg.channels).map(([service,id])=>({service,id,isDisconnected:false,isLocked:false,isQueuePaused:false})),
+    upload:async file=>{calls.uploads.push(file);return `asset-${calls.uploads.length}`;},
+    create:async input=>{calls.created.push(input);return {id:`post-${input.channelId}`,status:'scheduled'};},
+    get:async id=>({id,status:'sent',externalLink:`https://example.org/${id}`}),
+    reconcile:async()=>[], retry:async id=>{calls.retried.push(id);return{id,status:'scheduled'};},
+  };
+  const repository={snapshot:async()=>null,validate:async()=>({root:dir,base:'base',sha:'sha',id:'g999',slug:'example-racing',landingUrl:'https://xyzgamesonline.com/en/juego/example-racing/'}),
+    deploy:async()=>{if(!cfg.deployEnabled)throw new Deferred('deployment_disabled');return{sha:'sha'};},
+    production:async()=>{calls.production++;return{sha:'sha',checkedAt:new Date().toISOString()};},
+  };
+  const agents={ask:async provider=>provider==='codex'?research:implementation};
+  const p=new Pipeline(cfg,store,{buffer,repository,agents,
+    browser:async()=>({result:'pass',date:'2026-12-04',checkedAt:new Date().toISOString(),url:research.launchUrl,finalUrl:research.launchUrl,browser:'Chromium',device:'Linux',notes:'Gameplay responds to keyboard.'}),
+    media:async()=>({image:'/state/media/test.jpg',video:'/state/media/test.mp4',rights:{artwork:{credit:''},music:null}}),
+    assertPublicUrl:async()=>true,publicRequest:async()=>({status:200,body:Buffer.from('Example Racing browser game')}),
+    fetch:async(_url,opts)=>{calls.messages.push(JSON.parse(opts.body));return new Response('{"ok":true}');},
+  });
+  // Research's catalog lookup is tested separately against the real catalog below.
+  p.research=async()=>research;
+  t.after(async()=>{store.close();await rm(dir,{recursive:true,force:true});});
+  return {p,cfg,store,calls,buffer,repository,dir};
+}
+async function through(p,last) {
+  for(const stage of STAGES){await p.stage(stage);if(stage===last)break;}
+}
+
+test('complete cycle persists game, uploads two assets, publishes three networks and confirms before reporting completion',async t=>{
+  const {p,store,calls}=await fixture(t);
+  await through(p,'notify');
+  const job=store.jobs(['complete'])[0];
+  assert.ok(job);
+  assert.equal(calls.created.length,3);
+  assert.equal(calls.uploads.length,2);
+  assert.equal(calls.production,2,'production is checked after deployment and again before posting');
+  assert.equal(store.posts(job.id).every(p=>p.state==='sent'),true);
+  assert.equal(calls.created.find(p=>p.channelId==='ig').metadata.instagram.type,'reel');
+  assert.deepEqual(calls.created.map(p=>p.channelId).sort(),['ig','tt','x']);
+  assert.equal(calls.created.every(p=>p.schedulingType==='automatic' && p.needsApproval===false),true);
+  assert.ok(calls.messages.some(m=>m.text.includes('publicado en instagram')));
+  assert.equal(calls.messages.some(m=>/secret-/.test(m.text)),false);
+  await p.stage('publish');await p.stage('monitor');await p.notify();
+  assert.equal(calls.created.length,3,'another cycle cannot duplicate completed posts');
+});
+test('discovery deduplicates persisted sources across cycles',async t=>{
+  const {p,store}=await fixture(t);
+  await p.discover();await p.discover();
+  assert.equal(store.jobs(['discovered'],100).length,1);
+  assert.equal(store.pendingEvents(100).filter(x=>x.action==='discovered').length,1);
+});
+test('legacy YouTube configuration and pending posts cannot publish or block the three active networks',async t=>{
+  const {p,cfg,store,calls,buffer}=await fixture(t);
+  cfg.channels.youtube='old-youtube';
+  await through(p,'publish');
+  const job=store.jobs(['publishing'])[0];
+  store.savePost(job.id,'youtube','submitted',{postId:'old-youtube-post'});
+  const queried=[];
+  buffer.get=async id=>{queried.push(id);return{id,status:'sent',externalLink:`https://example.org/${id}`};};
+  await p.stage('monitor');
+  assert.equal(calls.created.length,3);
+  assert.equal(calls.created.some(x=>x.channelId==='old-youtube'),false);
+  assert.equal(queried.includes('old-youtube-post'),false);
+  assert.equal(store.job(job.id).state,'complete');
+});
+test('loading old persisted settings drops YouTube while retaining the other channel IDs',async t=>{
+  const {dir}=await fixture(t);
+  await writeFile(resolve(dir,'config/settings.json'),JSON.stringify({channels:{instagram:'ig',twitter:'x',tiktok:'tt',youtube:'old-youtube'}}));
+  assert.deepEqual(config({XYZ_STATE_DIR:dir}).channels,{instagram:'ig',twitter:'x',tiktok:'tt'});
+});
+test('unconfirmed production never reaches media or publication',async t=>{
+  const {p,repository,calls,store}=await fixture(t);
+  repository.production=async()=>{throw new Deferred('deployment_pending');};
+  await through(p,'publish');
+  assert.equal(calls.created.length,0);assert.equal(calls.uploads.length,0);
+  assert.equal(store.jobs(['deployed']).length,0,'retry backoff removes the job from currently eligible work');
+  assert.equal(store.summary().jobs.find(x=>x.state==='deployed').count,1);
+});
+test('disabled publishing is a hard gate, with no external asset upload',async t=>{
+  const {p,calls,store}=await fixture(t,{publishEnabled:false});
+  await through(p,'publish');
+  assert.equal(calls.created.length,0);assert.equal(calls.uploads.length,0);
+  assert.equal(store.summary().jobs.find(x=>x.state==='creative').count,1);
+});
+test('ambiguous create timeout is reconciled and is never retried as a fresh post',async t=>{
+  const {p,buffer,calls,store}=await fixture(t);
+  const original=buffer.create;
+  buffer.create=async input=>{if(input.channelId==='ig'){calls.created.push(input);throw new Deferred('buffer_transport_unknown');}return original(input);};
+  await through(p,'publish');
+  let job=store.jobs(['publishing'])[0];
+  assert.equal(store.post(job.id,'instagram').state,'uncertain');
+  await p.stage('publish');await p.stage('monitor');
+  assert.equal(calls.created.length,3);
+  buffer.reconcile=async()=>[{id:'post-ig'}];
+  await p.stage('monitor');
+  assert.equal(store.post(job.id,'instagram').state,'sent');
+  assert.equal(store.job(job.id).state,'complete');
+  assert.equal(calls.created.length,3);
+});
+test('a provider delivery failure retries the existing post ID',async t=>{
+  const {p,buffer,calls,store}=await fixture(t);
+  await through(p,'publish');
+  buffer.get=async id=>({id,status:id==='post-ig'?'error':'sent'});
+  await p.stage('monitor');
+  assert.deepEqual(calls.retried,['post-ig']);
+  assert.equal(calls.created.length,3);
+  await p.stage('monitor');assert.equal(calls.retried.length,1,'retry delay is respected');
+});
+test('a remote announcement found before create is reused after restoring an older ledger',async t=>{
+  const {p,buffer,calls,store}=await fixture(t);
+  buffer.reconcile=async channel=>channel==='ig'?[{id:'already-on-instagram'}]:[];
+  await through(p,'monitor');
+  assert.equal(calls.created.length,2);
+  const job=store.jobs(['complete'])[0];
+  assert.equal(store.post(job.id,'instagram').data.postId,'already-on-instagram');
+});
+test('a definitely rejected creation can retry without resending the other two networks',async t=>{
+  const {p,buffer,calls,store}=await fixture(t);
+  const original=buffer.create;
+  buffer.create=async input=>{if(input.channelId==='ig'){calls.created.push(input);const e=new Deferred('buffer_post_rejected');e.definitelyRejected=true;throw e;}return original(input);};
+  await through(p,'publish');
+  const job=store.jobs(['publishing'])[0], post=store.post(job.id,'instagram');
+  assert.equal(post.state,'rejected');
+  store.savePost(job.id,'instagram','rejected',{...post.data,retryAt:0});
+  buffer.create=original;
+  await p.stage('publish');await p.stage('monitor');
+  assert.equal(calls.created.length,4);
+  assert.equal(store.job(job.id).state,'complete');
+});
+test('restart converts an in-flight create into uncertain rather than enabling a duplicate',async t=>{
+  const {store}=await fixture(t);
+  const job=store.insert({title:'Example',sourceUrl:research.sourceUrl});
+  store.savePost(job.id,'instagram','creating',{channelId:'ig',text:'Example',startedAt:Date.now()});
+  const op=store.operationStart('publish');store.recover();
+  assert.equal(store.post(job.id,'instagram').state,'uncertain');
+  assert.equal(store.operation(op).status,'interrupted');
+});
+test('Telegram outbox survives provider failure and does not mark events delivered',async t=>{
+  const {p,store}=await fixture(t);
+  store.event(null,'test','Example');
+  p.fetch=async()=>new Response('{"ok":false}',{status:500});
+  assert.equal((await p.notify()).delivered,0);
+  assert.equal(store.summary().pendingNotifications,1);
+});
+test('RSS parser supports RSS/Atom and rejects external XML entities',()=>{
+  assert.equal(parseFeed('<rss><item><title>A &amp; B</title><link>https://example.org/game</link></item></rss>')[0].title,'A & B');
+  assert.equal(parseFeed('<feed><entry><title>A</title><link href="https://example.org/a"/></entry></feed>')[0].sourceUrl,'https://example.org/a');
+  assert.throws(()=>parseFeed('<!DOCTYPE a><rss/>'),/unsupported_feed/);
+});

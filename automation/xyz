@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+umask 077
+
+case "${1:-help}" in
+  init)
+    if [ ! -f .env ]; then
+      key=$(openssl rand -hex 32)
+      while IFS= read -r line || [ -n "$line" ]; do
+        case "$line" in
+          N8N_ENCRYPTION_KEY=*) printf '%s\n' "N8N_ENCRYPTION_KEY=$key" ;;
+          *) printf '%s\n' "$line" ;;
+        esac
+      done < .env.example > .env
+      unset key
+      chmod 600 .env
+    fi
+    while IFS= read -r line || [ -n "$line" ]; do
+      case "$line" in
+        ''|'#'*) continue ;;
+        *=*)
+          setting="${line%%=*}"
+          if ! awk -F= -v setting="$setting" '$1==setting {found=1} END {exit !found}' .env; then
+            printf '%s\n' "$line" >> .env
+          fi
+          ;;
+      esac
+    done < .env.example
+    mkdir -p state backups
+    if [ ! -d state/config ]; then cp -R config state/config; fi
+    chmod 700 state backups
+    echo 'Configuración preparada. No se han conectado cuentas ni activado publicaciones.'
+    ;;
+  up)
+    [ -f .env ] || { echo 'Ejecuta ./xyz init primero.' >&2; exit 1; }
+    docker compose build
+    docker compose run --rm --no-deps --user 0:0 --entrypoint sh automation \
+      -c 'mkdir -p /state/home /state/media /state/jobs /state/workspaces; chown -R 1000:1000 /state'
+    docker compose up -d
+    echo 'Editor: http://localhost:5678. Crea tu cuenta de propietario en el primer arranque.'
+    ;;
+  start)
+    docker compose run --rm --no-deps --user 0:0 --entrypoint sh automation \
+      -c 'mkdir -p /state/home /state/media /state/jobs /state/workspaces; chown -R 1000:1000 /state'
+    docker compose up -d --no-build
+    ;;
+  stop) docker compose stop ;;
+  status) docker compose ps ;;
+  logs) docker compose logs --tail 100 -f ;;
+  check) docker compose exec automation node /opt/xyz/runtime/healthcheck.mjs ;;
+  integrations)
+    docker compose exec automation node -e 'fetch("http://127.0.0.1:8765/status").then(r=>r.json()).then(x=>console.log(JSON.stringify(x,null,2)))'
+    ;;
+  telegram-test)
+    docker compose exec automation node -e 'fetch("http://127.0.0.1:8765/notifications/test",{method:"POST"}).then(async r=>{console.log(await r.text());if(!r.ok)process.exitCode=1})'
+    ;;
+  import)
+    docker compose exec automation n8n import:workflow --input=/opt/xyz/workflows/errors.json
+    docker compose exec automation n8n import:workflow --input=/opt/xyz/workflows/infrastructure.json
+    docker compose exec automation n8n import:workflow --input=/opt/xyz/workflows/pipeline.json
+    echo 'Flujos importados sin activar. Ábrelos en n8n y revisa preflight.'
+    ;;
+  preflight)
+    docker compose exec automation node -e 'fetch("http://127.0.0.1:8765/preflight",{method:"POST",signal:AbortSignal.timeout(150000)}).then(async r=>{const x=await r.json();console.log(JSON.stringify(x,null,2));if(!r.ok||!x.configured||Object.values(x.commands||{}).some(v=>v!==true)||x.bufferCheck||!x.githubAccessible||!x.telegramAccessible)process.exitCode=1})'
+    ;;
+  activate)
+    ./xyz preflight
+    docker compose exec automation node -e 'fetch("http://127.0.0.1:8765/status").then(r=>r.json()).then(x=>{if(!x.pipeline.deployEnabled||!x.pipeline.publishEnabled){console.error("Configura XYZ_DEPLOY_ENABLED=true y XYZ_PUBLISH_ENABLED=true para activar el flujo completo.");process.exitCode=1}})'
+    docker compose exec automation n8n publish:workflow --id=xyzGamesPipeline
+    echo 'Planificador activado. Las flags de despliegue y publicación siguen aplicándose.'
+    ;;
+  pause)
+    docker compose exec automation n8n unpublish:workflow --id=xyzGamesPipeline
+    echo 'Planificador pausado; una operación ya iniciada puede continuar.'
+    ;;
+  retry)
+    [ -n "${2:-}" ] || { echo 'Uso: ./xyz retry ID_DEL_JUEGO' >&2; exit 1; }
+    docker compose exec automation node -e 'const id=process.argv[1];if(!/^[a-f0-9]{20}$/.test(id))process.exit(1);fetch("http://127.0.0.1:8765/jobs/"+id+"/retry",{method:"POST"}).then(async r=>{console.log(await r.text());if(!r.ok)process.exitCode=1})' "$2"
+    ;;
+  codex-login) docker compose exec automation codex login --device-auth ;;
+  claude-login) docker compose exec automation claude auth login ;;
+  backup)
+    mkdir -p backups
+    stamp=$(date -u +%Y%m%dT%H%M%SZ)
+    work=$(mktemp -d ./backups/.backup.XXXXXX)
+    trap 'rm -rf "$work"' EXIT
+    was_running=$(docker compose ps --status running -q automation)
+    docker compose stop
+    trap 'if [ -n "$was_running" ]; then docker compose start >/dev/null; fi; rm -rf "$work"' EXIT
+    docker compose run --rm -T --no-deps --user 0:0 --entrypoint tar automation \
+      --exclude='*/node_modules' --exclude='*/dist' --exclude='*/.astro' --exclude='./home/.npm' \
+      -czf - -C /state . > "$work/state.tar.gz"
+    cp .env "$work/.env"
+    tar -czf "backups/xyz-state-$stamp.tar.gz" -C "$work" .env state.tar.gz
+    chmod 600 "backups/xyz-state-$stamp.tar.gz"
+    if [ -n "$was_running" ]; then docker compose start; fi
+    trap 'rm -rf "$work"' EXIT
+    echo "Copia creada: backups/xyz-state-$stamp.tar.gz (contiene secretos; guárdala de forma privada)."
+    ;;
+  save-image)
+    mkdir -p backups
+    image=$(docker compose config --images | head -n 1)
+    docker image inspect "$image" >/dev/null
+    docker image save "$image" | gzip > backups/xyz-image.tar.gz
+    echo 'Imagen guardada en backups/xyz-image.tar.gz.'
+    ;;
+  bundle)
+    [ -f .env ] && [ -d state/config ] || { echo 'Ejecuta ./xyz init primero.' >&2; exit 1; }
+    if [ -f state/pipeline.sqlite ] || [ -f state/home/.n8n/database.sqlite ]; then
+      echo 'Ya hay bases de datos. Usa ./xyz backup con el contenedor parado para migrar un estado utilizado.' >&2
+      exit 1
+    fi
+    mkdir -p backups
+    stamp=$(date -u +%Y%m%dT%H%M%SZ)
+    tar -czf "backups/xyz-initial-$stamp.tar.gz" \
+      .env .env.example compose.yaml xyz config state/config tools/bootstrap-ubuntu.sh
+    chmod 600 "backups/xyz-initial-$stamp.tar.gz"
+    echo "Paquete inicial: backups/xyz-initial-$stamp.tar.gz (contiene secretos; transferir solo por SSH)."
+    ;;
+  *)
+    cat <<'HELP'
+./xyz init          Crear configuración local (sin instalar Docker)
+./xyz up            Construir la imagen y arrancar un único contenedor
+./xyz start         Arrancar una imagen cargada (sin reconstruir)
+./xyz check         Comprobar n8n y el trabajador interno
+./xyz import        Importar el flujo de infraestructura tras crear el propietario
+./xyz preflight     Comprobar herramientas, sesiones y configuración de cuentas
+./xyz activate      Activar el ciclo programado tras preflight
+./xyz pause         Pausar futuras ejecuciones programadas
+./xyz retry ID      Reprogramar un juego needs_review sin borrar posts existentes
+./xyz integrations  Ver estado de integraciones sin mostrar secretos
+./xyz telegram-test Enviar una prueba al chat configurado
+./xyz codex-login   Iniciar sesión en Codex con tu suscripción
+./xyz claude-login  Iniciar sesión en Claude Code con tu suscripción
+./xyz backup        Copiar datos y configuración con el contenedor parado
+./xyz save-image    Exportar la imagen local
+./xyz bundle        Preparar datos/configuración iniciales para transferir al VPS
+./xyz stop | status | logs
+HELP
+    ;;
+esac

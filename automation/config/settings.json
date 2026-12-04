@@ -1,0 +1,26 @@
+{
+  "repository": "JvRdgz/xyzgames",
+  "branch": "main",
+  "productionUrl": "https://xyzgamesonline.com",
+  "deployWorkflow": "deploy.yml",
+  "maxJobsPerStage": 1,
+  "maxNewCandidatesPerDiscovery": 5,
+  "discoveryIntervalHours": 6,
+  "maxAgentCallsPerDay": 12,
+  "agentTimeoutSeconds": 300,
+  "maxAttemptsPerStage": 3,
+  "retryMinutes": 30,
+  "maxPublicationsPerDay": 3,
+  "requireAllChannels": true,
+  "allowTypographicFallback": false,
+  "channels": { "instagram": "", "twitter": "", "tiktok": "" },
+  "bufferOrganizationId": "",
+  "socialHashtags": ["XYZGames", "BrowserGaming", "RetroGaming"],
+  "sources": [
+    { "type": "github", "query": "ps2 browser in:name,description,readme archived:false" },
+    { "type": "github", "query": "playstation webassembly in:name,description,readme archived:false" },
+    { "type": "github", "query": "nintendo browser port in:name,description,readme archived:false" },
+    { "type": "github", "query": "xbox browser port in:name,description,readme archived:false" },
+    { "type": "github", "query": "pc game web port in:name,description,readme archived:false" }
+  ]
+}

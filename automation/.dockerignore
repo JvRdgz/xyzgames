@@ -1,0 +1,6 @@
+.env
+state
+backups
+node_modules
+.git
+*.tar.gz

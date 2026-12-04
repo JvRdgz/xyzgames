@@ -1,0 +1,76 @@
+name: Build XYZ automation image
+on:
+  workflow_dispatch:
+  push:
+    branches: [automation-infrastructure]
+    paths:
+      - automation/**
+      - .github/workflows/automation-image.yml
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: xyz-automation-image
+  cancel-in-progress: false
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify source without installing dependencies
+        working-directory: automation
+        run: |
+          npm test
+          npm run verify
+      - name: Compute lowercase image reference
+        id: image
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          image="ghcr.io/${REPOSITORY,,}-automation"
+          echo "name=$image" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build ARM64 and AMD64 image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./automation
+          platforms: linux/amd64,linux/arm64
+          push: true
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          tags: |
+            ${{ steps.image.outputs.name }}:${{ github.sha }}
+            ${{ steps.image.outputs.name }}:prepared
+          provenance: true
+      - name: Smoke test the built image (no external accounts)
+        env:
+          XYZ_TEST_IMAGE: ${{ steps.image.outputs.name }}:${{ github.sha }}
+        run: |
+          key=$(openssl rand -hex 32)
+          docker run -d --name xyz-smoke -e N8N_ENCRYPTION_KEY="$key" -e N8N_USER_FOLDER=/state/home -e HOME=/state/home -e N8N_DIAGNOSTICS_ENABLED=false "$XYZ_TEST_IMAGE"
+          ready=false
+          for attempt in $(seq 1 90); do
+            if docker exec xyz-smoke node /opt/xyz/runtime/healthcheck.mjs; then ready=true; break; fi
+            sleep 5
+          done
+          if [ "$ready" != true ]; then docker logs xyz-smoke; exit 1; fi
+          docker exec xyz-smoke codex --version
+          docker exec xyz-smoke claude --version
+          docker exec xyz-smoke python3 -c 'from PIL import Image; print("Pillow OK")'
+          docker exec xyz-smoke node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch();await b.close();'
+          docker exec xyz-smoke node -e 'const fs=require("fs");fs.mkdirSync("/state/media/smoke",{recursive:true});fs.writeFileSync("/state/smoke-render.json",JSON.stringify({title:"Example Racing",image:null,output:"/state/media/smoke"}));'
+          docker exec xyz-smoke python3 /opt/xyz/runtime/render.py /state/smoke-render.json
+          docker exec xyz-smoke ffmpeg -hide_banner -loglevel error -loop 1 -i /state/media/smoke/portrait.jpg -t 1 -r 30 -c:v libx264 -pix_fmt yuv420p -threads 2 /state/media/smoke/test.mp4
+          docker exec xyz-smoke ffprobe -v error -show_entries stream=width,height -of json /state/media/smoke/test.mp4
+      - name: Remove smoke-test container
+        if: always()
+        run: docker rm -f xyz-smoke || true
