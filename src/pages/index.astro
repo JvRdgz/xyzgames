@@ -8,6 +8,7 @@
  */
 import { LOCALES, LOCALE_NAMES, HTML_LANG, t } from '../i18n/ui.ts';
 import { absolute, serializeJsonLd, websiteLd } from '../lib/seo.ts';
+import { ADSENSE_CLIENT } from '../config/ads.ts';
 ---
 <!doctype html>
 <html lang="es">
@@ -21,6 +22,7 @@ import { absolute, serializeJsonLd, websiteLd } from '../lib/seo.ts';
     <link rel="alternate" hreflang="x-default" href={absolute('/')} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#10151D" />
+    <meta name="google-adsense-account" content={ADSENSE_CLIENT} />
     <script type="application/ld+json" set:html={serializeJsonLd({ ...websiteLd('es', t('es', 'root.description')), url: absolute('/'), inLanguage: [...LOCALES] })} />
     <script is:inline>
       // Saved preference → browser language → Spanish. Query string is preserved.
