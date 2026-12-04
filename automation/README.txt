@@ -1,18 +1,29 @@
 XYZ GAMES — AUTOMATIZACIÓN N8N EN UNA IMAGEN DOCKER
 
-ESTADO DE ENTREGA
-Código y flujos completos preparados. No se ha instalado Docker ni ninguna
-herramienta en el Mac. No se ha construido/arrancado la imagen. Telegram ya tiene token/chat y una prueba de envío confirmada;
-Instagram y TikTok están conectados a Buffer. Falta completar X, la clave de
-Buffer y las sesiones de los agentes dentro del contenedor.
-Las pruebas sin Docker simulan los proveedores externos;
-no acreditan publicación real ni compatibilidad de cada juego de Internet.
+ESTADO COMPROBADO — 2026-12-05
+Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
+han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
+Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
+Imagen de código comprobado:
+  ghcr.io/jvrdgz/xyzgames-automation:54d2ab1c7ddfc037bb73e3db6356c14bbd435fe6
+Ejecución correcta:
+  https://github.com/JvRdgz/xyzgames/actions/runs/47448502845
+No se ha instalado Docker ni ninguna herramienta en el Mac.
 
-La acción .github/workflows/automation-image.yml del repositorio
-construye ARM64 y AMD64, publica en GHCR y realiza un smoke test del contenedor.
-Se ejecuta manualmente o al subir cambios a automation-infrastructure.
-GitHub aplica sus cuotas de Actions/Packages; no requiere
-contratar n8n Cloud. Esperar al éxito de esa acción antes de usar la imagen.
+Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
+y X están conectados a Buffer y sus IDs están guardados en la configuración
+privada. La API de Buffer todavía no está validada: faltan su clave y la
+organización. También faltan el token de GitHub del trabajador, las sesiones
+Codex/Claude del contenedor y la prueba real de todo el flujo.
+El VPS netcup está solicitado, pendiente de aprovisionamiento y acceso SSH.
+Despliegues/publicaciones y workflows siguen desactivados.
+
+La acción .github/workflows/automation-image.yml construye cada arquitectura
+en un runner nativo y publica la referencia multiarch solo después de que
+ambas superen las pruebas. Se ejecuta manualmente o al subir cambios a
+la rama automation-infrastructure. No requiere contratar n8n Cloud.
+Las pruebas del pipeline simulan proveedores; no acreditan publicaciones reales
+ni compatibilidad de cada juego de Internet.
 
 PLAN ELEGIDO
 Buffer Free: Instagram, X/Twitter y TikTok, sin YouTube Shorts. Tres canales.

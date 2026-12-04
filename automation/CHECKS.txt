@@ -16,20 +16,27 @@ producción, separación de tokens y rechazo de autenticación mediante API de p
 Incluyen la exclusión de YouTube al cargar configuraciones antiguas y al
 retomar publicaciones pendientes, sin bloquear los tres canales activos.
 
-No ejecutado:
-- Construcción de la imagen Docker, arranque de n8n o importación en n8n real.
-- Render real con Pillow/FFmpeg o navegador real dentro de esta imagen.
-- Inicio de sesión en Codex/Claude en el contenedor.
-- Despliegue de cambios en GitHub ni publicaciones sociales reales.
+Comprobado en GitHub Actions, ARM64 y AMD64:
+- Imagen construida y publicada; referencia multiarch publicada tras ambos jobs.
+- n8n y trabajador listos según healthcheck real.
+- Codex CLI, Claude Code y Pillow disponibles.
+- Chromium real abre y cierra correctamente.
+- Render de ambas imágenes y MP4 vertical con FFmpeg/ffprobe correcto.
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47448502845
+Código de imagen: 54d2ab1c7ddfc037bb73e3db6356c14bbd435fe6
 
 Integraciones comprobadas aparte:
 - Telegram: bot validado, chat privado obtenido y mensaje de prueba enviado.
-- Buffer: Instagram y TikTok visibles y conectados; X pendiente de autorización.
-  La API todavía no está configurada ni validada.
+- Buffer: Instagram, TikTok y X visibles y conectados; IDs guardados en state.
 
-La acción manual automation-image.yml prepara comprobaciones de construcción,
-arranque, herramientas, navegador y render para cuando se decida ejecutarla.
-Las integraciones reales necesitan las cuentas, permisos y secretos del propietario.
+Pendiente:
+- Clave/API de Buffer, organización, acortamiento y prueba de publicación directa.
+- Token GitHub del trabajador y autenticación de descarga GHCR si es privada.
+- Sesiones Codex/Claude dentro del contenedor.
+- Aprovisionamiento netcup, Docker del host, transferencia e inicio del servicio.
+- Propietario de n8n, importación de workflows y comprobación real del ciclo.
+- Copia externa, monitor de caída y activación final tras prueba completa.
+Las pruebas externas no contienen credenciales ni publican anuncios reales.
 
 La cola rota los juegos pendientes y aparta entregas con reintentos agotados.
 Pruebas adicionales: una entrega pendiente permite comprobar el juego siguiente;
