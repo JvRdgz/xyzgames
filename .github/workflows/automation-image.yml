@@ -11,11 +11,19 @@ permissions:
   packages: write
 concurrency:
   group: xyz-automation-image
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   image:
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -26,6 +34,7 @@ jobs:
         run: |
           npm test
           npm run verify
+          bash -n xyz tools/bootstrap-ubuntu.sh
       - name: Compute lowercase image reference
         id: image
         env:
@@ -33,27 +42,26 @@ jobs:
         run: |
           image="ghcr.io/${REPOSITORY,,}-automation"
           echo "name=$image" >> "$GITHUB_OUTPUT"
-      - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build ARM64 and AMD64 image
+      - name: Build native image
         uses: docker/build-push-action@v6
         with:
           context: ./automation
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/${{ matrix.arch }}
           push: true
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
-          tags: |
-            ${{ steps.image.outputs.name }}:${{ github.sha }}
-            ${{ steps.image.outputs.name }}:prepared
+          tags: ${{ steps.image.outputs.name }}:${{ github.sha }}-${{ matrix.arch }}
+          cache-from: type=gha,scope=xyz-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=xyz-${{ matrix.arch }}
           provenance: true
       - name: Smoke test the built image (no external accounts)
         env:
-          XYZ_TEST_IMAGE: ${{ steps.image.outputs.name }}:${{ github.sha }}
+          XYZ_TEST_IMAGE: ${{ steps.image.outputs.name }}:${{ github.sha }}-${{ matrix.arch }}
         run: |
           key=$(openssl rand -hex 32)
           docker run -d --name xyz-smoke -e N8N_ENCRYPTION_KEY="$key" -e N8N_USER_FOLDER=/state/home -e HOME=/state/home -e N8N_DIAGNOSTICS_ENABLED=false "$XYZ_TEST_IMAGE"
@@ -74,3 +82,22 @@ jobs:
       - name: Remove smoke-test container
         if: always()
         run: docker rm -f xyz-smoke || true
+  manifest:
+    needs: image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish multiarch reference after both architectures pass
+        env:
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          image="ghcr.io/${REPOSITORY,,}-automation"
+          docker buildx imagetools create --tag "$image:$COMMIT_SHA" --tag "$image:prepared" "$image:$COMMIT_SHA-amd64" "$image:$COMMIT_SHA-arm64"
+          docker buildx imagetools inspect "$image:$COMMIT_SHA"
