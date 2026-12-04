@@ -5,7 +5,7 @@ import { test, expect, type BrowserContext } from '@playwright/test';
  * navigation: nothing reaches Google, no real ad is requested, shown or clicked.
  */
 const AD_HOST = /(^|\.)(googlesyndication\.com|doubleclick\.net|googleadservices\.com|adtrafficquality\.google|fundingchoicesmessages\.google\.com|googletagservices\.com)$/;
-const CLIENT = 'ca-pub-2723602559746005';
+const CLIENT = 'ca-pub-2767671557190616';
 const LOADER = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${CLIENT}`;
 const LOCAL = 'http://127.0.0.1:4322';
 
@@ -66,7 +66,7 @@ test.describe('AdSense en local (build de producción en 127.0.0.1)', () => {
     expect(r.status()).toBe(200);
     expect(r.headers()['content-type']).toMatch(/^text\/plain/);
     const lines = (await r.text()).split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('#'));
-    expect(lines).toEqual(['google.com, pub-2723602559746005, DIRECT, f08c47fec0942fa0']);
+    expect(lines).toEqual(['google.com, pub-2767671557190616, DIRECT, f08c47fec0942fa0']);
   });
 
   test('la página de privacidad explica qué páginas cargan AdSense y que en local no se carga nada', async ({ page, context }) => {

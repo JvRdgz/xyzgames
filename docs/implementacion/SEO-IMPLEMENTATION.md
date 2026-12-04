@@ -117,7 +117,7 @@ Objetivos (LCP ≤ 2,5 s, CLS ≤ 0,1, JS propio ≤ 60 KB): **se cumplen en est
 
 Estado y verificación pública del despliegue: [RESULTADO-DESPLIEGUE.md](../informes/RESULTADO-DESPLIEGUE.md).
 
-- **Configuración central:** `src/config/ads.ts` (publisher `ca-pub-2723602559746005`, URL del cargador, hostnames de producción, modo por defecto, política de páginas). Cargador: `src/lib/ads.ts`. ads.txt: `public/ads.txt`, comprobado por `src/lib/ads-txt.ts`.
+- **Configuración central:** `src/config/ads.ts` (publisher `ca-pub-2767671557190616`, URL del cargador, hostnames de producción, modo por defecto, política de páginas). Cargador: `src/lib/ads.ts`. ads.txt: `public/ads.txt`, comprobado por `src/lib/ads-txt.ts`.
 - **Cuándo se carga el tag:** modo `auto` en el build + hostname `xyzgamesonline.com` o `www.xyzgamesonline.com` + página elegible. Una sola etiqueta por documento, en `<head>`, con `async` y `crossorigin="anonymous"`. En localhost, 127.0.0.1 y cualquier servidor de pruebas no se inserta, aunque el build sea el de producción.
 - **Qué se carga realmente en producción:** en las 11 páginas elegibles, el navegador descarga `adsbygoogle.js` de Google y ese script hace sus propias peticiones a servidores de Google. Esto ocurre **antes** de que Google apruebe el sitio y antes de que exista un mensaje de consentimiento publicado; el sitio no puede prometer ausencia de peticiones a Google en esas páginas. El resto de páginas no carga código publicitario.
 - **Qué no decide el código:** aprobación del sitio, activación de anuncios automáticos, formatos, exclusiones y el mensaje de regulaciones europeas (CMP certificada de Google, TCF). Se configuran en la cuenta y llegan por el mismo tag: no hace falta tocar código ni redesplegar.
@@ -125,7 +125,7 @@ Estado y verificación pública del despliegue: [RESULTADO-DESPLIEGUE.md](../inf
 - **Apagado de emergencia:** en GitHub → Settings → Secrets and variables → Actions → Variables, crear `ADSENSE_MODE` con valor `off` y volver a ejecutar el workflow «Deploy XYZ Games to GitHub Pages» (Run workflow). Sin tocar código. También se pueden desactivar los anuncios automáticos en la cuenta de AdSense. Un valor desconocido apaga la publicidad.
 - **Política de contenido:** elegibles solo las 8 fichas ampliadas y las 3 guías (11 URL, en español). No elegibles: catálogo y paginación, géneros, plataformas, novedades, proyecto, fichas sin texto ampliado, favoritos, 404, selector raíz y `noindex`. Para ampliar: `ADS_ELIGIBLE_KINDS` y la prop `ads` de la página.
 - **Sin ubicaciones manuales:** no hay `data-ad-slot` ni placeholders; integración para anuncios automáticos.
-- **Verificación del sitio:** `<meta name="google-adsense-account" content="ca-pub-2723602559746005">` en las 788 páginas indexables, y `/ads.txt`.
+- **Verificación del sitio:** `<meta name="google-adsense-account" content="ca-pub-2767671557190616">` en las 788 páginas indexables, y `/ads.txt`.
 - **Privacidad:** `/{locale}/proyecto/#publicidad` explica en los 8 idiomas qué páginas cargan AdSense, que los anuncios dependen de la aprobación y la cuenta, y cómo funcionará el consentimiento; favoritos e historial siguen solo en el navegador. Con `ADSENSE_MODE=off` el texto dice que la publicidad está desactivada.
 
 ## Después de publicar (cuando se autorice)

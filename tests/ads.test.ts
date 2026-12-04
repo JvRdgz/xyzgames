@@ -46,9 +46,9 @@ function runLoader(cfg: AdsRuntimeConfig | null | string, hostname: string, opts
 
 describe('AdSense · configuración', () => {
   it('usa el publisher exacto del propietario y el cargador oficial', () => {
-    expect(ADSENSE_CLIENT).toBe('ca-pub-2723602559746005');
-    expect(ADSENSE_PUBLISHER).toBe('pub-2723602559746005');
-    expect(ADSENSE_LOADER_SRC).toBe('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2723602559746005');
+    expect(ADSENSE_CLIENT).toBe('ca-pub-2767671557190616');
+    expect(ADSENSE_PUBLISHER).toBe('pub-2767671557190616');
+    expect(ADSENSE_LOADER_SRC).toBe('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2767671557190616');
     expect(PRODUCTION_HOSTS).toEqual(['xyzgamesonline.com', 'www.xyzgamesonline.com']);
   });
 
@@ -124,15 +124,15 @@ describe('ads.txt', () => {
   const real = readFileSync(new URL('../public/ads.txt', import.meta.url), 'utf8');
 
   it('contiene la línea oficial con pub- (sin ca-), DIRECT y el ID de certificación de Google, una sola vez', () => {
-    expect(GOOGLE_ADS_TXT_LINE).toBe('google.com, pub-2723602559746005, DIRECT, f08c47fec0942fa0');
+    expect(GOOGLE_ADS_TXT_LINE).toBe('google.com, pub-2767671557190616, DIRECT, f08c47fec0942fa0');
     expect(adsTxtIssues(real)).toEqual([]);
     expect(parseAdsTxt(real).records.filter((r) => r.domain === 'google.com')).toHaveLength(1);
   });
 
   it('detecta duplicados, el prefijo ca-, certificación errónea y ausencias, y conserva otros vendedores', () => {
     expect(adsTxtIssues(`${GOOGLE_ADS_TXT_LINE}\n${GOOGLE_ADS_TXT_LINE}\n`).join()).toMatch(/duplicado/);
-    expect(adsTxtIssues('google.com, ca-pub-2723602559746005, DIRECT, f08c47fec0942fa0').join()).toMatch(/sin «ca-»/);
-    expect(adsTxtIssues('google.com, pub-2723602559746005, DIRECT, 0000').join()).toMatch(/certificación/);
+    expect(adsTxtIssues('google.com, ca-pub-2767671557190616, DIRECT, f08c47fec0942fa0').join()).toMatch(/sin «ca-»/);
+    expect(adsTxtIssues('google.com, pub-2767671557190616, DIRECT, 0000').join()).toMatch(/certificación/);
     expect(adsTxtIssues('# vacío\n').join()).toMatch(/falta la línea/);
     expect(adsTxtIssues(`# vendedores\nexample-ssp.com, 12345, RESELLER\nCONTACT=ads@example.com\n${GOOGLE_ADS_TXT_LINE}\n`)).toEqual([]);
   });

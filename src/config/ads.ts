@@ -1,7 +1,7 @@
 /**
  * Central Google AdSense configuration. See docs/implementacion/SEO-IMPLEMENTATION.md § Publicidad.
  *
- * The official loader (adsbygoogle.js?client=ca-pub-2723602559746005) is
+ * The official loader (adsbygoogle.js?client=ca-pub-2767671557190616) is
  * inserted once per document when ALL of these hold:
  *  1. Mode "auto". This is the versioned default; the deploy workflow passes
  *     PUBLIC_ADSENSE_MODE from the repository variable ADSENSE_MODE (default
@@ -20,9 +20,9 @@
  * Google's CMP message is delivered by that tag itself. The site never creates
  * consent states, TCF strings or cookies of its own.
  */
-export const ADSENSE_CLIENT = 'ca-pub-2723602559746005';
+export const ADSENSE_CLIENT = 'ca-pub-2767671557190616';
 /** ads.txt uses the publisher ID without the "ca-" prefix. */
-export const ADSENSE_PUBLISHER = 'pub-2723602559746005';
+export const ADSENSE_PUBLISHER = 'pub-2767671557190616';
 /** Google's certification authority ID for ads.txt (support.google.com/adsense/answer/12171612). */
 export const GOOGLE_ADS_TXT_CERT = 'f08c47fec0942fa0';
 export const ADSENSE_LOADER_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
