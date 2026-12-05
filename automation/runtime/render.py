@@ -38,7 +38,26 @@ def image(width, height, portrait):
         canvas.paste(art,((width-art.width)//2,top+(bottom-top-art.height)//2),art)
     else:
         d.rounded_rectangle((60,top,width-60,bottom),radius=22,fill='#1A2330')
-        d.text((90,top+40),'BROWSER EDITION',font=font(35,True),fill='#C6F36A')
+        # Original title artwork when no specific logo is available. Fill the
+        # cover panel deliberately rather than leaving an empty image slot.
+        if portrait:
+            for gy in range(top+140,bottom-40,85):
+                d.line((90,gy,width-90,gy),fill='#24313E',width=2)
+        label_font=font(28 if portrait else 20,True)
+        d.text((90,top+35 if portrait else top+12),'BROWSER EDITION',font=label_font,fill='#C6F36A')
+        size=180 if portrait else 68
+        cover_font=font(size,True)
+        cover_lines=wrap(d,spec['title'].upper(),cover_font,width-220)
+        available=bottom-top-(180 if portrait else 55)
+        while len(cover_lines)*(cover_font.size+18)>available and size>25:
+            size-=5; cover_font=font(size,True)
+            cover_lines=wrap(d,spec['title'].upper(),cover_font,width-220)
+        block_height=len(cover_lines)*(cover_font.size+18)
+        cover_y=top+(bottom-top-block_height)//2+(30 if portrait else 20)
+        for line in cover_lines:
+            box=d.textbbox((0,0),line,font=cover_font)
+            d.text(((width-(box[2]-box[0]))//2,cover_y),line,font=cover_font,fill='#F1F4F8')
+            cover_y+=cover_font.size+18
     y=height-220 if portrait else height-110
     d.text((60,y),'Play in your browser in one click',font=font(37 if portrait else 29,True),fill='#F1F4F8')
     d.text((60,y+70 if portrait else y+45),'xyzgamesonline.com',font=font(32 if portrait else 26),fill='#BAC4D0')
