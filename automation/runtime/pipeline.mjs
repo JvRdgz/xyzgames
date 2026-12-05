@@ -9,6 +9,7 @@ import { playtest } from './lib/browser.mjs';
 import { createCreative, caption } from './lib/media.mjs';
 import { BufferClient, postInput } from './lib/buffer.mjs';
 import { run, cleanEnv } from './lib/process.mjs';
+import { checkLaunchPage } from './lib/page-availability.mjs';
 
 const INPUT_STATES={research:['discovered'],verify:['researched'],implement:['verified'],validate:['implemented'],deploy:['validated'],production:['deployed'],creative:['production'],publish:['creative','publishing'],monitor:['publishing']};
 const NEXT={research:'researched',verify:'verified',implement:'implemented',validate:'validated',deploy:'deployed',production:'production',creative:'creative',publish:'publishing'};
@@ -182,10 +183,10 @@ export class Pipeline {
     const checkedAt=Date.parse(job.data.evidence?.checkedAt);
     if(!Number.isFinite(checkedAt))throw new Rejected('playtest_timestamp_missing');
     if(Date.now()-checkedAt>86_400_000) {
-      const evidence=await this.browser(job,this.cfg,this.agents);
-      if(evidence.result!=='pass' || Date.now()-Date.parse(evidence.checkedAt)>3_600_000)throw new Deferred('fresh_playtest_required');
+      const evidence=job.data.manualCatalog?await checkLaunchPage(this,job):await this.browser(job,this.cfg,this.agents);
+      if((!job.data.manualCatalog && evidence.result!=='pass') || Date.now()-Date.parse(evidence.checkedAt)>3_600_000)throw new Deferred('fresh_verification_required');
       job=this.store.update(job.id,job.state,{evidence});
-      this.event(job,'playtest_refreshed',`${job.data.research.title}: partida comprobada de nuevo antes del anuncio.`);
+      this.event(job,'verification_refreshed',`${job.data.research.title}: comprobación renovada antes del anuncio.`);
     }
     const configured=await this.checkChannels();
     const day=new Date().toISOString().slice(0,10), key=`publications:${day}`, admitted=this.store.get(key,[]);

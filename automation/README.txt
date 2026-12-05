@@ -273,9 +273,12 @@ No admite órdenes arbitrarias del shell, borrado de posts ni cambios de acceso.
 
 Las tareas y el cursor se guardan juntos en SQLite; se recuperan al reiniciar.
 La creación social conserva IDs y reconcilia resultados inciertos sin reenviar.
-Un anuncio de catálogo comprueba el despliegue web y la partida, genera arte
+Un anuncio de catálogo comprueba el despliegue web y que el enlace responde, genera arte
 con procedencia y publica en Instagram/TikTok/X. Solo confirma terminado al
 recibir estado sent de Buffer en todos los canales. Un fallo queda comunicado
 y revisable por su número de tarea. Cancelar no retira publicaciones ya enviadas.
 La búsqueda de un enlace investiga/verifica el candidato; la incorporación web
 continúa sujeta a la configuración del flujo de despliegue.
+
+Por indicación del propietario, los anuncios manuales verifican solo el acceso
+a la ficha/enlace. No inician el juego ni afirman que se haya probado una partida.

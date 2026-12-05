@@ -7,6 +7,7 @@ import {Store} from '../runtime/lib/store.mjs';
 import {config,NETWORKS,Deferred} from '../runtime/lib/config.mjs';
 import {TelegramTasks,authorizedTelegram,simpleIntent} from '../runtime/lib/telegram-tasks.mjs';
 import {resolveCatalogGame,prepareCatalogAnnouncement,advanceAnnouncement} from '../runtime/lib/catalog-announcement.mjs';
+import {checkLaunchPage} from '../runtime/lib/page-availability.mjs';
 import {Pipeline} from '../runtime/pipeline.mjs';
 
 const env={TELEGRAM_CHAT_ID:'123',TELEGRAM_ALLOWED_USER_ID:'123',TELEGRAM_BOT_TOKEN:'super-secret-token'};
@@ -63,14 +64,19 @@ test('existing catalog aliases resolve to one game and announcement never edits 
  const {store}=fixture(t);const p={store,cfg:{productionUrl:'https://example.org'},repository:{snapshot:async()=>root,git:async(args)=>{assert.deepEqual(args,['rev-parse','HEAD']);return 'sha';},production:async()=>({sha:'sha'})}};
  const first=await prepareCatalogAnnouncement(p,'GTA IV'),second=await prepareCatalogAnnouncement(p,'GTA 4');assert.equal(first.id,second.id);assert.equal(second.data.manualCatalog,true);
 });
-test('unverified gameplay stops an announcement before creating media or publishing',async t=>{
- const {store}=fixture(t);let calls=0;let job=store.insert({title:'Example',sourceUrl:'https://example.org'});job=store.update(job.id,'manual_preparing',{production:{sha:'s'},research:{title:'Example'}});
- const p={store,cfg:{},event:()=>{},browser:async()=>{throw new Deferred('playtest_inconclusive');},creative:async()=>calls++,publish:async()=>calls++};
- await assert.rejects(advanceAnnouncement(p,job),/playtest_inconclusive/);assert.equal(calls,0);
+test('an unavailable launch page stops an announcement before creating media or publishing',async t=>{
+ const {store}=fixture(t);let calls=0;let job=store.insert({title:'Example',sourceUrl:'https://example.org'});job=store.update(job.id,'manual_preparing',{production:{sha:'s'},research:{title:'Example',launchUrl:'https://example.org/play/'}});
+ const p={store,cfg:{},event:()=>{},assertPublicUrl:async()=>{},publicRequest:async()=>({status:503,body:Buffer.from('Unavailable')}),creative:async()=>calls++,publish:async()=>calls++};
+ await assert.rejects(advanceAnnouncement(p,job),/launch_page_unavailable/);assert.equal(calls,0);
 });
 test('manual publishing permission cannot enable automatic pipeline publishing',async t=>{
  const store=new Store();t.after(()=>store.close());
  const cfg={...config({}),publishEnabled:false,telegramPublishEnabled:true};const p=new Pipeline(cfg,store);
  await assert.rejects(p.publish({data:{manualCatalog:true}}),/publishing_disabled/);
  await assert.rejects(p.publish({data:{}},{manual:true}),/publishing_disabled/);
+});
+
+test('page-only verification never starts gameplay or claims a playtest',async()=>{
+ const result=await checkLaunchPage({assertPublicUrl:async()=>{},publicRequest:async()=>({status:200,url:'https://example.org/play/',body:Buffer.from('<title>Example Game</title>Loading…')})},{data:{research:{launchUrl:'https://example.org/play/'}}});
+ assert.equal(result.result,'page_accessible');assert.equal(result.verification,'http_page_only');assert.equal(result.httpStatus,200);assert.match(result.notes,/not started or tested/);
 });

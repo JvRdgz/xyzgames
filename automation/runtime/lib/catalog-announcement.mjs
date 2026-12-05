@@ -1,6 +1,7 @@
 import {readJson,canonical,Deferred,Rejected} from './config.mjs';
 import {catalogEntries} from './repository.mjs';
 import {resolve} from 'node:path';
+import {checkLaunchPage} from './page-availability.mjs';
 
 export function resolveCatalogGame(root,query) {
   const editorial=readJson(resolve(root,'src/data/editorial.json')).games;
@@ -37,10 +38,9 @@ export async function advanceAnnouncement(pipeline,job) {
     const production=await pipeline.repository.production(job);
     job=store.update(job.id,job.state,{production});
   }
-  if(job.data.evidence?.result!=='pass' || Date.now()-Date.parse(job.data.evidence.checkedAt)>86_400_000) {
-    pipeline.event(job,'telegram_verifying',`${job.data.research.title}: comprobando la partida antes de anunciarla.`);
-    const evidence=await pipeline.browser(job,pipeline.cfg,pipeline.agents);
-    if(evidence.result!=='pass')throw new Deferred('playtest_inconclusive');
+  if(job.data.evidence?.verification!=='http_page_only' || Date.now()-Date.parse(job.data.evidence.checkedAt)>86_400_000) {
+    pipeline.event(job,'telegram_verifying',`${job.data.research.title}: comprobando que el enlace responde antes de anunciarlo.`);
+    const evidence=await checkLaunchPage(pipeline,job);
     job=store.update(job.id,'manual_preparing',{evidence});
   }
   if(!job.data.creative) {

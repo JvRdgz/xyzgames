@@ -7,7 +7,7 @@ export const intentSchema={type:'object',additionalProperties:false,properties:{
   title:str,url:str,taskId:{type:'number'},reply:str,
   networks:{type:'array',maxItems:3,items:{type:'string',enum:NETWORKS}},
 },required:['action','title','url','taskId','reply','networks']};
-const HELP='Puedes escribirme en español: «Publica GTA IV en las tres redes», «Busca este juego: https://…», «Estado», «Tareas pendientes» o «Reintenta la tarea 12». Publico juegos del catálogo en Instagram, TikTok y X, después de comprobar la partida. También acepto /publicar título, /buscar URL, /estado, /tareas, /reintentar número y /cancelar número. Las tareas de búsqueda comprueban candidatos; el despliegue web automático sigue sujeto a su configuración.';
+const HELP='Puedes escribirme en español: «Publica GTA IV en las tres redes», «Busca este juego: https://…», «Estado», «Tareas pendientes» o «Reintenta la tarea 12». Publico juegos del catálogo en Instagram, TikTok y X, después de comprobar la ficha y el enlace. También acepto /publicar título, /buscar URL, /estado, /tareas, /reintentar número y /cancelar número. Las tareas de búsqueda comprueban candidatos; el despliegue web automático sigue sujeto a su configuración.';
 export function authorizedTelegram(update,env) {
   const m=update.message,chat=String(env.TELEGRAM_CHAT_ID || ''),user=String(env.TELEGRAM_ALLOWED_USER_ID || '');
   return /^\d+$/.test(chat) && /^\d+$/.test(user) && m?.chat?.type==='private' && String(m.chat.id)===chat && String(m.from?.id)===user && !m.from?.is_bot;

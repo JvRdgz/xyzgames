@@ -73,7 +73,7 @@ export async function createCreative(job,cfg,runner=run) {
   return result;
 }
 export function caption(job,cfg,network) {
-  const r=job.data.research, kind=r.variant==='original'?'Browser edition':`${r.variant.charAt(0).toUpperCase()+r.variant.slice(1)} for browsers`;
+  const r=job.data.research, kind=['original','unspecified'].includes(r.variant)?'Browser edition':`${r.variant.charAt(0).toUpperCase()+r.variant.slice(1)} for browsers`;
   const tags=[...new Set([r.title.replace(/[^a-zA-Z0-9]/g,''),...cfg.socialHashtags,...job.data.implementation.hashtags])]
     .filter(x=>/^[a-zA-Z][a-zA-Z0-9]{1,34}$/.test(x)).slice(0,network==='twitter'?3:5).map(x=>'#'+x).join(' ');
   const credit=[job.data.creative.rights.artwork.credit,job.data.creative.rights.music?.credit].filter(Boolean).join(' | ');
