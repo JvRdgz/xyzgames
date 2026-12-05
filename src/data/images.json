@@ -791,6 +791,12 @@
       "obtainedAt": "2026-12-04",
       "fit": "contain",
       "panel": "dark"
+    },
+    "g084": {
+      "status": "pending",
+      "title": "Doom",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }

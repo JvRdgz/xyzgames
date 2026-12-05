@@ -32,7 +32,8 @@ describe('importación del catálogo', () => {
     expect(byTitle('Call of Duty 4: Modern Warfare').platforms).toEqual(['PC', 'PS3']);
     expect(byTitle('Tetris')).toBeDefined();
     expect(byTitle('Minecraft Classic')).toBeDefined();
-    expect(games).toHaveLength(83);
+    expect(games).toHaveLength(inputs.catalog.games.length + inputs.catalog.otherPlatforms.length + inputs.extra.games.length);
+    expect(games.length).toBeGreaterThanOrEqual(83);
   });
   it('conserva todos los destinos alternativos', () => {
     const mw = byTitle('Need for Speed: Most Wanted (2005)');

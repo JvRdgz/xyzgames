@@ -1,4 +1,5 @@
 import { test, expect, type Page, type APIRequestContext, type BrowserContext } from '@playwright/test';
+import { LAST_PAGE } from './inventory-fixture';
 
 /** Second review (docs/encargos/PROMPT-CLAUDE-REVISION-ADSENSE.md §2): gaps not covered by corrections.spec.ts. */
 const shownIds = (page: Page) => page.locator('#grid .card').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.id));
@@ -15,24 +16,24 @@ async function offline(context: BrowserContext) {
 
 test.describe('revisión · paginación', () => {
   test('español: entrada directa a la última página, Siguiente inexistente, Atrás, Adelante y recargar', async ({ page, request }) => {
-    const p4 = await staticIds(request, '/es/pagina/4/');
-    const p3 = await staticIds(request, '/es/pagina/3/');
-    await page.goto('/es/pagina/4/');
+    const p4 = await staticIds(request, `/es/pagina/${LAST_PAGE}/`);
+    const p3 = await staticIds(request, `/es/pagina/${LAST_PAGE - 1}/`);
+    await page.goto(`/es/pagina/${LAST_PAGE}/`);
     expect(await shownIds(page)).toEqual(p4);
-    await expect(page.locator('.page-num.is-current')).toHaveText('4');
+    await expect(page.locator('.page-num.is-current')).toHaveText(String(LAST_PAGE));
     await expect(page.locator('#pager a[rel="next"]')).toHaveCount(0);
-    expect(await canonical(page)).toBe('https://xyzgamesonline.com/es/pagina/4/');
-    await page.locator('#pager a.page-num[data-page="3"]').click();
-    await expect(page).toHaveURL('/es/pagina/3/');
+    expect(await canonical(page)).toBe(`https://xyzgamesonline.com/es/pagina/${LAST_PAGE}/`);
+    await page.locator(`#pager a.page-num[data-page="${LAST_PAGE - 1}"]`).click();
+    await expect(page).toHaveURL(`/es/pagina/${LAST_PAGE - 1}/`);
     expect(await shownIds(page)).toEqual(p3);
     await page.goBack();
-    await expect(page).toHaveURL('/es/pagina/4/');
+    await expect(page).toHaveURL(`/es/pagina/${LAST_PAGE}/`);
     expect(await shownIds(page)).toEqual(p4);
     await page.goForward();
-    await expect(page).toHaveURL('/es/pagina/3/');
+    await expect(page).toHaveURL(`/es/pagina/${LAST_PAGE - 1}/`);
     await page.reload();
     expect(await shownIds(page)).toEqual(p3);
-    await expect(page.locator('.page-num.is-current')).toHaveText('3');
+    await expect(page.locator('.page-num.is-current')).toHaveText(String(LAST_PAGE - 1));
   });
 
   test('URLs antiguas: normalización sin bucles ni entradas extra de historial', async ({ page }) => {

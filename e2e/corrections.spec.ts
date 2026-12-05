@@ -1,4 +1,5 @@
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test';
+import { GAME_COUNT, PS2_COUNT, RACING_COUNT, LAST_PAGE } from './inventory-fixture';
 
 /** IDs of the cards currently shown. */
 const shownIds = (page: Page) => page.locator('#grid .card').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.id));
@@ -49,8 +50,8 @@ test.describe('A · paginación, historial y SEO dinámico', () => {
     await page.goto('/es/?pagina=2');
     await expect(page).toHaveURL('/es/pagina/2/');
     expect(await shownIds(page)).toEqual(await staticIds(request, '/es/pagina/2/'));
-    await page.goto('/es/?pagina=99');
-    await expect(page).toHaveURL('/es/pagina/4/');
+    await page.goto('/es/?pagina=999999');
+    await expect(page).toHaveURL(`/es/pagina/${LAST_PAGE}/`);
   });
 
   test('página 2 → ficha → «Juegos» y Atrás conservan la página', async ({ page, request }) => {
@@ -76,7 +77,7 @@ test.describe('A · paginación, historial y SEO dinámico', () => {
     await page.getByRole('button', { name: 'Limpiar filtros' }).click();
     await page.getByLabel('Plataforma').selectOption('PS2');
     await expect(page).toHaveURL('/es/?plataforma=PS2');
-    await expect(page.locator('#count')).toHaveText('79 juegos');
+    await expect(page.locator('#count')).toHaveText(`${PS2_COUNT} juegos`);
     await expect(page.locator('.home-blocks')).toBeHidden();
     await page.locator('#pager a.page-num[data-page="2"]').click();
     await expect(page).toHaveURL('/es/?plataforma=PS2&pagina=2');
@@ -92,7 +93,7 @@ test.describe('A · paginación, historial y SEO dinámico', () => {
     await page.getByRole('button', { name: 'Filter zurücksetzen' }).click();
     await expect(page).toHaveURL('/de/');
     await expect(page.locator('.home-blocks')).toBeVisible();
-    await expect(page.locator('#count')).toHaveText('83 Spiele');
+    await expect(page.locator('#count')).toHaveText(`${GAME_COUNT} Spiele`);
     await page.getByLabel('Spiel oder Reihe suchen').fill('zzzz');
     await expect(page.locator('#empty')).toBeVisible();
     await expect(page.locator('#grid .card')).toHaveCount(0);
@@ -119,7 +120,7 @@ test.describe('A · paginación, historial y SEO dinámico', () => {
     expect(await ldTypes(page)).toEqual(expect.arrayContaining(['WebSite', 'CollectionPage']));
     await page.getByLabel('Género', { exact: true }).selectOption('racing');
     await expect(page).toHaveURL('/es/?genero=racing');
-    await expect(page.locator('#grid .card')).toHaveCount(12);
+    await expect(page.locator('#grid .card')).toHaveCount(Math.min(24, RACING_COUNT));
     const types = await ldTypes(page);
     expect(types).toContain('WebSite');
     expect(types).not.toContain('CollectionPage');

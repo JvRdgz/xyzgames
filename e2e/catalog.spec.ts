@@ -1,4 +1,5 @@
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
+import { GAME_COUNT, PS2_COUNT, NFS_PS2_COUNT, countLabel } from './inventory-fixture';
 
 /** External providers are stubbed: we verify the URL that opens, not the provider. */
 async function stubExternal(context: BrowserContext) {
@@ -10,7 +11,7 @@ async function openFiltered(page: Page) {
   await page.getByLabel('Buscar juego o saga').fill('need for speed');
   await page.getByLabel('Plataforma').selectOption('PS2');
   await expect(page).toHaveURL(/\/es\/\?q=need\+for\+speed&plataforma=PS2$/);
-  await expect(page.locator('#count')).toHaveText('5 juegos');
+  await expect(page.locator('#count')).toHaveText(`${NFS_PS2_COUNT} juegos`);
 }
 
 const KEY_GAMES = [
@@ -58,7 +59,7 @@ test.describe('recorrido principal', () => {
     await page.bringToFront();
     await expect(page).toHaveURL(/q=need\+for\+speed&plataforma=PS2/);
     await expect(page.getByLabel('Plataforma')).toHaveValue('PS2');
-    await expect(page.locator('#count')).toHaveText('5 juegos');
+    await expect(page.locator('#count')).toHaveText(`${NFS_PS2_COUNT} juegos`);
     expect(await page.evaluate(() => window.scrollY)).toBe(y);
   });
 
@@ -84,7 +85,7 @@ test.describe('recorrido principal', () => {
     await page.goBack();
     await expect(page).toHaveURL(/q=need\+for\+speed&plataforma=PS2/);
     await expect(page.getByLabel('Buscar juego o saga')).toHaveValue('need for speed');
-    await expect(page.locator('#count')).toHaveText('5 juegos');
+    await expect(page.locator('#count')).toHaveText(`${NFS_PS2_COUNT} juegos`);
   });
 });
 
@@ -96,7 +97,7 @@ test.describe('búsqueda, filtros y paginación', () => {
     await expect(page.locator('#empty-text')).toContainText('zzzz');
     await page.locator('#empty-clear').click();
     await expect(page).toHaveURL('/es/');
-    await expect(page.locator('#count')).toHaveText('83 juegos');
+    await expect(page.locator('#count')).toHaveText(`${GAME_COUNT} juegos`);
   });
 
   test('coincidencia exacta primero', async ({ page }) => {
@@ -107,10 +108,10 @@ test.describe('búsqueda, filtros y paginación', () => {
 
   test('alias «Play 2» y filtro «Todas»', async ({ page }) => {
     await page.goto('/es/?q=Play%202');
-    await expect(page.locator('#count')).toHaveText('79 juegos');
+    await expect(page.locator('#count')).toHaveText(`${PS2_COUNT} juegos`);
     await page.getByLabel('Plataforma').selectOption('');
     await page.getByLabel('Buscar juego o saga').fill('');
-    await expect(page.locator('#count')).toHaveText('83 juegos');
+    await expect(page.locator('#count')).toHaveText(`${GAME_COUNT} juegos`);
   });
 
   test('paginación en la URL y Atrás', async ({ page }) => {
@@ -153,11 +154,11 @@ test.describe('idiomas', () => {
     await page.locator('#lang-select').selectOption('de');
     await expect(page).toHaveURL('/de/?q=need+for+speed&plataforma=PS2');
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page.locator('#count')).toHaveText('5 Spiele');
+    await expect(page.locator('#count')).toHaveText(countLabel('de', NFS_PS2_COUNT));
     await expect(page.getByLabel('Spiel oder Reihe suchen')).toHaveValue('need for speed');
     await page.locator('#lang-select').selectOption('ru');
     await expect(page).toHaveURL('/ru/?q=need+for+speed&plataforma=PS2');
-    await expect(page.locator('#count')).toHaveText('5 игр');
+    await expect(page.locator('#count')).toHaveText(countLabel('ru', NFS_PS2_COUNT));
   });
 
   test('cambiar idioma desde una ficha conserva el juego', async ({ page }) => {

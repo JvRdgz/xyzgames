@@ -1053,6 +1053,15 @@
       "title": "GTA IV",
       "outcome": "ok",
       "detail": "HTTP 200; página de lanzamiento GTA IV accesible. Partida no probada."
+    },
+    "https://silentspacemarine.com": {
+      "url": "https://silentspacemarine.com",
+      "checkedAt": "2026-12-05T20:40:28.626Z",
+      "httpStatus": 200,
+      "finalUrl": "https://silentspacemarine.com/",
+      "title": "Doom",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

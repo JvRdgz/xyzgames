@@ -57,6 +57,25 @@
           "variant": "unspecified"
         }
       ]
+    },
+    {
+      "title": "Doom",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://blog.cloudflare.com/doom-multiplayer-workers",
+      "editorialRank": 83,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-05",
+      "destinations": [
+        {
+          "url": "https://silentspacemarine.com",
+          "source": "https://github.com/cloudflare/doom-wasm",
+          "edition": "Cloudflare WebSockets Wasm Doom shareware demo (browser, DOOM1.WAD)",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

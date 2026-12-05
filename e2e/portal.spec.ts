@@ -1,4 +1,5 @@
 import { test, expect, type BrowserContext } from '@playwright/test';
+import { PS2_COUNT, FIGHTING_COUNT, RACING_COUNT, NEWS_COUNT, ADDED_COUNT } from './inventory-fixture';
 
 /** External providers are stubbed: these tests check our pages, never a real game session. */
 async function stubExternal(context: BrowserContext) {
@@ -53,8 +54,8 @@ test.describe('páginas temáticas, fichas y guías', () => {
     await page.goto('/es/genero/lucha/');
     await expect(page.locator('h1')).toHaveText('Juegos de lucha de navegador');
     await expect(page.locator('.breadcrumb')).toContainText('Géneros');
-    await expect(page.locator('.count')).toHaveText('20 juegos');
-    await expect(page.locator('.card')).toHaveCount(20);
+    await expect(page.locator('.count')).toHaveText(`${FIGHTING_COUNT} juegos`);
+    await expect(page.locator('.card')).toHaveCount(Math.min(24, FIGHTING_COUNT));
     await expect(page.getByRole('link', { name: 'Abrir en el catálogo con buscador y filtros' })).toHaveAttribute('href', '/es/?genero=fighting');
   });
 
@@ -64,7 +65,7 @@ test.describe('páginas temáticas, fichas y guías', () => {
     await expect(page.locator('.card')).toHaveCount(24);
     await page.locator('.pagination a[data-page="4"]').click();
     await expect(page).toHaveURL('/es/plataforma/ps2/pagina/4/');
-    await expect(page.locator('.card')).toHaveCount(7);
+    await expect(page.locator('.card')).toHaveCount(Math.min(24, PS2_COUNT - 72));
   });
 
   test('ficha ampliada: contenido, relacionados internos y fuentes', async ({ page }) => {
@@ -168,13 +169,14 @@ test.describe('sin JavaScript', () => {
     await page.locator('#site-nav').getByRole('link', { name: 'Géneros' }).click();
     await expect(page).toHaveURL('/es/generos/');
     await page.getByRole('link', { name: 'Juegos de carreras de navegador' }).click();
-    await expect(page.locator('.card')).toHaveCount(12);
+    await expect(page.locator('.card')).toHaveCount(Math.min(24, RACING_COUNT));
     await page.goto('/es/juego/gran-turismo-4/');
     await expect(page.locator('.prose')).toContainText('NTSC');
     await page.goto('/es/guias/como-elegir-version-web/');
     await expect(page.locator('h1')).toHaveText('Cómo elegir una versión web de un juego');
     await page.goto('/es/novedades/');
-    await expect(page.locator('.news-list li')).toHaveCount(13);
+    await expect(page.locator('section[aria-labelledby="log-h"] .news-list > li')).toHaveCount(NEWS_COUNT);
+    await expect(page.locator('section[aria-labelledby="added-h"] .news-list > li')).toHaveCount(ADDED_COUNT);
   });
   test('favoritos explica que necesita JavaScript y los botones quedan ocultos', async ({ page, request }) => {
     // Playwright no activa el modo «sin scripts» del analizador, así que <noscript> se comprueba en el HTML servido.
