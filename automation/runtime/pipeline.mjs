@@ -173,8 +173,8 @@ export class Pipeline {
     }
     return configured;
   }
-  async publish(job) {
-    if (!this.cfg.publishEnabled) throw new Deferred('publishing_disabled');
+  async publish(job,{manual=false}={}) {
+    if (!this.cfg.publishEnabled && !(manual && this.cfg.telegramPublishEnabled && job.data.manualCatalog)) throw new Deferred('publishing_disabled');
     if (!this.cfg.env.TELEGRAM_BOT_TOKEN || !this.cfg.env.TELEGRAM_CHAT_ID) throw new Deferred('telegram_not_configured');
     if (!job.data.production?.sha || job.data.production.sha!==job.data.deployed?.sha) throw new Rejected('production_not_confirmed');
     // Re-check production before any new announcement (not just an old ledger entry).

@@ -254,3 +254,28 @@ La tarea systemd completa creó otra copia cifrada sin clave privada en el
 servidor, verificó la subida y entregó el aviso Telegram. El timer está activo.
 Guardar la clave local state/backup-recovery.key en un lugar privado adicional
 fuera del equipo: es necesaria para recuperar los archivos .age.
+
+TAREAS POR TELEGRAM
+XYZ_TELEGRAM_ENABLED=true inicia el receptor dentro del trabajador del VPS,
+mediante getUpdates (long polling). No necesita el Mac ni puertos públicos.
+TELEGRAM_ALLOWED_USER_ID y TELEGRAM_CHAT_ID deben identificar al propietario
+y su chat privado. Otros usuarios/grupos se descartan sin ejecutar órdenes.
+XYZ_TELEGRAM_PUBLISH_ENABLED habilita solo los anuncios manuales de juegos
+del catálogo; no habilita el despliegue ni el programador general.
+
+Ejemplos: «Publica GTA IV en las tres redes», «Busca este juego: https://…»,
+«Estado», «Tareas pendientes» y «Reintenta la tarea 12».
+Comandos sin modelo: /ayuda, /estado, /tareas, /publicar título, /buscar URL,
+/reintentar número, /cancelar número. Las peticiones naturales se interpretan
+con el Codex de suscripción y consumen su cuota/límite diario del trabajador.
+El bot tiene un historial propio de tareas; no comparte este chat de Codex.
+No admite órdenes arbitrarias del shell, borrado de posts ni cambios de acceso.
+
+Las tareas y el cursor se guardan juntos en SQLite; se recuperan al reiniciar.
+La creación social conserva IDs y reconcilia resultados inciertos sin reenviar.
+Un anuncio de catálogo comprueba el despliegue web y la partida, genera arte
+con procedencia y publica en Instagram/TikTok/X. Solo confirma terminado al
+recibir estado sent de Buffer en todos los canales. Un fallo queda comunicado
+y revisable por su número de tarea. Cancelar no retira publicaciones ya enviadas.
+La búsqueda de un enlace investiga/verifica el candidato; la incorporación web
+continúa sujeta a la configuración del flujo de despliegue.

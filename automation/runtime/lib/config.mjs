@@ -20,7 +20,8 @@ export function config(env = process.env) {
   for (const [k, lo, hi] of [['maxJobsPerStage', 1, 5], ['maxNewCandidatesPerDiscovery', 1, 20], ['maxAgentCallsPerDay', 1, 100], ['maxAttemptsPerStage', 1, 10], ['agentTimeoutSeconds', 30, 900], ['maxPublicationsPerDay', 1, 10]]) {
     if (!Number.isInteger(settings[k]) || settings[k] < lo || settings[k] > hi) throw new Error(`invalid_setting_${k}`);
   }
-  return { ...settings, state, configDir: dir, env, deployEnabled: env.XYZ_DEPLOY_ENABLED === 'true', publishEnabled: env.XYZ_PUBLISH_ENABLED === 'true' };
+  return { ...settings, state, configDir: dir, env, deployEnabled: env.XYZ_DEPLOY_ENABLED === 'true', publishEnabled: env.XYZ_PUBLISH_ENABLED === 'true',
+    telegramEnabled: env.XYZ_TELEGRAM_ENABLED === 'true', telegramPublishEnabled: env.XYZ_TELEGRAM_PUBLISH_ENABLED === 'true' };
 }
 export function redact(value, env = process.env) {
   let text = String(value);

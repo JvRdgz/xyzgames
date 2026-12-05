@@ -51,3 +51,11 @@ PENDIENTE PARA ACTIVAR EL FLUJO COMPLETO
 - Programador n8n y flags de despliegue/publicación siguen desactivados
   hasta completar la prueba real. La automatización de extremo a extremo
   todavía no está verificada.
+
+TAREAS TELEGRAM — CÓDIGO
+- 41 pruebas locales correctas, incluidas autorización por usuario y chat,
+  transacción tarea/cursor, recuperación tras reinicio, exclusión de mensajes
+  antiguos, serialización con n8n y bloqueo de publicaciones sin partida.
+- Recepción mediante long polling en el mismo trabajador del contenedor.
+- Permiso de publicación manual separado del programador automático.
+- Pendiente de comprobación real en el VPS y publicación inicial de GTA IV.

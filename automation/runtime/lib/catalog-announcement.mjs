@@ -1,0 +1,57 @@
+import {readJson,canonical,Deferred,Rejected} from './config.mjs';
+import {catalogEntries} from './repository.mjs';
+import {resolve} from 'node:path';
+
+export function resolveCatalogGame(root,query) {
+  const editorial=readJson(resolve(root,'src/data/editorial.json')).games;
+  const key=canonical(query);
+  const matches=catalogEntries(root).filter(g=>[g.title,...(editorial[g.title]?.aliases || [])].some(x=>canonical(x)===key));
+  const unique=[...new Map(matches.map(g=>[g.title,g])).values()];
+  if(unique.length!==1)throw new Rejected(unique.length?'catalog_game_ambiguous':'catalog_game_not_found');
+  const game=unique[0],entry=editorial[game.title];
+  if(!entry?.slug || !/^[a-z0-9-]+$/.test(entry.slug))throw new Rejected('catalog_metadata_missing');
+  const destination=game.destinations?.find(d=>d.variant!=='download') || (game.url?{url:game.url,source:game.url,variant:'unspecified',edition:'Browser edition'}:null);
+  if(!destination?.url)throw new Rejected('catalog_launch_missing');
+  return {game,entry,destination};
+}
+export async function prepareCatalogAnnouncement(pipeline,query) {
+  const {repository,cfg,store}=pipeline;
+  const root=await repository.snapshot();
+  const {game,entry,destination:d}=resolveCatalogGame(root,query);
+  const landingUrl=`${cfg.productionUrl.replace(/\/$/,'')}/en/juego/${entry.slug}/`;
+  let job=store.insert({title:game.title,sourceUrl:landingUrl,manualCatalog:true});
+  if(job.data.research && job.data.manualCatalog)return job;
+  const sha=(await repository.git(['rev-parse','HEAD'],root)).trim();
+  const research={title:game.title,launchUrl:d.url,sourceUrl:d.source || d.url,historicPlatforms:game.platforms || [],
+    variant:d.variant || 'unspecified',edition:d.edition || 'Browser edition',requiresAccount:false,requiresOwnFiles:false,
+    actions:[{kind:'wait',selector:'',value:'10000'}]};
+  const data={manualCatalog:true,research,implementation:{title:game.title,edition:research.edition,hashtags:[entry.slug.replace(/-/g,'')]},
+    validated:{sha,id:entry.id,slug:entry.slug,landingUrl},deployed:{sha}};
+  job=store.update(job.id,'manual_preparing',data);
+  const production=await repository.production(job);
+  return store.update(job.id,'manual_preparing',{production});
+}
+export async function advanceAnnouncement(pipeline,job) {
+  const {store}=pipeline;
+  if(!job.data.production) {
+    const production=await pipeline.repository.production(job);
+    job=store.update(job.id,job.state,{production});
+  }
+  if(job.data.evidence?.result!=='pass' || Date.now()-Date.parse(job.data.evidence.checkedAt)>86_400_000) {
+    pipeline.event(job,'telegram_verifying',`${job.data.research.title}: comprobando la partida antes de anunciarla.`);
+    const evidence=await pipeline.browser(job,pipeline.cfg,pipeline.agents);
+    if(evidence.result!=='pass')throw new Deferred('playtest_inconclusive');
+    job=store.update(job.id,'manual_preparing',{evidence});
+  }
+  if(!job.data.creative) {
+    const creative=await pipeline.creative(job);
+    job=store.update(job.id,'manual_ready',{creative});
+    pipeline.event(job,'telegram_creative',`${job.data.research.title}: imagen y vídeo preparados.`);
+  }
+  if(job.state!=='complete') {
+    await pipeline.publish(job,{manual:true});
+    job=store.job(job.id);
+    await pipeline.monitor(job);
+  }
+  return store.job(job.id);
+}

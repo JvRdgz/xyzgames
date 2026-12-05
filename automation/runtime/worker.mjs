@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { config, STAGES } from './lib/config.mjs';
 import { Store } from './lib/store.mjs';
 import { Pipeline } from './pipeline.mjs';
+import { TelegramTasks } from './lib/telegram-tasks.mjs';
 
 export function getStatus(env = process.env, pipeline = null) {
   return {
@@ -30,10 +31,13 @@ async function body(req) {
   for await (const chunk of req) { text+=chunk; if (Buffer.byteLength(text)>4096) throw new Error('body_too_large'); }
   return text?JSON.parse(text):{};
 }
-export function createWorker(env = process.env, fetchImpl = fetch, pipeline = null) {
+export function createWorker(env = process.env, fetchImpl = fetch, pipeline = null, telegram = null) {
   return createServer(async (req, res) => {
     try {
-      if (req.method === 'GET' && req.url === '/health') return json(res, 200, { ok: true });
+      if (req.method === 'GET' && req.url === '/health') {
+        const ok=!pipeline?.cfg.telegramEnabled || telegram?.ready===true;
+        return json(res,ok?200:503,{ok});
+      }
       if (req.method === 'GET' && req.url === '/status') return json(res, 200, getStatus(env,pipeline));
       if (pipeline && req.method === 'POST' && req.url === '/operations') {
         const input=await body(req);
@@ -101,6 +105,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const store=new Store(resolve(state,'pipeline.sqlite'));
   store.recover();
   const pipeline=new Pipeline(cfg,store);
-  createWorker(process.env,fetch,pipeline).listen(Number(process.env.XYZ_WORKER_PORT || 8765), process.env.XYZ_WORKER_HOST || '127.0.0.1');
+  const telegram=new TelegramTasks(pipeline);
+  createWorker(process.env,fetch,pipeline,telegram).listen(Number(process.env.XYZ_WORKER_PORT || 8765), process.env.XYZ_WORKER_HOST || '127.0.0.1');
   createMediaServer(resolve(state, 'media')).listen(Number(process.env.XYZ_MEDIA_PORT || 8787), '0.0.0.0');
+  void telegram.start().catch(()=>{console.error('Telegram receiver failed to start; check owner configuration and webhook.');process.exit(1);});
+  process.on('SIGTERM',()=>{telegram.stop();process.exit(0);});
 }
