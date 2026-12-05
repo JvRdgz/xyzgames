@@ -41,3 +41,15 @@ Las pruebas externas no contienen credenciales ni publican anuncios reales.
 La cola rota los juegos pendientes y aparta entregas con reintentos agotados.
 Pruebas adicionales: una entrega pendiente permite comprobar el juego siguiente;
 la recuperación de un fallo conserva el mismo ID de publicación.
+
+DESPLIEGUE NETCUP COMPROBADO — 2026-12-05
+- Acceso SSH por clave dedicada y Debian 13 amd64 verificados.
+- Docker 29.10.1 y Compose 5.8.1 instalados desde el repositorio oficial.
+- Imagen descargada y contenedor sano; puertos 5678/8787 solo en localhost.
+- Tres workflows importados y exportados para verificar sus IDs y active=false.
+- GitHub, Buffer/tres canales y Telegram verificados desde el VPS.
+- Codex ha devuelto JSON válido mediante el mismo adaptador de suscripción.
+- Copia privada del estado creada, notificada por Telegram y copiada al Mac.
+- Timer de copias validado con systemd-analyze; retención local de 14 días.
+- Siguen pendientes propietario n8n, login Claude, respaldo externo automático,
+  monitor externo y prueba completa antes de activar publicaciones/despliegues.

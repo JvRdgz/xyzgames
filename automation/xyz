@@ -114,7 +114,7 @@ case "${1:-help}" in
     mkdir -p backups
     stamp=$(date -u +%Y%m%dT%H%M%SZ)
     tar -czf "backups/xyz-initial-$stamp.tar.gz" \
-      .env .env.example compose.yaml xyz config state/config tools/bootstrap-ubuntu.sh
+      .env .env.example compose.yaml xyz config state/config tools/*.sh
     chmod 600 "backups/xyz-initial-$stamp.tar.gz"
     echo "Paquete inicial: backups/xyz-initial-$stamp.tar.gz (contiene secretos; transferir solo por SSH)."
     ;;

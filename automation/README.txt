@@ -12,10 +12,11 @@ No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
 y X están conectados a Buffer y sus IDs están guardados en la configuración
-privada. La API de Buffer todavía no está validada: faltan su clave y la
-organización. También faltan el token de GitHub del trabajador, las sesiones
-Codex/Claude del contenedor y la prueba real de todo el flujo.
-El VPS netcup está solicitado, pendiente de aprovisionamiento y acceso SSH.
+privada. La API de Buffer, su organización/canales y el token GitHub están validados.
+La prueba real de todo el flujo todavía está pendiente.
+El VPS netcup funciona con Debian 13 y Docker/Compose. El contenedor está sano,
+los tres workflows están importados y Codex ha respondido con la suscripción.
+Faltan crear el propietario de n8n y autenticar Claude.
 Despliegues/publicaciones y workflows siguen desactivados.
 
 La acción .github/workflows/automation-image.yml construye cada arquitectura
@@ -200,9 +201,20 @@ PRIMER DESPLIEGUE SIN ESTADO DE DOCKER LOCAL
 2. ./xyz bundle genera un paquete privado con .env, configuración y scripts;
    no lo subas a GitHub ni lo guardes dentro de la imagen.
 3. Transferir el paquete por scp a un directorio privado del VPS y extraerlo.
-4. Solo en Ubuntu 24.04: sudo bash tools/bootstrap-ubuntu.sh instala Docker
+4. En Ubuntu 24.04 o Debian 13: sudo bash tools/bootstrap-ubuntu.sh instala Docker
    desde el repositorio oficial si todavía no existe; no modifica macOS.
 5. Si GHCR requiere acceso, sudo docker login ghcr.io; después sudo ./xyz start.
 6. Abrir túnel SSH, crear propietario n8n, iniciar sesiones de agentes, importar
    flujos y completar ./xyz preflight antes de activar la programación.
 Fuente de instalación Docker: https://docs.docker.com/engine/install/ubuntu/
+
+COPIAS LOCALES DEL VPS
+  sudo bash tools/install-backup-timer.sh
+Instala el timer systemd xyz-games-backup.timer: cada día a las 04:15 Europe/Madrid
+con hasta 5 minutos de variación. Detiene el contenedor mientras copia las SQLite
+y sesiones, y recupera su estado anterior. Solo después de una copia correcta
+borra los archivos xyz-state-*.tar.gz de más de 14 días. Registra el resultado
+en la salida Telegram persistente. El directorio y las copias son privados.
+Se ha probado una copia completa y se ha trasladado una copia inicial al Mac.
+El respaldo externo automático y un monitor fuera del VPS siguen pendientes
+de elegir destino/cuenta; una copia en el mismo VPS no cubre su pérdida total.
