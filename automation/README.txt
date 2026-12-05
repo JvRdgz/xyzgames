@@ -285,3 +285,7 @@ continúa sujeta a la configuración del flujo de despliegue.
 
 Por indicación del propietario, los anuncios manuales verifican solo el acceso
 a la ficha/enlace. No inician el juego ni afirman que se haya probado una partida.
+
+La subida externa tiene hasta tres intentos completos con 20 segundos entre
+ellos. Se ha comprobado recuperación automática de un fallo real de Drive
+y entrega del aviso de éxito; se conservan los errores sin publicar secretos.

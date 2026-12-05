@@ -75,3 +75,8 @@ TAREAS TELEGRAM — CÓDIGO
   y de los tres posts conservados tras reemplazar el contenedor.
 - Aviso final «Configuración terminada / listo para recibir tareas» entregado
   por Telegram. No depende del Mac ni del túnel del editor.
+
+- Copia final del estado con las tareas/posts subidos a Drive, cifrada y
+  verificada. El servicio systemd terminó con éxito y entregó el aviso.
+- Reintentos de copia externa limitados a tres, con 20 segundos de espera:
+  prueba de fallo transitorio/permanente y recuperación real al tercer intento.
