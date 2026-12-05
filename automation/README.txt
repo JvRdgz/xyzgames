@@ -5,9 +5,9 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:54d2ab1c7ddfc037bb73e3db6356c14bbd435fe6
+  ghcr.io/jvrdgz/xyzgames-automation:126eb487c88f0b79ed71ecc1dad30c6310934acf
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/47448502845
+  https://github.com/JvRdgz/xyzgames/actions/runs/47459028869
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok

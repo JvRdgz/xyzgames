@@ -69,6 +69,7 @@ ADMINISTRACIÓN Y COPIA EXTERNA PREPARADA — 2026-12-05
 - Nueva conexión SSH de root rechazada; túnel n8n migrado a xyzadmin y sano.
 - 31 pruebas locales correctas, incluidas restricciones de Drive, cifrado previo
   a la subida, verificación MD5 y conservación local ante fallos de verificación.
-- Imagen nueva con rclone/age y prueba real de cifrado en CI pendiente.
+- Imagen con rclone/age construida en AMD64/ARM64; cifrado y descifrado reales
+  correctos en ambas arquitecturas. Nueva imagen sana en el VPS y preflight correcto.
 - Google Drive está elegido por el usuario; autorización/subida/recuperación
   y activación del respaldo externo siguen pendientes.
