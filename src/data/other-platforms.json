@@ -76,6 +76,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Globulation 2",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/Globulation2/glob2#-get-the-game",
+      "editorialRank": 84,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-05",
+      "destinations": [
+        {
+          "url": "https://app.glob2.online/play/",
+          "source": "https://github.com/Globulation2/glob2",
+          "edition": "Early-access browser edition (WebAssembly client)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
