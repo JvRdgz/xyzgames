@@ -1,5 +1,5 @@
 import { test, expect, type BrowserContext } from '@playwright/test';
-import { PS2_COUNT, FIGHTING_COUNT, RACING_COUNT, NEWS_COUNT } from './inventory-fixture';
+import { PS2_COUNT, FIGHTING_COUNT, RACING_COUNT, NEWS_COUNT, ADDED_COUNT } from './inventory-fixture';
 
 /** External providers are stubbed: these tests check our pages, never a real game session. */
 async function stubExternal(context: BrowserContext) {
@@ -175,7 +175,8 @@ test.describe('sin JavaScript', () => {
     await page.goto('/es/guias/como-elegir-version-web/');
     await expect(page.locator('h1')).toHaveText('Cómo elegir una versión web de un juego');
     await page.goto('/es/novedades/');
-    await expect(page.locator('.news-list li')).toHaveCount(NEWS_COUNT);
+    await expect(page.locator('section[aria-labelledby="log-h"] .news-list > li')).toHaveCount(NEWS_COUNT);
+    await expect(page.locator('section[aria-labelledby="added-h"] .news-list > li')).toHaveCount(ADDED_COUNT);
   });
   test('favoritos explica que necesita JavaScript y los botones quedan ocultos', async ({ page, request }) => {
     // Playwright no activa el modo «sin scripts» del analizador, así que <noscript> se comprueba en el HTML servido.

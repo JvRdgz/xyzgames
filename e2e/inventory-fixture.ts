@@ -9,5 +9,7 @@ export const PS2_COUNT = inventoryGames.filter((g) => g.platforms.includes('PS2'
 export const NFS_PS2_COUNT = filterAndRank(inventoryGames.map((g) => ({ ...g, rank: g.editorialRank })), { q: 'need for speed', platform: 'PS2', genre: '' }).length;
 export const FIGHTING_COUNT = inventoryGames.filter((g) => g.genre === 'fighting').length;
 export const RACING_COUNT = inventoryGames.filter((g) => g.genre === 'racing').length;
-export const NEWS_COUNT = read('src/data/changelog.json').entries.length + 1; // Initial-catalogue notice is also a list item.
+const newsEntries = read('src/data/changelog.json').entries as Array<{ type: string }>;
+export const NEWS_COUNT = newsEntries.length;
+export const ADDED_COUNT = newsEntries.filter((entry) => entry.type === 'added').length;
 export const LAST_PAGE = Math.ceil(GAME_COUNT / 24);
