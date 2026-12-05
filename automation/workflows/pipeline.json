@@ -1,0 +1,1570 @@
+{
+  "id": "xyzGamesPipeline",
+  "name": "XYZ Games — descubrimiento, web y redes",
+  "active": false,
+  "nodes": [
+    {
+      "id": "manual",
+      "name": "Ejecutar ciclo",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "schedule",
+      "name": "Cada 30 minutos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "start-discover",
+      "name": "Buscar juegos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"discover\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-discover",
+      "name": "Esperar discover",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-discover"
+    },
+    {
+      "id": "poll-discover",
+      "name": "Consultar discover",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Buscar juegos').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-discover",
+      "name": "Sigue discover",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-discover",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-research",
+      "name": "Investigar con Codex",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1150,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"research\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-research",
+      "name": "Esperar research",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1350,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-research"
+    },
+    {
+      "id": "poll-research",
+      "name": "Consultar research",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1550,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Investigar con Codex').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-research",
+      "name": "Sigue research",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1750,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-research",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-verify",
+      "name": "Comprobar partida",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2000,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"verify\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-verify",
+      "name": "Esperar verify",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2200,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-verify"
+    },
+    {
+      "id": "poll-verify",
+      "name": "Consultar verify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2400,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Comprobar partida').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-verify",
+      "name": "Sigue verify",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2600,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-verify",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-implement",
+      "name": "Preparar datos con Claude",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2850,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"implement\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-implement",
+      "name": "Esperar implement",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3050,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-implement"
+    },
+    {
+      "id": "poll-implement",
+      "name": "Consultar implement",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3250,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Preparar datos con Claude').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-implement",
+      "name": "Sigue implement",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3450,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-implement",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-validate",
+      "name": "Validar catálogo y web",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3700,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"validate\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-validate",
+      "name": "Esperar validate",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3900,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-validate"
+    },
+    {
+      "id": "poll-validate",
+      "name": "Consultar validate",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4100,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Validar catálogo y web').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-validate",
+      "name": "Sigue validate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4300,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-validate",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-deploy",
+      "name": "Desplegar en GitHub Pages",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4550,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"deploy\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-deploy",
+      "name": "Esperar deploy",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        4750,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-deploy"
+    },
+    {
+      "id": "poll-deploy",
+      "name": "Consultar deploy",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4950,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Desplegar en GitHub Pages').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-deploy",
+      "name": "Sigue deploy",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5150,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-deploy",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-production",
+      "name": "Verificar producción",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5400,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"production\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-production",
+      "name": "Esperar production",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5600,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-production"
+    },
+    {
+      "id": "poll-production",
+      "name": "Consultar production",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        5800,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Verificar producción').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-production",
+      "name": "Sigue production",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6000,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-production",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-creative",
+      "name": "Crear portada y vídeo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6250,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"creative\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-creative",
+      "name": "Esperar creative",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        6450,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-creative"
+    },
+    {
+      "id": "poll-creative",
+      "name": "Consultar creative",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6650,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Crear portada y vídeo').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-creative",
+      "name": "Sigue creative",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6850,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-creative",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-publish",
+      "name": "Publicar con Buffer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7100,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"publish\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-publish",
+      "name": "Esperar publish",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        7300,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-publish"
+    },
+    {
+      "id": "poll-publish",
+      "name": "Consultar publish",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7500,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Publicar con Buffer').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-publish",
+      "name": "Sigue publish",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        7700,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-publish",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-monitor",
+      "name": "Confirmar publicaciones",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        7950,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"monitor\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-monitor",
+      "name": "Esperar monitor",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        8150,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-monitor"
+    },
+    {
+      "id": "poll-monitor",
+      "name": "Consultar monitor",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        8350,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Confirmar publicaciones').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-monitor",
+      "name": "Sigue monitor",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        8550,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-monitor",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "start-notify",
+      "name": "Enviar avisos Telegram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        8800,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"notify\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-notify",
+      "name": "Esperar notify",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        9000,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-notify"
+    },
+    {
+      "id": "poll-notify",
+      "name": "Consultar notify",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9200,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Enviar avisos Telegram').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-notify",
+      "name": "Sigue notify",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        9400,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-notify",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "status",
+      "name": "Resumen del ciclo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        9650,
+        0
+      ],
+      "parameters": {
+        "url": "http://127.0.0.1:8765/status",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Ejecutar ciclo": {
+      "main": [
+        [
+          {
+            "node": "Buscar juegos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cada 30 minutos": {
+      "main": [
+        [
+          {
+            "node": "Buscar juegos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar juegos": {
+      "main": [
+        [
+          {
+            "node": "Esperar discover",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar discover": {
+      "main": [
+        [
+          {
+            "node": "Consultar discover",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar discover": {
+      "main": [
+        [
+          {
+            "node": "Sigue discover",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue discover": {
+      "main": [
+        [
+          {
+            "node": "Esperar discover",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Investigar con Codex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Investigar con Codex": {
+      "main": [
+        [
+          {
+            "node": "Esperar research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar research": {
+      "main": [
+        [
+          {
+            "node": "Consultar research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar research": {
+      "main": [
+        [
+          {
+            "node": "Sigue research",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue research": {
+      "main": [
+        [
+          {
+            "node": "Esperar research",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Comprobar partida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Comprobar partida": {
+      "main": [
+        [
+          {
+            "node": "Esperar verify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar verify": {
+      "main": [
+        [
+          {
+            "node": "Consultar verify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar verify": {
+      "main": [
+        [
+          {
+            "node": "Sigue verify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue verify": {
+      "main": [
+        [
+          {
+            "node": "Esperar verify",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Preparar datos con Claude",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar datos con Claude": {
+      "main": [
+        [
+          {
+            "node": "Esperar implement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar implement": {
+      "main": [
+        [
+          {
+            "node": "Consultar implement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar implement": {
+      "main": [
+        [
+          {
+            "node": "Sigue implement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue implement": {
+      "main": [
+        [
+          {
+            "node": "Esperar implement",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Validar catálogo y web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar catálogo y web": {
+      "main": [
+        [
+          {
+            "node": "Esperar validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar validate": {
+      "main": [
+        [
+          {
+            "node": "Consultar validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar validate": {
+      "main": [
+        [
+          {
+            "node": "Sigue validate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue validate": {
+      "main": [
+        [
+          {
+            "node": "Esperar validate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Desplegar en GitHub Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Desplegar en GitHub Pages": {
+      "main": [
+        [
+          {
+            "node": "Esperar deploy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar deploy": {
+      "main": [
+        [
+          {
+            "node": "Consultar deploy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar deploy": {
+      "main": [
+        [
+          {
+            "node": "Sigue deploy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue deploy": {
+      "main": [
+        [
+          {
+            "node": "Esperar deploy",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Verificar producción",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar producción": {
+      "main": [
+        [
+          {
+            "node": "Esperar production",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar production": {
+      "main": [
+        [
+          {
+            "node": "Consultar production",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar production": {
+      "main": [
+        [
+          {
+            "node": "Sigue production",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue production": {
+      "main": [
+        [
+          {
+            "node": "Esperar production",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Crear portada y vídeo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear portada y vídeo": {
+      "main": [
+        [
+          {
+            "node": "Esperar creative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar creative": {
+      "main": [
+        [
+          {
+            "node": "Consultar creative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar creative": {
+      "main": [
+        [
+          {
+            "node": "Sigue creative",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue creative": {
+      "main": [
+        [
+          {
+            "node": "Esperar creative",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Publicar con Buffer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Publicar con Buffer": {
+      "main": [
+        [
+          {
+            "node": "Esperar publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar publish": {
+      "main": [
+        [
+          {
+            "node": "Consultar publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar publish": {
+      "main": [
+        [
+          {
+            "node": "Sigue publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue publish": {
+      "main": [
+        [
+          {
+            "node": "Esperar publish",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Confirmar publicaciones",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirmar publicaciones": {
+      "main": [
+        [
+          {
+            "node": "Esperar monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar monitor": {
+      "main": [
+        [
+          {
+            "node": "Consultar monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar monitor": {
+      "main": [
+        [
+          {
+            "node": "Sigue monitor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue monitor": {
+      "main": [
+        [
+          {
+            "node": "Esperar monitor",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Enviar avisos Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enviar avisos Telegram": {
+      "main": [
+        [
+          {
+            "node": "Esperar notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar notify": {
+      "main": [
+        [
+          {
+            "node": "Consultar notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar notify": {
+      "main": [
+        [
+          {
+            "node": "Sigue notify",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue notify": {
+      "main": [
+        [
+          {
+            "node": "Esperar notify",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Resumen del ciclo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Madrid",
+    "executionTimeout": 14400,
+    "errorWorkflow": "xyzGamesErrors01"
+  },
+  "pinData": {}
+}

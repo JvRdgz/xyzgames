@@ -1,0 +1,6 @@
+.env
+state/
+backups/
+offsite/
+node_modules/
+*.tar.gz

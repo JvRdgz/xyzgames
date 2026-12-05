@@ -1,0 +1,82 @@
+XYZ Games — comprobaciones
+Fecha: 2026-12-05 (Europe/Madrid)
+
+CÓDIGO E IMAGEN
+- 43 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+  por ID, bloqueo antes de producción, credenciales de suscripción y copias.
+- Verificación de sintaxis JS, 47 nodos/conexiones, versiones del lock y
+  ausencia de patrones de credenciales en workflows/config.
+- Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
+  CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
+- age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:f7cfc7a4c077a5561b95c0f0028149ffd0f5ca3b
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47463837854
+
+VPS Y ACCESOS
+- Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
+- Puertos 5678/8787 solo localhost; editor accesible por túnel SSH.
+- Auditoría confirma cambio de contraseña de root el 2026-12-05.
+- Usuario xyzadmin por clave y sudo probado en sesiones nuevas; sshd -t correcto.
+- SSH directo root/password desactivado; nueva conexión root rechazada.
+
+INTEGRACIONES
+- GitHub validado: token del trabajador, lectura Actions y push --dry-run.
+- Telegram: bot/chat validados y mensajes reales entregados desde el VPS.
+- Buffer: API/organización y los tres canales conectados y disponibles;
+  acortamiento desactivado. Primera publicación manual en los tres canales
+  confirmada (GTA IV).
+- Codex y Claude autenticados con suscripciones mediante clientes oficiales;
+  ambos han devuelto JSON válido mediante los adaptadores reales.
+- Propietario n8n creado; tres workflows importados y visibles. Asistente
+  opcional omitido; no se ha configurado una API de modelo de pago en n8n.
+- Workflow de estado ejecutado desde la UI real con resultado correcto.
+- Primera prueba sin producción: 11 etapas coordinadas, cinco candidatos,
+  uno rechazado y cuatro pendientes; ningún juego incorporado/publicado.
+
+COPIAS EXTERNAS
+- Timer systemd activo: diario 04:15 Europe/Madrid, hasta cinco minutos de
+  variación, retención local/Drive de 14 días. Telegram informa del resultado.
+- Google Drive autorizado con drive.file, limitado a archivos de la aplicación.
+- Copia cifrada con age antes de subir; tamaño y MD5 del objeto verificados.
+- Descarga y descifrado reales con comparación byte a byte del archivo original.
+- Clave de recuperación exportada al Mac (600), SHA256 comparado y clave
+  privada retirada del VPS. Tokens Drive fuera del volumen principal/imagen/Git.
+- Servicio completo probado otra vez usando solo clave pública en el VPS:
+  copia local, subida cifrada verificada y aviso Telegram entregado.
+- No se ha instalado software en el Mac.
+
+PENDIENTE PARA ACTIVAR EL FLUJO COMPLETO
+- Afinar/verificar una fuente y un juego apto, incorporación real a la web
+  y despliegue confirmado. La publicación de un juego ya catalogado está probada.
+- Monitor de caída que se ejecute fuera del VPS.
+- Programador n8n y flags de despliegue/publicación siguen desactivados
+  hasta completar la prueba real. La automatización de extremo a extremo
+  todavía no está verificada.
+
+TAREAS TELEGRAM — CÓDIGO
+- 43 pruebas locales correctas, incluidas autorización por usuario y chat,
+  transacción tarea/cursor, recuperación tras reinicio, exclusión de mensajes
+  antiguos, serialización con n8n y bloqueo de publicaciones sin acceso confirmado al enlace.
+- Recepción mediante long polling en el mismo trabajador del contenedor.
+- Permiso de publicación manual separado del programador automático.
+- Recepción real de «Estado» desde la cuenta del propietario y respuesta
+  Telegram entregada, con tarea/cursor persistidos.
+- GTA IV publicado con confirmación sent y enlace en Instagram, TikTok y X;
+  tarea completada y aviso final entregado por Telegram.
+- Intérprete probado con el Codex real: acepta el pedido con idioma inglés
+  y aviso final sin aclaraciones innecesarias.
+
+- Prueba adicional del controlador manual: tres posts confirmados, repetición
+  del pedido sin duplicados y publicación automática general aún desactivada.
+- Por indicación del propietario, las publicaciones manuales comprueban
+  únicamente ficha y enlace; no inician ni prueban una partida.
+
+- Imagen final sana en el VPS; comprobación de código del intérprete actual
+  y de los tres posts conservados tras reemplazar el contenedor.
+- Aviso final «Configuración terminada / listo para recibir tareas» entregado
+  por Telegram. No depende del Mac ni del túnel del editor.
+
+- Copia final del estado con las tareas/posts subidos a Drive, cifrada y
+  verificada. El servicio systemd terminó con éxito y entregó el aviso.
+- Reintentos de copia externa limitados a tres, con 20 segundos de espera:
+  prueba de fallo transitorio/permanente y recuperación real al tercer intento.
