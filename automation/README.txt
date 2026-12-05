@@ -220,3 +220,29 @@ en la salida Telegram persistente. El directorio y las copias son privados.
 Se ha probado una copia completa y se ha trasladado una copia inicial al Mac.
 El respaldo externo automático y un monitor fuera del VPS siguen pendientes
 de elegir destino/cuenta; una copia en el mismo VPS no cubre su pérdida total.
+
+ACCESO ADMINISTRATIVO
+El administrador del VPS es xyzadmin, con acceso por clave y sudo. El acceso
+SSH directo de root y el de contraseña están desactivados tras probar una
+sesión nueva de xyzadmin. Root se conserva para la consola de recuperación.
+tools/secure-ssh.sh documenta la creación del administrador y el cambio en dos fases.
+
+COPIAS CIFRADAS EN GOOGLE DRIVE (PREPARADAS, PENDIENTES DE AUTORIZACIÓN)
+La imagen incluye rclone 1.76.0 y age 1.4.0, de las publicaciones oficiales,
+con SHA256 fijados por arquitectura. No se instala software en el Mac.
+  sudo bash tools/setup-offsite.sh
+La cuenta se autoriza con drive.file: solo archivos y carpetas creados por
+esta aplicación. La carpeta se llama XYZ Games Backups. La autorización
+usa temporalmente localhost:53682, accesible mediante un túnel SSH.
+La clave privada de recuperación se genera en offsite/recovery.key. Hay que
+exportarla a un lugar privado fuera del VPS y guardarla antes de borrarla del
+servidor: las copias no se pueden descifrar sin ella. El VPS solo necesita
+offsite/recipient.txt (clave pública) para las futuras copias.
+Los tokens de Drive quedan en offsite/rclone.conf, fuera del volumen principal
+de la aplicación y fuera de la imagen. Nunca se muestra ese archivo en logs.
+Las copias se cifran con age antes de subir; se verifica tamaño y MD5 del
+archivo cifrado en Drive. Solo se rotan copias .tar.gz.age de más de 14 días
+en la carpeta dedicada; se envían a la papelera recuperable de Google.
+La papelera puede seguir ocupando espacio hasta que Google la vacíe.
+Solo se crea offsite/ENABLED después de verificar una subida y recuperación
+reales. Sin ese marcador sigue funcionando únicamente la copia local.

@@ -61,3 +61,14 @@ ACCESOS Y COMPROBACIÓN N8N — 2026-12-05
 - Preflight del VPS completo: GitHub, Telegram, Buffer, Codex y Claude correctos.
 - Workflow xyzInfraStatus01 ejecutado desde la UI real: resultado correcto.
 - Flujo completo, despliegue y publicaciones siguen desactivados hasta prueba real.
+
+ADMINISTRACIÓN Y COPIA EXTERNA PREPARADA — 2026-12-05
+- Auditoría del servidor confirma cambio de contraseña de root el 2026-12-05.
+- Usuario xyzadmin creado y probado en sesiones nuevas; sudo operativo.
+- sshd -t correcto; root/password SSH desactivados y clave habilitada.
+- Nueva conexión SSH de root rechazada; túnel n8n migrado a xyzadmin y sano.
+- 31 pruebas locales correctas, incluidas restricciones de Drive, cifrado previo
+  a la subida, verificación MD5 y conservación local ante fallos de verificación.
+- Imagen nueva con rclone/age y prueba real de cifrado en CI pendiente.
+- Google Drive está elegido por el usuario; autorización/subida/recuperación
+  y activación del respaldo externo siguen pendientes.

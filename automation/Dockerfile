@@ -18,6 +18,11 @@ RUN playwright install --with-deps chromium \
     && chmod -R a+rX /opt/playwright \
     && npm cache clean --force \
     && rm -rf /var/lib/apt/lists/*
+ARG TARGETARCH
+COPY tools/install-backup-binaries.py /tmp/install-backup-binaries.py
+RUN python3 /tmp/install-backup-binaries.py "$TARGETARCH" \
+    && rm /tmp/install-backup-binaries.py
+COPY licenses /usr/local/share/licenses/xyz-backup
 COPY runtime ./runtime
 COPY workflows ./workflows
 COPY config ./config

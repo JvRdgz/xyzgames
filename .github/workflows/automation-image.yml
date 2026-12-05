@@ -54,7 +54,8 @@ jobs:
           npm test
           npm run verify
           bash -n xyz
-          bash -n tools/bootstrap-ubuntu.sh
+          for file in tools/*.sh; do bash -n "$file"; done
+          python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("tools/install-backup-binaries.py").read_text())'
       - name: Compute lowercase image reference
         id: image
         env:
@@ -93,6 +94,9 @@ jobs:
           if [ "$ready" != true ]; then docker logs xyz-smoke; exit 1; fi
           docker exec xyz-smoke codex --version
           docker exec xyz-smoke claude --version
+          docker exec xyz-smoke rclone version
+          docker exec xyz-smoke age --version
+          docker exec xyz-smoke sh -c 'age-keygen -o /state/smoke-age.key; age-keygen -y /state/smoke-age.key > /state/smoke-age.recipient; printf "%s" "XYZ backup smoke test" > /state/plain.txt; age -R /state/smoke-age.recipient -o /state/encrypted.age /state/plain.txt; age -d -i /state/smoke-age.key -o /state/restored.txt /state/encrypted.age; cmp /state/plain.txt /state/restored.txt'
           docker exec xyz-smoke python3 -c 'from PIL import Image; print("Pillow OK")'
           docker exec xyz-smoke node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch();await b.close();'
           docker exec xyz-smoke node -e 'const fs=require("fs");fs.mkdirSync("/state/media/smoke",{recursive:true});fs.writeFileSync("/state/smoke-render.json",JSON.stringify({title:"Example Racing",image:null,output:"/state/media/smoke"}));'

@@ -8,6 +8,16 @@ if ./xyz backup; then
   find "$PWD/backups" -maxdepth 1 -type f -name 'xyz-state-*.tar.gz' -mtime +13 -delete
   backup_action=backup_created
   backup_message='XYZ Games: copia local diaria creada. Se conservan 14 días de copias en el VPS.'
+  if [ -f offsite/ENABLED ]; then
+    archive=$(ls -1t backups/xyz-state-*.tar.gz | head -n 1)
+    if bash tools/upload-offsite.sh "${archive##*/}"; then
+      backup_message='XYZ Games: copia diaria local y copia cifrada en Google Drive creadas y verificadas.'
+    else
+      backup_status=1
+      backup_action=backup_offsite_failed
+      backup_message='XYZ Games: copia local creada, pero ha fallado la copia cifrada en Google Drive. Revisar la conexión o el espacio disponible.'
+    fi
+  fi
 else
   backup_status=1
   backup_action=backup_failed
