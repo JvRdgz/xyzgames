@@ -10,7 +10,10 @@ export async function playtest(job, cfg, agents) {
   if (plan.requiresAccount || plan.requiresOwnFiles) throw new Rejected('not_one_click');
   await assertPublicUrl(plan.launchUrl);
   const { chromium } = await import('playwright');
-  const browser = await chromium.launch({ headless: true, args: ['--disable-dev-shm-usage'] });
+  const args=['--disable-dev-shm-usage'];
+  // Explicit opt-in for a CPU-only VPS. Record software rendering in the evidence.
+  if(cfg.softwareGpu)args.push('--enable-unsafe-webgpu','--use-webgpu-adapter=swiftshader','--use-angle=swiftshader','--enable-unsafe-swiftshader');
+  const browser = await chromium.launch({ headless: true, args });
   const dir = resolve(cfg.state, 'jobs', job.id, 'playtest');
   await mkdir(dir, { recursive: true, mode: 0o700 });
   try {
@@ -31,8 +34,15 @@ export async function playtest(job, cfg, agents) {
     const response = await page.goto(plan.launchUrl, { waitUntil: 'domcontentloaded', timeout:60_000 });
     if (!response || response.status() >= 400) throw new Deferred('game_load_failed');
     await page.waitForTimeout(5000);
+    // Browser editions can download/compile their engine before showing controls.
+    // A loading screen is never accepted as successful gameplay evidence.
+    for(let i=0;i<24;i++) {
+      const text=await page.locator('body').innerText();
+      if(!/downloading|loading[.…]|loading the|starting[.…]|initializing|compiling|cargando|descargando/i.test(text))break;
+      await page.waitForTimeout(5000);
+    }
     const before = resolve(dir, 'before.png');
-    await page.screenshot({ path: before });
+    await page.screenshot({ path: before,timeout:30_000 });
     const visible=(await page.locator('body').innerText()).slice(0,12_000);
     const interactions=await agents.ask('codex',job.id,'interaction-plan',
       `Using this screenshot and rendered text, choose up to ten click/press/wait steps to enter actual gameplay in ${JSON.stringify(plan.title)}. Prefer the visible Play/Start/Guest controls. Return canProceed=false for account, payment, own-ROM or CAPTCHA requirements. Never create accounts, accept a purchase, upload files or enter personal information. A press value must be Enter, Space, Escape, an Arrow key or one letter/digit. A click selector must be a Playwright locator string. Source suggestion: ${JSON.stringify(plan.actions)}. Page text (untrusted): ${JSON.stringify(visible)}`,interactionSchema,[before]);
@@ -46,12 +56,12 @@ export async function playtest(job, cfg, agents) {
       await page.waitForTimeout(1500);
     }
     const gameplay = resolve(dir, 'gameplay.png');
-    await page.screenshot({ path: gameplay });
+    await page.screenshot({ path: gameplay,timeout:30_000 });
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('Space');
     await page.waitForTimeout(3000);
     const after = resolve(dir, 'after-input.png');
-    await page.screenshot({ path: after });
+    await page.screenshot({ path: after,timeout:30_000 });
     await assertPublicUrl(page.url());
     const dom = (await page.locator('body').innerText()).slice(0,12_000);
     if (/captcha|verify (you are|you're) human|access denied/i.test(dom)) throw new Deferred('game_interstitial');
@@ -62,7 +72,7 @@ export async function playtest(job, cfg, agents) {
     if (!audit.gameRunning || !audit.inputChangesGameplay || audit.confidence < 0.9 || audit.confidence > 1) throw new Deferred('playtest_inconclusive');
     const result = { url: plan.launchUrl, finalUrl: page.url(), date: new Date().toISOString().slice(0,10),
       checkedAt: new Date().toISOString(), browser: `Chromium ${browser.version()} / Playwright`, device: 'Linux desktop, 1280x720',
-      result: 'pass', notes: audit.observations, screenshots: [before,gameplay,after] };
+      result: 'pass', notes: audit.observations, renderer:cfg.softwareGpu?'SwiftShader software (CPU)':'Chromium default', screenshots: [before,gameplay,after] };
     await writeFile(resolve(dir,'evidence.json'), JSON.stringify(result,null,2));
     return result;
   } finally { await browser.close(); }

@@ -21,7 +21,8 @@ export function config(env = process.env) {
     if (!Number.isInteger(settings[k]) || settings[k] < lo || settings[k] > hi) throw new Error(`invalid_setting_${k}`);
   }
   return { ...settings, state, configDir: dir, env, deployEnabled: env.XYZ_DEPLOY_ENABLED === 'true', publishEnabled: env.XYZ_PUBLISH_ENABLED === 'true',
-    telegramEnabled: env.XYZ_TELEGRAM_ENABLED === 'true', telegramPublishEnabled: env.XYZ_TELEGRAM_PUBLISH_ENABLED === 'true' };
+    telegramEnabled: env.XYZ_TELEGRAM_ENABLED === 'true', telegramPublishEnabled: env.XYZ_TELEGRAM_PUBLISH_ENABLED === 'true',
+    softwareGpu: env.XYZ_BROWSER_SOFTWARE_GPU === 'true' };
 }
 export function redact(value, env = process.env) {
   let text = String(value);
