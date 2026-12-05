@@ -692,6 +692,21 @@
         "Grand Theft Auto 4",
         "GTAIV"
       ]
+    },
+    "Doom": {
+      "id": "g084",
+      "slug": "doom",
+      "genre": "shooter",
+      "aliases": [
+        "DOOM",
+        "Doom Shareware",
+        "Doom Shareware Demo",
+        "Doom Wasm",
+        "Doom WebAssembly",
+        "Doom Multiplayer Browser",
+        "Silent Space Marine",
+        "Doom (Cloudflare Wasm Demo)"
+      ]
     }
   }
 }
