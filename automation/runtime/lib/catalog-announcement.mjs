@@ -20,6 +20,13 @@ export async function prepareCatalogAnnouncement(pipeline,query) {
   const root=await repository.snapshot();
   const {game,entry,destination:d}=resolveCatalogGame(root,query);
   const landingUrl=`${cfg.productionUrl.replace(/\/$/,'')}/en/juego/${entry.slug}/`;
+  // An automatic discovery uses its source URL as identity. Reuse that ledger
+  // when the owner later asks about the same published catalog page.
+  const previous=store.db.prepare("SELECT id FROM jobs WHERE json_extract(data,'$.validated.landingUrl')=? AND json_extract(data,'$.production.sha') IS NOT NULL ORDER BY created_at LIMIT 1").get(landingUrl);
+  if(previous) {
+    const existing=store.job(previous.id);
+    return existing.data.manualCatalog?existing:store.update(existing.id,existing.state,{manualCatalog:true});
+  }
   let job=store.insert({title:game.title,sourceUrl:landingUrl,manualCatalog:true});
   if(job.data.research && job.data.manualCatalog)return job;
   const sha=(await repository.git(['rev-parse','HEAD'],root)).trim();

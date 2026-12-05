@@ -218,7 +218,7 @@ test('configured project discovery produces a real candidate from GitHub metadat
 test('research reads linked project documentation before judging a hosted demo against local build instructions',async t=>{
  const {p,store,dir}=await fixture(t);const {copyFile}=await import('node:fs/promises');
  await mkdir(resolve(dir,'src/data'),{recursive:true});
- for(const f of ['catalogo-ps2.json','src/data/other-platforms.json'])await copyFile(resolve(import.meta.dirname,'../..',f),resolve(dir,f));
+ for(const f of ['catalogo-ps2.json','src/data/other-platforms.json','src/data/editorial.json'])await copyFile(resolve(import.meta.dirname,'../..',f),resolve(dir,f));
  p.repository.snapshot=async()=>dir;
  p.publicJson=async url=>url.endsWith('/readme')?{content:Buffer.from('Build locally by installing development tools. Hosted demo: https://example.org/demo/').toString('base64')}:{homepage:'https://example.org/demo/'};
  p.publicRequest=async url=>({status:200,body:Buffer.from(url==='https://example.org/demo/'?'<a href="https://blog.example.org/project">Read more</a>':url==='https://blog.example.org/project'?'Hosted shareware demo of Example Racing for PC; no own game data needed.':'Project page')});

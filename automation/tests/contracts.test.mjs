@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp,mkdir,copyFile,writeFile,rm,readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { applyCatalog,DATA_FILES,Repository } from '../runtime/lib/repository.mjs';
+import { applyCatalog,DATA_FILES,Repository,knownGame,publishedPageMatches } from '../runtime/lib/repository.mjs';
 import { assertPublicUrl,isPublicIp } from '../runtime/lib/net.mjs';
 import { BufferClient,postInput } from '../runtime/lib/buffer.mjs';
 import { validateShape,implementationSchema } from '../runtime/lib/agents.mjs';
@@ -80,4 +80,15 @@ test('page-only catalog entries never claim a played game in playtests, news or 
   const patch=applyCatalog(dir,{research:{title:'Page Only Game',launchUrl:'https://example.org/game/',sourceUrl:'https://example.org/project/',historicPlatforms:['PC'],platformSource:'https://example.org/project/',variant:'demo'},implementation:{title:'Page Only Game',edition:'Shareware browser demo',genre:'shooter',aliases:[]},evidence:{result:'page_accessible',checkedAt:'2026-12-05T00:00:00Z',finalUrl:'https://example.org/game/'}});
   assert.deepEqual(patch.files[DATA_FILES[2]],before);assert.match(patch.files[DATA_FILES[5]].results['https://example.org/game/'].detail,/Partida no probada/);assert.match(patch.files[DATA_FILES[4]].entries[0].note,/sin prueba de partida/);
  } finally {await rm(dir,{recursive:true,force:true});}
+});
+
+test('catalog identity includes existing aliases rather than creating duplicate games with a different spelling',()=>{
+ const root=resolve(import.meta.dirname,'../..');assert.equal(knownGame(root,{title:'GTA IV',launchUrl:'https://example.org/unrelated/'}),true);assert.equal(knownGame(root,{title:'A new unrelated game',launchUrl:'https://example.org/new/'}),false);
+});
+
+test('production confirmation accepts an equivalent normalized root URL and still requires the correct game link',()=>{
+ assert.equal(publishedPageMatches('<h1>Doom</h1><a href="https://silentspacemarine.com/">Play</a>','Doom','https://silentspacemarine.com','https://xyzgamesonline.com/en/juego/doom/'),true);
+ assert.equal(publishedPageMatches('<h1>Doom</h1><a href="https://example.org/play?level=1&amp;mode=solo">Play</a>','Doom','https://example.org/play?level=1&mode=solo','https://xyzgamesonline.com/'),true);
+ assert.equal(publishedPageMatches('<h1>Doom</h1><a href="https://example.org/play?level=2">Play</a>','Doom','https://example.org/play?level=1','https://xyzgamesonline.com/'),false);
+ assert.equal(publishedPageMatches('<h1>Another game</h1><a href="https://silentspacemarine.com/">Play</a>','Doom','https://silentspacemarine.com','https://xyzgamesonline.com/'),false);
 });

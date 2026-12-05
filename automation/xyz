@@ -67,6 +67,7 @@ case "${1:-help}" in
   activate)
     ./xyz preflight
     docker compose exec automation node -e 'fetch("http://127.0.0.1:8765/status").then(r=>r.json()).then(x=>{if(!x.pipeline.deployEnabled||!x.pipeline.publishEnabled){console.error("Configura XYZ_DEPLOY_ENABLED=true y XYZ_PUBLISH_ENABLED=true para activar el flujo completo.");process.exitCode=1}})'
+    docker compose exec automation n8n publish:workflow --id=xyzGamesErrors01
     docker compose exec automation n8n publish:workflow --id=xyzGamesPipeline
     docker compose restart automation
     echo 'Planificador activado. Las flags de despliegue y publicación siguen aplicándose.'

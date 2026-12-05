@@ -63,6 +63,8 @@ test('existing catalog aliases resolve to one game and announcement never edits 
  assert.equal(resolveCatalogGame(root,'GTA IV').game.title,'Grand Theft Auto IV');assert.throws(()=>resolveCatalogGame(root,'unknown'),/catalog_game_not_found/);
  const {store}=fixture(t);const p={store,cfg:{productionUrl:'https://example.org'},repository:{snapshot:async()=>root,git:async(args)=>{assert.deepEqual(args,['rev-parse','HEAD']);return 'sha';},production:async()=>({sha:'sha'})}};
  const first=await prepareCatalogAnnouncement(p,'GTA IV'),second=await prepareCatalogAnnouncement(p,'GTA 4');assert.equal(first.id,second.id);assert.equal(second.data.manualCatalog,true);
+ const automaticStore=new Store();t.after(()=>automaticStore.close());let automatic=automaticStore.insert({title:'Grand Theft Auto IV',sourceUrl:'https://github.com/example/browser-port'});automatic=automaticStore.update(automatic.id,'complete',{...first.data,manualCatalog:false});
+ const reused=await prepareCatalogAnnouncement({...p,store:automaticStore},'GTA IV');assert.equal(reused.id,automatic.id);assert.equal(reused.data.manualCatalog,true);assert.equal(automaticStore.db.prepare('SELECT count(*) n FROM jobs').get().n,1);
 });
 test('an unavailable launch page stops an announcement before creating media or publishing',async t=>{
  const {store}=fixture(t);let calls=0;let job=store.insert({title:'Example',sourceUrl:'https://example.org'});job=store.update(job.id,'manual_preparing',{production:{sha:'s'},research:{title:'Example',launchUrl:'https://example.org/play/'}});

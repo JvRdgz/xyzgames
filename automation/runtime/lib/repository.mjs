@@ -11,8 +11,15 @@ export function catalogEntries(root) {
   return [...c.games, ...c.otherPlatforms, ...e.games];
 }
 export function knownGame(root, research) {
-  return catalogEntries(root).some(g => canonical(g.title) === canonical(research.title)
+  const editorial=readJson(resolve(root,'src/data/editorial.json')).games;
+  return catalogEntries(root).some(g => [g.title,...(editorial[g.title]?.aliases || [])].some(title=>canonical(title) === canonical(research.title))
     || [g.url,...(g.destinations || []).map(x=>x.url)].filter(Boolean).some(u=>new URL(u).href === new URL(research.launchUrl).href));
+}
+export function publishedPageMatches(body,title,launchUrl,landingUrl) {
+  const html=String(body).replace(/&amp;/g,'&').replace(/&#(?:39|x27);/gi,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
+  if(!html.includes(title))return false;
+  const expected=new URL(launchUrl).href;
+  return [...html.matchAll(/href=["']([^"']+)["']/g)].some(([,href])=>{try{return new URL(href,landingUrl).href===expected;}catch{return false;}});
 }
 export function applyCatalog(root, data) {
   const {research:r, implementation:i, evidence:e} = data;
@@ -110,8 +117,7 @@ export class Repository {
     if (!run || run.status !== 'completed') throw new Deferred('deployment_pending');
     if (run.conclusion !== 'success') throw new Deferred('deployment_failed');
     const page=await publicRequest(job.data.validated.landingUrl);
-    const html=page.body.toString().replace(/&amp;/g,'&').replace(/&#(?:39|x27);/gi,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');
-    if (page.status !== 200 || !html.includes(job.data.research.title) || !html.includes(`href="${job.data.research.launchUrl}"`)) throw new Deferred('production_content_not_confirmed');
+    if (page.status !== 200 || !publishedPageMatches(page.body.toString(),job.data.research.title,job.data.research.launchUrl,job.data.validated.landingUrl)) throw new Deferred('production_content_not_confirmed');
     return {checkedAt:new Date().toISOString(),workflowUrl:run.html_url,url:job.data.validated.landingUrl,sha:run.head_sha};
   }
 }
