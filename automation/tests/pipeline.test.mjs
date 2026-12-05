@@ -214,3 +214,16 @@ test('configured project discovery produces a real candidate from GitHub metadat
  p.publicJson=async url=>{assert.equal(url,'https://api.github.com/repos/example/browser-game');return {name:'Browser Game',full_name:'example/browser-game',html_url:'https://github.com/example/browser-game',homepage:'https://example.org/play/',description:'Hosted browser edition',pushed_at:'2026-12-05'};};
  await p.discover();assert.ok(store.db.prepare('SELECT id FROM jobs WHERE source_key=?').get('https://github.com/example/browser-game'));
 });
+
+test('research reads linked project documentation before judging a hosted demo against local build instructions',async t=>{
+ const {p,store,dir}=await fixture(t);const {copyFile}=await import('node:fs/promises');
+ await mkdir(resolve(dir,'src/data'),{recursive:true});
+ for(const f of ['catalogo-ps2.json','src/data/other-platforms.json'])await copyFile(resolve(import.meta.dirname,'../..',f),resolve(dir,f));
+ p.repository.snapshot=async()=>dir;
+ p.publicJson=async url=>url.endsWith('/readme')?{content:Buffer.from('Build locally by installing development tools. Hosted demo: https://example.org/demo/').toString('base64')}:{homepage:'https://example.org/demo/'};
+ p.publicRequest=async url=>({status:200,body:Buffer.from(url==='https://example.org/demo/'?'<a href="https://blog.example.org/project">Read more</a>':url==='https://blog.example.org/project'?'Hosted shareware demo of Example Racing for PC; no own game data needed.':'Project page')});
+ let prompt='';p.agents.ask=async(_provider,_id,_name,text)=>{prompt=text;return research;};
+ const job=store.insert({title:'Example Racing',sourceUrl:'https://github.com/example/game',repository:'example/game'});
+ const result=await Pipeline.prototype.research.call(p,job);
+ assert.equal(result.eligible,true);assert.match(prompt,/Hosted shareware demo of Example Racing for PC/);assert.match(prompt,/https:\/\/blog.example.org\/project/);
+});

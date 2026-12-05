@@ -136,7 +136,18 @@ export class Pipeline {
       const readme=await this.publicJson(`https://api.github.com/repos/${job.data.repository}/readme`);
       evidence={...evidence,homepage:repo.homepage,readme:Buffer.from(readme.content || '','base64').toString().slice(0,22_000)};
       if(repo.homepage) {
-        try { const page=await this.publicRequest(repo.homepage);if(page.status===200)evidence.homepageText=pageText(page.body.toString()); }catch{}
+        try {
+          const page=await this.publicRequest(repo.homepage);
+          if(page.status===200) {
+            const html=page.body.toString();evidence.homepageText=pageText(html);
+            const links=[...new Set([...html.matchAll(/href=["']([^"']+)["']/g)].map(m=>{try{return new URL(m[1],repo.homepage).href;}catch{return '';}}).filter(u=>/^https:\/\//.test(u)))];
+            evidence.homepageLinks=links.slice(0,40);
+            evidence.linkedDocumentation=[];
+            for(const url of links.filter(u=>/\bblog\.|\/(?:blog|about|docs)(?:\/|$)/i.test(u)).slice(0,3)) {
+              try {await this.assertPublicUrl(url);const doc=await this.publicRequest(url);if(doc.status===200)evidence.linkedDocumentation.push({url,text:pageText(doc.body.toString())});}catch{}
+            }
+          }
+        }catch{}
       }
     } else {
       const page=await this.publicRequest(job.data.sourceUrl);
@@ -145,7 +156,7 @@ export class Pipeline {
       evidence.links=[...page.body.toString().matchAll(/href=["'](https:\/\/[^"']+)["']/g)].slice(0,80).map(x=>x[1]);
     }
     const r=await this.agents.ask('codex',job.id,'research',
-      `Find one specific playable browser edition of a recognizable PS1/PS2/PS3/PS4/Xbox/PC/Nintendo game in this evidence. A generic emulator/catalog/framework, download, cloud subscription, video or unhosted source code is ineligible. Identify the actual edition, not the entire native game unless documented. Require no account and no own ROM/files. Choose URLs present in the evidence. Historical platforms need an explicit source. The owner only requires an accessible launch page, not a gameplay test. Return actions=[]; do not propose opening the game or claim it was played. A shareware/demo edition is eligible when its limited content is identified explicitly. If insufficient evidence eligible=false.\nEVIDENCE: ${JSON.stringify(evidence)}`,researchSchema);
+      `Find one specific playable browser edition of a recognizable PS1/PS2/PS3/PS4/Xbox/PC/Nintendo game in this evidence. A generic emulator/catalog/framework, download, cloud subscription, video or unhosted source code is ineligible. Identify the actual edition, not the entire native game unless documented. Require no account and no own ROM/files. Choose URLs present in the evidence. Historical platforms need an explicit source. The owner only requires an accessible launch page, not a gameplay test. Return actions=[]; do not propose opening the game or claim it was played. A shareware/demo edition is eligible when its limited content is identified explicitly. Distinguish visitors of a hosted demo from developers building or self-hosting the source: local build requirements in a README do not apply to a packaged hosted demo when the linked documentation establishes its content and access. If insufficient evidence eligible=false.\nEVIDENCE: ${JSON.stringify(evidence)}`,researchSchema);
     if (!r.eligible || r.requiresAccount || r.requiresOwnFiles) throw new Rejected('not_eligible_one_click');
     if (!r.title.trim() || r.title.length>140 || !r.historicPlatforms.length) throw new Rejected('insufficient_game_evidence');
     for (const url of [r.launchUrl,r.sourceUrl,r.platformSource]) await this.assertPublicUrl(url);
