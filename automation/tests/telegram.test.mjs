@@ -80,3 +80,18 @@ test('page-only verification never starts gameplay or claims a playtest',async()
  const result=await checkLaunchPage({assertPublicUrl:async()=>{},publicRequest:async()=>({status:200,url:'https://example.org/play/',body:Buffer.from('<title>Example Game</title>Loading…')})},{data:{research:{launchUrl:'https://example.org/play/'}}});
  assert.equal(result.result,'page_accessible');assert.equal(result.verification,'http_page_only');assert.equal(result.httpStatus,200);assert.match(result.notes,/not started or tested/);
 });
+
+test('manual task confirms three sent posts and repeated requests reuse them while automatic publication stays off',async t=>{
+ const store=new Store();t.after(()=>store.close());const calls=[];
+ const cfg={...config({}),env:{...env,BUFFER_API_KEY:'mock-buffer-key'},publishEnabled:false,telegramEnabled:true,telegramPublishEnabled:true,channels:{instagram:'ig',twitter:'x',tiktok:'tt'},bufferOrganizationId:'org',socialHashtags:['XYZGames'],maxPublicationsPerDay:3,maxAttemptsPerStage:3,retryMinutes:30};
+ const buffer={channels:async()=>Object.entries(cfg.channels).map(([service,id])=>({service,id})),upload:async()=> 'asset',reconcile:async()=>[],create:async input=>{calls.push(input);return {id:'post-'+input.channelId};},get:async id=>({status:'sent',externalLink:'https://example.org/'+id})};
+ const p=new Pipeline(cfg,store,{buffer,repository:{production:async()=>({sha:'s'})},assertPublicUrl:async()=>{},publicRequest:async()=>({status:200,body:Buffer.from('Example game page')}),fetch:async()=>new Response('{"ok":true}'),media:async()=>{throw new Error('Already rendered');}});
+ let job=store.insert({title:'Example Game',sourceUrl:'https://example.org/game'});
+ job=store.update(job.id,'manual_ready',{manualCatalog:true,research:{title:'Example Game',launchUrl:'https://example.org/play/',variant:'unspecified'},implementation:{hashtags:[]},production:{sha:'s'},deployed:{sha:'s'},validated:{landingUrl:'https://example.org/game'},creative:{image:'/example.jpg',video:'/example.mp4',rights:{artwork:{credit:''}}}});
+ const bot=new TelegramTasks(p);
+ for(const key of ['first','repeat']) {
+   const task=bot.add(key,'/publicar Example Game');store.db.prepare('UPDATE telegram_tasks SET job_id=? WHERE id=?').run(job.id,task.id);
+   await bot.tick();assert.equal(bot.task(task.id).status,'completed',JSON.stringify(bot.task(task.id).result));assert.equal(bot.task(task.id).result.posts.length,3);assert.match(bot.task(task.id).result.text,/listo para recibir/);
+ }
+ assert.equal(calls.length,3);assert.equal(store.job(job.id).data.evidence.verification,'http_page_only');assert.equal(cfg.publishEnabled,false);
+});

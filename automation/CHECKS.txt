@@ -53,9 +53,14 @@ PENDIENTE PARA ACTIVAR EL FLUJO COMPLETO
   todavía no está verificada.
 
 TAREAS TELEGRAM — CÓDIGO
-- 41 pruebas locales correctas, incluidas autorización por usuario y chat,
+- 43 pruebas locales correctas, incluidas autorización por usuario y chat,
   transacción tarea/cursor, recuperación tras reinicio, exclusión de mensajes
-  antiguos, serialización con n8n y bloqueo de publicaciones sin partida.
+  antiguos, serialización con n8n y bloqueo de publicaciones sin acceso confirmado al enlace.
 - Recepción mediante long polling en el mismo trabajador del contenedor.
 - Permiso de publicación manual separado del programador automático.
 - Pendiente de comprobación real en el VPS y publicación inicial de GTA IV.
+
+- Prueba adicional del controlador manual: tres posts confirmados, repetición
+  del pedido sin duplicados y publicación automática general aún desactivada.
+- Por indicación del propietario, las publicaciones manuales comprueban
+  únicamente ficha y enlace; no inician ni prueban una partida.
