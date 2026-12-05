@@ -1,27 +1,29 @@
 XYZ GAMES — AUTOMATIZACIÓN N8N EN UNA IMAGEN DOCKER
 
-ESTADO COMPROBADO — 2026-12-05
+ESTADO COMPROBADO — 2026-12-06
 Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:f7cfc7a4c077a5561b95c0f0028149ffd0f5ca3b
+  ghcr.io/jvrdgz/xyzgames-automation:8cc2b613502ff248af40810c12e5d3df2463627f
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/47463837854
+  https://github.com/JvRdgz/xyzgames/actions/runs/47575834707
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
 y X están conectados a Buffer y sus IDs están guardados en la configuración
 privada. La API de Buffer, su organización/canales y el token GitHub están validados.
 La publicación manual de GTA IV en los tres canales está confirmada, con aviso
-final entregado por Telegram. La incorporación automática de un juego nuevo
-a la web sigue pendiente de prueba completa.
+final entregado por Telegram. La incorporación automática de DOOM (demo shareware) a la web y su publicación
+en los tres canales han pasado la prueba real desde el VPS.
 El VPS netcup funciona con Debian 13 y Docker/Compose. El contenedor está sano,
 los tres workflows están importados y Codex ha respondido con la suscripción.
 El propietario de n8n está creado y Claude está autenticado. Ambos agentes
 han devuelto JSON válido mediante el adaptador de suscripción. La comprobación
 de infraestructura también ha pasado desde la interfaz real de n8n.
-Los workflows y el despliegue/publicación del flujo general siguen desactivados.
+El flujo general, el despliegue y la publicación están habilitados en el VPS.
+El planificador y el workflow de errores están publicados y activos en n8n;
+el contenedor se ha reiniciado para cargar los triggers.
 Las órdenes por Telegram y sus publicaciones manuales están activas en el VPS.
 
 La acción .github/workflows/automation-image.yml construye cada arquitectura
@@ -47,7 +49,8 @@ Los workflows n8n están en workflows/:
 - pipeline.json: manual o cada 30 minutos, 47 nodos, etapas y espera/polling.
 - errors.json: recoge fallos de n8n y los registra/avisa por Telegram.
 - infrastructure.json: comprobación manual de configuración/estado.
-Todos se entregan desactivados. No contienen tokens ni claves API.
+Los archivos fuente se entregan desactivados; el VPS ya tiene publicados el
+planificador y el workflow de errores. No contienen tokens ni claves API.
 
 ETAPAS IMPLEMENTADAS
 1. Buscar en GitHub con consultas de ports de juegos de consola/PC, cada 6 h.
@@ -56,10 +59,9 @@ ETAPAS IMPLEMENTADAS
 2. Codex analiza README/página fuente y extrae título, edición web, fuentes,
    plataformas históricas y destino. Descarta emuladores genéricos, vídeos,
    descargas, cuentas obligatorias y sitios que exigen archivos propios.
-3. Playwright abre Chromium. Codex prepara controles a partir de la pantalla;
-   tras ejecutarlos, una auditoría visual compara tres capturas y exige una
-   escena de juego que responda a controles. Una carga HTTP no basta.
-   Si no hay evidencia concluyente, no se incorpora ni se anuncia el juego.
+3. Se comprueba que la página pública HTTPS de lanzamiento responde y no
+   presenta bloqueos evidentes. Por indicación del propietario no se inicia
+   una partida; los metadatos distinguen acceso comprobado de juego probado.
 4. Claude Code prepara metadatos estructurados. No modifica scripts ni recibe
    credenciales de GitHub, Buffer o Telegram. Ambos clientes usan suscripciones;
    se rechaza autenticación por claves API guardadas y no hay recarga automática.
@@ -74,15 +76,15 @@ ETAPAS IMPLEMENTADAS
 8. Se busca un logo PD-textlogo del juego exacto en Wikimedia Commons o se
    utiliza material con permiso en media-rights.json. Se genera JPG 1080x1920,
    JPG 1200x675 para X y MP4 vertical de 10 s con marca XYZ Games.
-   Si falta arte, se avisa y queda pendiente; no se inventa una portada.
-   allowTypographicFallback puede habilitar una alternativa tipográfica explícita.
+   Si falta un logo autorizado, el perfil actual genera una portada original
+   con el título (allowTypographicFallback), sin atribuirla al editor del juego.
    La música solo se incorpora si hay un archivo y permiso registrado; si no,
    se usa una pista silenciosa. No se busca ni descarga un soundtrack sin permiso.
 9. Se suben archivos directamente al servicio de uploads de Buffer (tus), se
    adjuntan por asset ID y se crean Reel, vídeo TikTok y post con imagen
    en X. No requiere dominio ni archivos públicos. El servidor local de media
    sirve solo como vista previa privada y no es necesario para publicar.
-   Si la última partida comprobada tiene más de 24 h, se repite antes de anunciar.
+   Si la comprobación de acceso tiene más de 24 h, se repite antes de anunciar.
 10. Se consulta Buffer hasta confirmar sent y recuperar el enlace externo.
     Aceptado por Buffer no significa publicado. Errores de entrega reintentan
     el MISMO post ID. Un create de resultado ambiguo se reconcilia buscando
@@ -186,8 +188,8 @@ Mantener editor/media enlazados a localhost. No es necesario exponer n8n ni
 configurar HTTPS público para el flujo actual: las peticiones son salientes.
 Las copias de trabajo de juegos completos se limpian pasados 7 días; el historial
 para deduplicar y la evidencia se conserva. n8n poda ejecuciones tras 7 días.
-La pérdida completa del VPS requiere un monitor y una copia fuera de él; esas
-cuentas/destinos externos no se pueden configurar hasta que se elijan.
+Las copias cifradas fuera del VPS ya se guardan en Google Drive. Sigue pendiente
+un monitor externo capaz de avisar si el VPS deja de responder.
 
 PRUEBAS SIN INSTALAR DEPENDENCIAS
 Con Node 24 ya disponible:
@@ -289,3 +291,29 @@ a la ficha/enlace. No inician el juego ni afirman que se haya probado una partid
 La subida externa tiene hasta tres intentos completos con 20 segundos entre
 ellos. Se ha comprobado recuperación automática de un fallo real de Drive
 y entrega del aviso de éxito; se conservan los errores sin publicar secretos.
+
+FLUJO AUTOMÁTICO COMPROBADO — 2026-12-06
+El trabajador detectó cloudflare/doom-wasm como candidato configurado, Codex
+identificó la demo con documentación enlazada y Claude preparó sus metadatos.
+Validación: 89 pruebas unitarias, compilación/rastreo y 93 pruebas de interfaz;
+commit 76e88d048e4f05cb77c93a43b01b7403101160c6 desplegado por GitHub Pages.
+Ficha pública: https://xyzgamesonline.com/en/juego/doom/
+El workflow real de n8n publicó en los tres canales y Buffer confirmó sent.
+Las pruebas del catálogo ahora admiten nuevas altas y recuentos/paginación
+dinámicos; no se retiran los controles del inventario original.
+La verificación automática comprueba el acceso HTTPS, sin iniciar partidas ni
+marcar los nuevos juegos como «partida probada».
+
+Operación: ciclo cada 30 minutos, descubrimiento externo cada 6 horas, hasta
+3 juegos anunciados por día (contador UTC). El perfil del VPS permite hasta
+24 llamadas diarias de modelo, siempre con las suscripciones y sin API de pago.
+Las fuentes incluyen proyectos de navegador y búsquedas GitHub por temática.
+La investigación lee documentación enlazada, no ejecuta instrucciones de las
+fuentes. Si falta un logo específico, se genera una portada propia con el título;
+la procedencia se registra y no se inventan licencias de imágenes.
+La identidad de los anuncios se comparte con las órdenes de Telegram para no
+duplicar un juego ya anunciado automáticamente.
+
+Activación persistente comprobada tras la copia final y reinicio del contenedor.
+Aviso de activación entregado por Telegram. Última copia cifrada verificada:
+xyz-state-20261205T232415Z.tar.gz.age (Google Drive).

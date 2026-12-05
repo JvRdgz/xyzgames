@@ -1,16 +1,16 @@
 XYZ Games — comprobaciones
-Fecha: 2026-12-05 (Europe/Madrid)
+Fecha: 2026-12-06 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 43 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 51 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
 - Verificación de sintaxis JS, 47 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:f7cfc7a4c077a5561b95c0f0028149ffd0f5ca3b
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47463837854
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:8cc2b613502ff248af40810c12e5d3df2463627f
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47575834707
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -45,16 +45,18 @@ COPIAS EXTERNAS
   copia local, subida cifrada verificada y aviso Telegram entregado.
 - No se ha instalado software en el Mac.
 
-PENDIENTE PARA ACTIVAR EL FLUJO COMPLETO
-- Afinar/verificar una fuente y un juego apto, incorporación real a la web
-  y despliegue confirmado. La publicación de un juego ya catalogado está probada.
-- Monitor de caída que se ejecute fuera del VPS.
-- Programador n8n y flags de despliegue/publicación siguen desactivados
-  hasta completar la prueba real. La automatización de extremo a extremo
-  todavía no está verificada.
+INCORPORACIÓN AUTOMÁTICA Y PUBLICACIÓN
+- DOOM: descubierto desde fuente configurada, documentación investigada por
+  Codex, acceso HTTPS comprobado y metadatos preparados por Claude.
+- 89 pruebas unitarias del sitio, build, rastreo y 93 pruebas de interfaz
+  correctas con el nuevo juego. Despliegue confirmado por SHA y ficha pública.
+- Ejecución real n8n #4 correcta: DOOM enviado por Buffer a los tres canales
+  con confirmación sent y URLs. Aviso final entregado por Telegram.
+- Campos de partida probada conservados: solo se ha comprobado el acceso.
+- Sigue pendiente el monitor de caída que se ejecute fuera del VPS.
 
 TAREAS TELEGRAM — CÓDIGO
-- 43 pruebas locales correctas, incluidas autorización por usuario y chat,
+- 51 pruebas locales correctas, incluidas autorización por usuario y chat,
   transacción tarea/cursor, recuperación tras reinicio, exclusión de mensajes
   antiguos, serialización con n8n y bloqueo de publicaciones sin acceso confirmado al enlace.
 - Recepción mediante long polling en el mismo trabajador del contenedor.
@@ -67,7 +69,8 @@ TAREAS TELEGRAM — CÓDIGO
   y aviso final sin aclaraciones innecesarias.
 
 - Prueba adicional del controlador manual: tres posts confirmados, repetición
-  del pedido sin duplicados y publicación automática general aún desactivada.
+  del pedido sin duplicados, con el programador general desactivado durante
+  aquella prueba manual. El programador general está ahora activo.
 - Por indicación del propietario, las publicaciones manuales comprueban
   únicamente ficha y enlace; no inician ni prueban una partida.
 
@@ -80,3 +83,13 @@ TAREAS TELEGRAM — CÓDIGO
   verificada. El servicio systemd terminó con éxito y entregó el aviso.
 - Reintentos de copia externa limitados a tres, con 20 segundos de espera:
   prueba de fallo transitorio/permanente y recuperación real al tercer intento.
+
+ACTIVACIÓN DEL PROGRAMADOR
+- Workflow principal y avisos de error publicados, active=1 y versión activa
+  comprobados tras reiniciar n8n. Intervalo de ciclo: 30 minutos.
+- Búsqueda cada seis horas, máximo tres juegos anunciados por día UTC y
+  hasta 24 llamadas diarias de modelo con las suscripciones existentes.
+- Copia final xyz-state-20261205T232415Z.tar.gz.age subida a Drive, cifrada
+  y verificada. Servicio terminado con status 0 y aviso Telegram entregado.
+- Tras esta copia/reinicio: contenedor sano, dos workflows activos, seis posts
+  confirmados y ningún aviso pendiente. Aviso de activación entregado.
