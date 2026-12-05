@@ -5,21 +5,24 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:126eb487c88f0b79ed71ecc1dad30c6310934acf
+  ghcr.io/jvrdgz/xyzgames-automation:f7cfc7a4c077a5561b95c0f0028149ffd0f5ca3b
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/47459028869
+  https://github.com/JvRdgz/xyzgames/actions/runs/47463837854
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
 y X están conectados a Buffer y sus IDs están guardados en la configuración
 privada. La API de Buffer, su organización/canales y el token GitHub están validados.
-La prueba real de todo el flujo todavía está pendiente.
+La publicación manual de GTA IV en los tres canales está confirmada, con aviso
+final entregado por Telegram. La incorporación automática de un juego nuevo
+a la web sigue pendiente de prueba completa.
 El VPS netcup funciona con Debian 13 y Docker/Compose. El contenedor está sano,
 los tres workflows están importados y Codex ha respondido con la suscripción.
 El propietario de n8n está creado y Claude está autenticado. Ambos agentes
 han devuelto JSON válido mediante el adaptador de suscripción. La comprobación
 de infraestructura también ha pasado desde la interfaz real de n8n.
-Despliegues/publicaciones y workflows siguen desactivados.
+Los workflows y el despliegue/publicación del flujo general siguen desactivados.
+Las órdenes por Telegram y sus publicaciones manuales están activas en el VPS.
 
 La acción .github/workflows/automation-image.yml construye cada arquitectura
 en un runner nativo y publica la referencia multiarch solo después de que

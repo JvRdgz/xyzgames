@@ -2,15 +2,15 @@ XYZ Games — comprobaciones
 Fecha: 2026-12-05 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 31 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 43 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
 - Verificación de sintaxis JS, 47 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:126eb487c88f0b79ed71ecc1dad30c6310934acf
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47459028869
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:f7cfc7a4c077a5561b95c0f0028149ffd0f5ca3b
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47463837854
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -23,7 +23,8 @@ INTEGRACIONES
 - GitHub validado: token del trabajador, lectura Actions y push --dry-run.
 - Telegram: bot/chat validados y mensajes reales entregados desde el VPS.
 - Buffer: API/organización y los tres canales conectados y disponibles;
-  acortamiento desactivado. No se han creado publicaciones reales.
+  acortamiento desactivado. Primera publicación manual en los tres canales
+  confirmada (GTA IV).
 - Codex y Claude autenticados con suscripciones mediante clientes oficiales;
   ambos han devuelto JSON válido mediante los adaptadores reales.
 - Propietario n8n creado; tres workflows importados y visibles. Asistente
@@ -45,8 +46,8 @@ COPIAS EXTERNAS
 - No se ha instalado software en el Mac.
 
 PENDIENTE PARA ACTIVAR EL FLUJO COMPLETO
-- Afinar/verificar una fuente y un juego apto, incorporación real a la web,
-  despliegue confirmado y primera publicación real en los tres canales.
+- Afinar/verificar una fuente y un juego apto, incorporación real a la web
+  y despliegue confirmado. La publicación de un juego ya catalogado está probada.
 - Monitor de caída que se ejecute fuera del VPS.
 - Programador n8n y flags de despliegue/publicación siguen desactivados
   hasta completar la prueba real. La automatización de extremo a extremo
@@ -58,9 +59,19 @@ TAREAS TELEGRAM — CÓDIGO
   antiguos, serialización con n8n y bloqueo de publicaciones sin acceso confirmado al enlace.
 - Recepción mediante long polling en el mismo trabajador del contenedor.
 - Permiso de publicación manual separado del programador automático.
-- Pendiente de comprobación real en el VPS y publicación inicial de GTA IV.
+- Recepción real de «Estado» desde la cuenta del propietario y respuesta
+  Telegram entregada, con tarea/cursor persistidos.
+- GTA IV publicado con confirmación sent y enlace en Instagram, TikTok y X;
+  tarea completada y aviso final entregado por Telegram.
+- Intérprete probado con el Codex real: acepta el pedido con idioma inglés
+  y aviso final sin aclaraciones innecesarias.
 
 - Prueba adicional del controlador manual: tres posts confirmados, repetición
   del pedido sin duplicados y publicación automática general aún desactivada.
 - Por indicación del propietario, las publicaciones manuales comprueban
   únicamente ficha y enlace; no inician ni prueban una partida.
+
+- Imagen final sana en el VPS; comprobación de código del intérprete actual
+  y de los tres posts conservados tras reemplazar el contenedor.
+- Aviso final «Configuración terminada / listo para recibir tareas» entregado
+  por Telegram. No depende del Mac ni del túnel del editor.
