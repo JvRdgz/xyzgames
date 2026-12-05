@@ -70,3 +70,14 @@ test('deploy detects an already pushed commit after a lost response and never fo
     await assert.rejects(repo.deploy({data:{validated:{root:dir,sha:'sha',base:'base'}}}),/repository_advanced_revalidate/);
   }finally{await rm(dir,{recursive:true,force:true});}
 });
+
+test('page-only catalog entries never claim a played game in playtests, news or link evidence',async()=>{
+ const dir=await mkdtemp(resolve(tmpdir(),'xyz-page-catalog-'));
+ try {
+  const root=resolve(import.meta.dirname,'../..');await mkdir(resolve(dir,'src/data'),{recursive:true});
+  for(const f of ['catalogo-ps2.json',...DATA_FILES])await copyFile(resolve(root,f),resolve(dir,f));
+  const before=JSON.parse(await readFile(resolve(dir,DATA_FILES[2]),'utf8'));
+  const patch=applyCatalog(dir,{research:{title:'Page Only Game',launchUrl:'https://example.org/game/',sourceUrl:'https://example.org/project/',historicPlatforms:['PC'],platformSource:'https://example.org/project/',variant:'demo'},implementation:{title:'Page Only Game',edition:'Shareware browser demo',genre:'shooter',aliases:[]},evidence:{result:'page_accessible',checkedAt:'2026-12-05T00:00:00Z',finalUrl:'https://example.org/game/'}});
+  assert.deepEqual(patch.files[DATA_FILES[2]],before);assert.match(patch.files[DATA_FILES[5]].results['https://example.org/game/'].detail,/Partida no probada/);assert.match(patch.files[DATA_FILES[4]].entries[0].note,/sin prueba de partida/);
+ } finally {await rm(dir,{recursive:true,force:true});}
+});

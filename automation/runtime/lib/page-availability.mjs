@@ -1,7 +1,7 @@
 import {Deferred} from './config.mjs';
 import {pageText} from './net.mjs';
 
-// The owner requested page accessibility for manual catalog announcements.
+// The owner requested page accessibility for catalog discovery and announcements.
 // This is explicitly separate from evidence of actual gameplay.
 export async function checkLaunchPage(pipeline,job) {
   const url=job.data.research.launchUrl;

@@ -9,11 +9,11 @@ const link=(from,to,index=0)=>{
 const manual='Ejecutar ciclo',schedule='Cada 30 minutos';
 nodes.push({id:'manual',name:manual,type:'n8n-nodes-base.manualTrigger',typeVersion:1,position:[0,0],parameters:{}});
 nodes.push({id:'schedule',name:schedule,type:'n8n-nodes-base.scheduleTrigger',typeVersion:1.2,position:[0,180],parameters:{rule:{interval:[{field:'minutes',minutesInterval:30}]}}});
-const labels={discover:'Buscar juegos',research:'Investigar con Codex',verify:'Comprobar partida',implement:'Preparar datos con Claude',validate:'Validar catálogo y web',deploy:'Desplegar en GitHub Pages',production:'Verificar producción',creative:'Crear portada y vídeo',publish:'Publicar con Buffer',monitor:'Confirmar publicaciones',notify:'Enviar avisos Telegram'};
+const labels={discover:'Buscar juegos',research:'Investigar con Codex',verify:'Comprobar página del juego',implement:'Preparar datos con Claude',validate:'Validar catálogo y web',deploy:'Desplegar en GitHub Pages',production:'Verificar producción',creative:'Crear portada y vídeo',publish:'Publicar con Buffer',monitor:'Confirmar publicaciones',notify:'Enviar avisos Telegram'};
 let previous=null;
 for (const [index,stage] of STAGES.entries()) {
   const x=300+index*850, name=labels[stage], wait=`Esperar ${stage}`, poll=`Consultar ${stage}`, running=`Sigue ${stage}`;
-  nodes.push({id:`start-${stage}`,name,type:'n8n-nodes-base.httpRequest',typeVersion:4.2,position:[x,0],parameters:{method:'POST',url:'http://127.0.0.1:8765/operations',sendBody:true,specifyBody:'json',jsonBody:JSON.stringify({stage}),options:{timeout:15000}}});
+  nodes.push({id:`start-${stage}`,name,retryOnFail:true,maxTries:3,waitBetweenTries:5000,type:'n8n-nodes-base.httpRequest',typeVersion:4.2,position:[x,0],parameters:{method:'POST',url:'http://127.0.0.1:8765/operations',sendBody:true,specifyBody:'json',jsonBody:JSON.stringify({stage}),options:{timeout:15000}}});
   nodes.push({id:`wait-${stage}`,name:wait,type:'n8n-nodes-base.wait',typeVersion:1.1,position:[x+200,0],parameters:{resume:'timeInterval',amount:10,unit:'seconds'},webhookId:`xyz-wait-${stage}`});
   nodes.push({id:`poll-${stage}`,name:poll,type:'n8n-nodes-base.httpRequest',typeVersion:4.2,position:[x+400,0],parameters:{url:`={{ 'http://127.0.0.1:8765/operations/' + $('${name}').first().json.id }}`,options:{timeout:15000}}});
   nodes.push({id:`if-${stage}`,name:running,type:'n8n-nodes-base.if',typeVersion:2.2,position:[x+600,0],parameters:{conditions:{options:{caseSensitive:true,leftValue:'',typeValidation:'strict',version:2},conditions:[{id:`condition-${stage}`,leftValue:'={{ $json.status }}',rightValue:'running',operator:{type:'string',operation:'equals'}}],combinator:'and'}}});

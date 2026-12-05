@@ -43,7 +43,8 @@ export function createWorker(env = process.env, fetchImpl = fetch, pipeline = nu
         const input=await body(req);
         if (!STAGES.includes(input.stage)) return json(res,400,{error:'unknown_stage'});
         if (pipeline.running) return json(res,409,{error:'operation_busy'});
-        return json(res,202,await pipeline.dispatch(input.stage));
+        if(input.jobId!==undefined && !/^[a-f0-9]{20}$/.test(input.jobId))return json(res,400,{error:'invalid_job_id'});
+        return json(res,202,await pipeline.dispatch(input.stage,input.jobId || null));
       }
       const operation=req.url?.match(/^\/operations\/([a-f0-9-]{36})$/);
       if (pipeline && req.method==='GET' && operation) {

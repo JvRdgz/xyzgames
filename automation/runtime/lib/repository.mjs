@@ -16,7 +16,7 @@ export function knownGame(root, research) {
 }
 export function applyCatalog(root, data) {
   const {research:r, implementation:i, evidence:e} = data;
-  if (e?.result !== 'pass' || !r?.title || canonical(i.title) !== canonical(r.title)) throw new Rejected('invalid_catalog_evidence');
+  if (!['pass','page_accessible'].includes(e?.result) || !r?.title || canonical(i.title) !== canonical(r.title)) throw new Rejected('invalid_catalog_evidence');
   if (knownGame(root,r)) throw new Rejected('already_in_catalog');
   const extra=readJson(resolve(root,DATA_FILES[0])), editorial=readJson(resolve(root,DATA_FILES[1]));
   const images=readJson(resolve(root,DATA_FILES[3])), news=readJson(resolve(root,DATA_FILES[4]));
@@ -32,10 +32,10 @@ export function applyCatalog(root, data) {
     rankReason:'Incorporación automática verificada; añadida al final del catálogo existente.', reviewDate:date,
     destinations:[{url:r.launchUrl,source:r.sourceUrl,edition:i.edition,variant:r.variant,browserPlatform:'Web'}]});
   editorial.games[r.title]={id,slug,genre:i.genre,aliases:i.aliases};
-  tests.tests.push({url:r.launchUrl,date:e.date,browser:e.browser,device:e.device,result:'pass',notes:e.notes});
+  if(e.result==='pass')tests.tests.push({url:r.launchUrl,date:e.date,browser:e.browser,device:e.device,result:'pass',notes:e.notes});
   images.images[id]={status:'pending',title:r.title,reason:'no-specific-pd-logo',detail:'La automatización social investiga el material gráfico con procedencia registrada.'};
-  news.entries.unshift({date,type:'added',gameId:id,note:'Nueva edición web incorporada después de una prueba de interacción.'});
-  links.results[r.launchUrl]={url:r.launchUrl,checkedAt:e.checkedAt,httpStatus:200,finalUrl:e.finalUrl,title:r.title,outcome:'ok',detail:'Prueba automatizada de interacción y auditoría visual.'};
+  news.entries.unshift({date,type:'added',gameId:id,note:e.result==='pass'?'Nueva edición web incorporada después de una prueba de interacción.':'Nueva edición web incorporada tras comprobar el acceso a la página de lanzamiento; sin prueba de partida.'});
+  links.results[r.launchUrl]={url:r.launchUrl,checkedAt:e.checkedAt,httpStatus:200,finalUrl:e.finalUrl,title:r.title,outcome:'ok',detail:e.result==='pass'?'Prueba automatizada de interacción y auditoría visual.':'Página accesible por HTTPS. Partida no probada.'};
   return {id,slug,files:{[DATA_FILES[0]]:extra,[DATA_FILES[1]]:editorial,[DATA_FILES[2]]:tests,[DATA_FILES[3]]:images,[DATA_FILES[4]]:news,[DATA_FILES[5]]:links}};
 }
 export class Repository {

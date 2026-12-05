@@ -5,7 +5,6 @@ import { STAGES, NETWORKS, Deferred, Rejected, readJson, canonical, redact } fro
 import { Agents, researchSchema, implementationSchema, assertSubscription } from './lib/agents.mjs';
 import { Repository, knownGame } from './lib/repository.mjs';
 import { assertPublicUrl, publicJson, publicRequest, pageText } from './lib/net.mjs';
-import { playtest } from './lib/browser.mjs';
 import { createCreative, caption } from './lib/media.mjs';
 import { BufferClient, postInput } from './lib/buffer.mjs';
 import { run, cleanEnv } from './lib/process.mjs';
@@ -20,7 +19,7 @@ export class Pipeline {
     this.repository=deps.repository || new Repository(cfg);
     this.agents=deps.agents || new Agents(cfg,store);
     this.buffer=deps.buffer || new BufferClient(cfg,this.fetch);
-    this.browser=deps.browser || playtest;
+    this.browser=deps.browser;
     this.media=deps.media || createCreative;
     this.publicRequest=deps.publicRequest || publicRequest;
     this.publicJson=deps.publicJson || publicJson;
@@ -37,22 +36,26 @@ export class Pipeline {
       subscriptionLogins:'verify with ./xyz preflight; presence of a token is not proof of authorization',...this.store.summary()};
   }
   event(job,action,message) { this.store.event(job?.id || null,action,redact(message,this.cfg.env)); }
-  async dispatch(stage) {
+  async dispatch(stage,jobId=null) {
     if (!STAGES.includes(stage)) throw new Rejected('unknown_stage');
     if (this.running) throw new Deferred('operation_busy');
+    if(jobId && !/^[a-f0-9]{20}$/.test(jobId))throw new Rejected('invalid_job_id');
     const id=this.store.operationStart(stage);
     this.running=id;
     queueMicrotask(async()=>{
-      try { this.store.operationEnd(id,'done',await this.stage(stage)); }
+      try { this.store.operationEnd(id,'done',await this.stage(stage,jobId)); }
       catch(e) { this.event(null,'stage_error',`${stage}: ${e.code || 'operation_failed'}`); this.store.operationEnd(id,'error',{code:e.code || 'operation_failed'}); }
       finally { this.running=null; try { await this.notify(); } catch {} }
     });
     return {id,status:'running',stage};
   }
-  async stage(stage) {
+  async stage(stage,jobId=null) {
     if (stage==='notify') return this.notify();
     if (stage==='discover') return this.discover();
-    const jobs=this.store.jobs(INPUT_STATES[stage],this.cfg.maxJobsPerStage), result=[];
+    if(!INPUT_STATES[stage])throw new Rejected('unknown_stage');
+    const selected=jobId?this.store.job(jobId):null;
+    if(jobId && (!selected || !INPUT_STATES[stage].includes(selected.state) || selected.next_at>Date.now()))throw new Rejected('job_not_ready_for_stage');
+    const jobs=jobId?[selected]:this.store.jobs(INPUT_STATES[stage],this.cfg.maxJobsPerStage), result=[];
     for (const job of jobs) {
       try {
         const output=await this[stage](job);
@@ -101,7 +104,11 @@ export class Pipeline {
     for (const source of sources) {
       if (added.length>=this.cfg.maxNewCandidatesPerDiscovery) break;
       try {
-        if (source.type==='github') {
+        if (source.type==='github-project') {
+          if(!/^[\w.-]+\/[\w.-]+$/.test(source.repository))throw new Rejected('invalid_source_repository');
+          const repo=await this.publicJson(`https://api.github.com/repos/${source.repository}`);
+          insert({title:repo.name,description:repo.description || '',sourceUrl:repo.html_url,url:repo.homepage || '',repository:repo.full_name,sourceVersion:repo.pushed_at,discoveredAt:new Date().toISOString()});
+        } else if (source.type==='github') {
           const query=new URLSearchParams({q:source.query,sort:'updated',order:'desc',per_page:'5'});
           const data=await this.publicJson(`https://api.github.com/search/repositories?${query}`);
           for (const repo of data.items || []) {
@@ -138,9 +145,9 @@ export class Pipeline {
       evidence.links=[...page.body.toString().matchAll(/href=["'](https:\/\/[^"']+)["']/g)].slice(0,80).map(x=>x[1]);
     }
     const r=await this.agents.ask('codex',job.id,'research',
-      `Find one specific playable browser edition of a recognizable PS1/PS2/PS3/PS4/Xbox/PC/Nintendo game in this evidence. A generic emulator/catalog/framework, download, cloud subscription, video or unhosted source code is ineligible. Identify the actual edition, not the entire native game unless documented. Require no account and no own ROM/files. Choose URLs present in the evidence. Historical platforms need an explicit source. Provide at most 10 simple click/press/wait actions to enter gameplay; no credentials, uploads or purchase actions. If insufficient evidence eligible=false.\nEVIDENCE: ${JSON.stringify(evidence)}`,researchSchema);
+      `Find one specific playable browser edition of a recognizable PS1/PS2/PS3/PS4/Xbox/PC/Nintendo game in this evidence. A generic emulator/catalog/framework, download, cloud subscription, video or unhosted source code is ineligible. Identify the actual edition, not the entire native game unless documented. Require no account and no own ROM/files. Choose URLs present in the evidence. Historical platforms need an explicit source. The owner only requires an accessible launch page, not a gameplay test. Return actions=[]; do not propose opening the game or claim it was played. A shareware/demo edition is eligible when its limited content is identified explicitly. If insufficient evidence eligible=false.\nEVIDENCE: ${JSON.stringify(evidence)}`,researchSchema);
     if (!r.eligible || r.requiresAccount || r.requiresOwnFiles) throw new Rejected('not_eligible_one_click');
-    if (!r.title.trim() || r.title.length>140 || !r.historicPlatforms.length || !r.actions.length) throw new Rejected('insufficient_game_evidence');
+    if (!r.title.trim() || r.title.length>140 || !r.historicPlatforms.length) throw new Rejected('insufficient_game_evidence');
     for (const url of [r.launchUrl,r.sourceUrl,r.platformSource]) await this.assertPublicUrl(url);
     for (const url of [...new Set([r.sourceUrl,r.platformSource])]) {
       const source=await this.publicRequest(url);
@@ -152,10 +159,10 @@ export class Pipeline {
     if (knownGame(root,r) || !this.store.claimTitle(job.id,r.title)) throw new Rejected('already_cataloged_or_discovered');
     return r;
   }
-  async verify(job) { return this.browser(job,this.cfg,this.agents); }
+  async verify(job) { return checkLaunchPage(this,job); }
   async implement(job) {
     const result=await this.agents.ask('claude',job.id,'implementation',
-      `Codex verified this browser game. Prepare the metadata needed to add it to the existing Astro catalog; only data is needed, no source changes or tools. Keep the canonical title exactly. Edition should identify the real browser variant clearly in English. Return a supported genre, useful title aliases, an accurate short English summary and up to five relevant hashtags without #. Never claim console emulation or complete native-game content without evidence.\n${JSON.stringify({research:job.data.research,playtest:job.data.evidence})}`,implementationSchema);
+      `Codex identified this browser edition and its launch page responds. Gameplay has NOT been tested. Prepare the metadata needed to add it to the existing Astro catalog; only data is needed, no source changes or tools. Keep the canonical title exactly. Edition should identify the real browser variant clearly in English. Return a supported genre, useful title aliases, an accurate short English summary and up to five relevant hashtags without #. Never claim console emulation or complete native-game content without evidence.\n${JSON.stringify({research:job.data.research,pageAvailability:job.data.evidence})}`,implementationSchema);
     if (canonical(result.title)!==canonical(job.data.research.title) || result.edition.length>180) throw new Rejected('implementation_identity_mismatch');
     return result;
   }
@@ -181,10 +188,10 @@ export class Pipeline {
     // Re-check production before any new announcement (not just an old ledger entry).
     await this.repository.production(job);
     const checkedAt=Date.parse(job.data.evidence?.checkedAt);
-    if(!Number.isFinite(checkedAt))throw new Rejected('playtest_timestamp_missing');
+    if(!Number.isFinite(checkedAt))throw new Rejected('verification_timestamp_missing');
     if(Date.now()-checkedAt>86_400_000) {
-      const evidence=job.data.manualCatalog?await checkLaunchPage(this,job):await this.browser(job,this.cfg,this.agents);
-      if((!job.data.manualCatalog && evidence.result!=='pass') || Date.now()-Date.parse(evidence.checkedAt)>3_600_000)throw new Deferred('fresh_verification_required');
+      const evidence=await checkLaunchPage(this,job);
+      if(evidence.result!=='page_accessible' || Date.now()-Date.parse(evidence.checkedAt)>3_600_000)throw new Deferred('fresh_verification_required');
       job=this.store.update(job.id,job.state,{evidence});
       this.event(job,'verification_refreshed',`${job.data.research.title}: comprobación renovada antes del anuncio.`);
     }

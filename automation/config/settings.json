@@ -12,15 +12,42 @@
   "retryMinutes": 30,
   "maxPublicationsPerDay": 3,
   "requireAllChannels": true,
-  "allowTypographicFallback": false,
-  "channels": { "instagram": "", "twitter": "", "tiktok": "" },
+  "allowTypographicFallback": true,
+  "channels": {
+    "instagram": "",
+    "twitter": "",
+    "tiktok": ""
+  },
   "bufferOrganizationId": "",
-  "socialHashtags": ["XYZGames", "BrowserGaming", "RetroGaming"],
+  "socialHashtags": [
+    "XYZGames",
+    "BrowserGaming",
+    "RetroGaming"
+  ],
   "sources": [
-    { "type": "github", "query": "ps2 browser in:name,description,readme archived:false" },
-    { "type": "github", "query": "playstation webassembly in:name,description,readme archived:false" },
-    { "type": "github", "query": "nintendo browser port in:name,description,readme archived:false" },
-    { "type": "github", "query": "xbox browser port in:name,description,readme archived:false" },
-    { "type": "github", "query": "pc game web port in:name,description,readme archived:false" }
+    {
+      "type": "github-project",
+      "repository": "cloudflare/doom-wasm"
+    },
+    {
+      "type": "github-project",
+      "repository": "d07RiV/diabloweb"
+    },
+    {
+      "type": "github",
+      "query": "topic:webassembly topic:game archived:false fork:false stars:>5"
+    },
+    {
+      "type": "github",
+      "query": "\"browser port\" in:description archived:false fork:false stars:>5"
+    },
+    {
+      "type": "github",
+      "query": "\"playstation\" \"webassembly\" in:description archived:false fork:false"
+    },
+    {
+      "type": "github",
+      "query": "\"nintendo\" \"browser\" in:description archived:false fork:false stars:>5"
+    }
   ]
 }

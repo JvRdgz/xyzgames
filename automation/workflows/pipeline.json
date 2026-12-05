@@ -37,6 +37,9 @@
     {
       "id": "start-discover",
       "name": "Buscar juegos",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -121,6 +124,9 @@
     {
       "id": "start-research",
       "name": "Investigar con Codex",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -204,7 +210,10 @@
     },
     {
       "id": "start-verify",
-      "name": "Comprobar partida",
+      "name": "Comprobar página del juego",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -248,7 +257,7 @@
         0
       ],
       "parameters": {
-        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Comprobar partida').first().json.id }}",
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Comprobar página del juego').first().json.id }}",
         "options": {
           "timeout": 15000
         }
@@ -289,6 +298,9 @@
     {
       "id": "start-implement",
       "name": "Preparar datos con Claude",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -373,6 +385,9 @@
     {
       "id": "start-validate",
       "name": "Validar catálogo y web",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -457,6 +472,9 @@
     {
       "id": "start-deploy",
       "name": "Desplegar en GitHub Pages",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -541,6 +559,9 @@
     {
       "id": "start-production",
       "name": "Verificar producción",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -625,6 +646,9 @@
     {
       "id": "start-creative",
       "name": "Crear portada y vídeo",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -709,6 +733,9 @@
     {
       "id": "start-publish",
       "name": "Publicar con Buffer",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -793,6 +820,9 @@
     {
       "id": "start-monitor",
       "name": "Confirmar publicaciones",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -877,6 +907,9 @@
     {
       "id": "start-notify",
       "name": "Enviar avisos Telegram",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -1093,14 +1126,14 @@
         ],
         [
           {
-            "node": "Comprobar partida",
+            "node": "Comprobar página del juego",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Comprobar partida": {
+    "Comprobar página del juego": {
       "main": [
         [
           {

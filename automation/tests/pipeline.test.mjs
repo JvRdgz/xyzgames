@@ -196,3 +196,21 @@ test('RSS parser supports RSS/Atom and rejects external XML entities',()=>{
   assert.equal(parseFeed('<feed><entry><title>A</title><link href="https://example.org/a"/></entry></feed>')[0].sourceUrl,'https://example.org/a');
   assert.throws(()=>parseFeed('<!DOCTYPE a><rss/>'),/unsupported_feed/);
 });
+
+test('automatic verification opens only the launch page and never invokes gameplay',async t=>{
+ const {p,store}=await fixture(t);await p.discover();await p.stage('research');
+ p.browser=async()=>{throw new Error('Gameplay must not be started');};
+ await p.stage('verify');const job=store.jobs(['verified'])[0];
+ assert.equal(job.data.evidence.result,'page_accessible');assert.equal(job.data.evidence.verification,'http_page_only');
+});
+test('specific-job stages cannot skip required state or process another candidate',async t=>{
+ const {p,store}=await fixture(t);await p.discover();const job=store.jobs(['discovered'])[0];
+ await assert.rejects(p.stage('verify',job.id),/job_not_ready_for_stage/);
+ await p.stage('research',job.id);assert.equal(store.job(job.id).state,'researched');
+});
+test('configured project discovery produces a real candidate from GitHub metadata without browser interaction',async t=>{
+ const {p,store}=await fixture(t);p.cfg.sources=[{type:'github-project',repository:'example/browser-game'}];
+ p.cfg.maxNewCandidatesPerDiscovery=5;
+ p.publicJson=async url=>{assert.equal(url,'https://api.github.com/repos/example/browser-game');return {name:'Browser Game',full_name:'example/browser-game',html_url:'https://github.com/example/browser-game',homepage:'https://example.org/play/',description:'Hosted browser edition',pushed_at:'2026-12-05'};};
+ await p.discover();assert.ok(store.db.prepare('SELECT id FROM jobs WHERE source_key=?').get('https://github.com/example/browser-game'));
+});

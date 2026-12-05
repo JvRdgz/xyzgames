@@ -10,7 +10,7 @@ export async function confinedFile(root, file) {
   if (!target.startsWith(base+sep)) throw new Deferred('asset_path_outside_assets');
   return target;
 }
-export async function findArtwork(job,cfg) {
+export async function findArtwork(job,cfg,{json=publicJson,request=publicRequest}={}) {
   const rightsPath=resolve(cfg.configDir,'media-rights.json');
   const rights=existsSync(rightsPath)?readJson(rightsPath):{games:{}};
   const entry=Object.entries(rights.games || {}).find(([key])=>canonical(key)===canonical(job.data.research.title))?.[1];
@@ -27,15 +27,18 @@ export async function findArtwork(job,cfg) {
   } else {
     const params=new URLSearchParams({action:'query',format:'json',generator:'search',gsrnamespace:'6',gsrlimit:'8',
       gsrsearch:`"${job.data.research.title}" logo`,prop:'imageinfo|categories',cllimit:'max',iiprop:'url|extmetadata',iiurlwidth:'1024'});
-    const result=await publicJson(`https://commons.wikimedia.org/w/api.php?${params}`);
+    let result;
+    try {result=await json(`https://commons.wikimedia.org/w/api.php?${params}`);}
+    catch(e){if(!cfg.allowTypographicFallback)throw e;result={};}
     for (const page of Object.values(result.query?.pages || {})) {
       const ii=page.imageinfo?.[0], m=ii?.extmetadata || {}, cats=(page.categories || []).map(x=>x.title.replace(/^Category:/,''));
       const title=canonical(job.data.research.title);
       const filename=canonical(page.title.replace(/^File:/,'').replace(/\.[^.]+$/,'').replace(/[_-]/g,' ').replace(/\blogo\b/gi,''));
       const sameGame=filename===title || cats.some(c=>canonical(c)===title || canonical(c)===`${title} video game`);
-      if (!ii || !sameGame || !cats.includes('PD textlogo') || m.License?.value!=='pd' || String(m.Copyrighted?.value)!=='False') continue;
+      if (!ii || !sameGame || !cats.some(c=>/^PD[- ]textlogo$/i.test(c)) || !['pd','pd-textlogo'].includes(m.License?.value) || String(m.Copyrighted?.value)!=='False') continue;
       const url=ii.thumburl || ii.url;
-      const response=await publicRequest(url,{maxBytes:12*1024*1024});
+      if(!ii.thumburl && /\.svg(?:$|\?)/i.test(url))continue;
+      let response;try {response=await request(url,{maxBytes:12*1024*1024});}catch {continue;}
       if (response.status!==200) continue;
       const path=resolve(dir,'source-image'); await writeFile(path,response.body);
       artwork={path,kind:'logo',source:`https://commons.wikimedia.org/wiki/${encodeURIComponent(page.title.replace(/ /g,'_'))}`,
