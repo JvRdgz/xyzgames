@@ -87,10 +87,15 @@ export class TelegramTasks {
       if(job.state==='researched')job=this.store.update(job.id,'verified',{evidence:await this.p.verify(job)});
       return {done:true,text:`Candidato ${job.data.research?.title || job.data.title}: ${job.state}. La incorporación a producción queda en la cola del flujo de la web.`,jobId:job.id};
     }
-    if(cmd.action==='status')return {done:true,text:`Servidor operativo. Tareas por Telegram: activas. Publicación por orden: ${this.cfg.telegramPublishEnabled?'activa':'pausada'}. Flujo automático: despliegue ${this.cfg.deployEnabled?'activo':'pausado'}, publicación ${this.cfg.publishEnabled?'activa':'pausada'}.\n${JSON.stringify(this.store.summary())}`};
+    if(cmd.action==='status') {
+      const summary=this.store.summary(),counts=Object.fromEntries(summary.posts.map(x=>[x.state,x.count]));
+      const waiting=summary.posts.filter(x=>!['sent','failed','rejected'].includes(x.state)).reduce((n,x)=>n+x.count,0);
+      return {done:true,text:`Estoy disponible para recibir tareas.\nPublicación por orden: ${this.cfg.telegramPublishEnabled?'activa':'pausada'}.\nFlujo automático de nuevos juegos: ${this.cfg.deployEnabled && this.cfg.publishEnabled?'activo':'pausado'}.\nPublicaciones confirmadas: ${counts.sent || 0}. Pendientes de confirmación: ${waiting}.\nPublicaciones que requieren atención: ${(counts.failed || 0)+(counts.rejected || 0)}.`};
+    }
     if(cmd.action==='tasks') {
       const rows=this.store.db.prepare('SELECT id,text,status,job_id FROM telegram_tasks WHERE id<>? ORDER BY id DESC LIMIT 12').all(task.id);
-      return {done:true,text:rows.length?rows.map(r=>`#${r.id} · ${r.status} · ${r.text.slice(0,100)}`).join('\n'):'No hay tareas anteriores.'};
+      const labels={queued:'pendiente',running:'en curso',waiting:'esperando confirmación',completed:'completada',needs_review:'requiere revisión',failed:'fallida',cancelled:'cancelada'};
+      return {done:true,text:rows.length?rows.map(r=>`#${r.id} · ${labels[r.status] || r.status} · ${r.text.slice(0,100)}`).join('\n'):'No hay tareas anteriores.'};
     }
     if(cmd.action==='retry' || cmd.action==='cancel') {
       const target=Number.isSafeInteger(cmd.taskId)?this.task(cmd.taskId):null;
