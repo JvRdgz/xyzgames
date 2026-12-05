@@ -16,7 +16,9 @@ privada. La API de Buffer, su organización/canales y el token GitHub están val
 La prueba real de todo el flujo todavía está pendiente.
 El VPS netcup funciona con Debian 13 y Docker/Compose. El contenedor está sano,
 los tres workflows están importados y Codex ha respondido con la suscripción.
-Faltan crear el propietario de n8n y autenticar Claude.
+El propietario de n8n está creado y Claude está autenticado. Ambos agentes
+han devuelto JSON válido mediante el adaptador de suscripción. La comprobación
+de infraestructura también ha pasado desde la interfaz real de n8n.
 Despliegues/publicaciones y workflows siguen desactivados.
 
 La acción .github/workflows/automation-image.yml construye cada arquitectura

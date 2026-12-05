@@ -53,3 +53,11 @@ DESPLIEGUE NETCUP COMPROBADO — 2026-12-05
 - Timer de copias validado con systemd-analyze; retención local de 14 días.
 - Siguen pendientes propietario n8n, login Claude, respaldo externo automático,
   monitor externo y prueba completa antes de activar publicaciones/despliegues.
+
+ACCESOS Y COMPROBACIÓN N8N — 2026-12-05
+- Propietario creado por el usuario; los tres workflows son visibles.
+- Asistente opcional de n8n omitido; no hay clave de modelo de pago en n8n.
+- Login de Claude por el cliente oficial completado y probado con JSON válido.
+- Preflight del VPS completo: GitHub, Telegram, Buffer, Codex y Claude correctos.
+- Workflow xyzInfraStatus01 ejecutado desde la UI real: resultado correcto.
+- Flujo completo, despliegue y publicaciones siguen desactivados hasta prueba real.
