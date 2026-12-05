@@ -1,75 +1,53 @@
-XYZ Games — comprobaciones del código preparado
+XYZ Games — comprobaciones
 Fecha: 2026-12-05 (Europe/Madrid)
 
-Ejecutado sin instalar dependencias ni contenedores:
-- npm test: 27 pruebas correctas (Instagram, X/Twitter y TikTok; YouTube excluido).
-- npm run verify: sintaxis JS, 47 nodos/conexiones, versiones del lock y
+CÓDIGO E IMAGEN
+- 31 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+  por ID, bloqueo antes de producción, credenciales de suscripción y copias.
+- Verificación de sintaxis JS, 47 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
-- bash -n xyz y tools/bootstrap-ubuntu.sh: sintaxis correcta.
-- Parseo YAML de Compose y GitHub Actions: correcto; un servicio Compose.
-- Parseo AST de render.py: correcto; no se ha importado/instalado Pillow.
+- Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
+  CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
+- age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:126eb487c88f0b79ed71ecc1dad30c6310934acf
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47459028869
 
-Las pruebas incluyen un ciclo completo con proveedores simulados, comprobación
-del adaptador contra copias de los datos reales del catálogo, recuperación de
-un resultado ambiguo, reintentos por ID, deduplicación, bloqueo antes de confirmar
-producción, separación de tokens y rechazo de autenticación mediante API de pago.
-Incluyen la exclusión de YouTube al cargar configuraciones antiguas y al
-retomar publicaciones pendientes, sin bloquear los tres canales activos.
+VPS Y ACCESOS
+- Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
+- Puertos 5678/8787 solo localhost; editor accesible por túnel SSH.
+- Auditoría confirma cambio de contraseña de root el 2026-12-05.
+- Usuario xyzadmin por clave y sudo probado en sesiones nuevas; sshd -t correcto.
+- SSH directo root/password desactivado; nueva conexión root rechazada.
 
-Comprobado en GitHub Actions, ARM64 y AMD64:
-- Imagen construida y publicada; referencia multiarch publicada tras ambos jobs.
-- n8n y trabajador listos según healthcheck real.
-- Codex CLI, Claude Code y Pillow disponibles.
-- Chromium real abre y cierra correctamente.
-- Render de ambas imágenes y MP4 vertical con FFmpeg/ffprobe correcto.
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47448502845
-Código de imagen: 54d2ab1c7ddfc037bb73e3db6356c14bbd435fe6
+INTEGRACIONES
+- GitHub validado: token del trabajador, lectura Actions y push --dry-run.
+- Telegram: bot/chat validados y mensajes reales entregados desde el VPS.
+- Buffer: API/organización y los tres canales conectados y disponibles;
+  acortamiento desactivado. No se han creado publicaciones reales.
+- Codex y Claude autenticados con suscripciones mediante clientes oficiales;
+  ambos han devuelto JSON válido mediante los adaptadores reales.
+- Propietario n8n creado; tres workflows importados y visibles. Asistente
+  opcional omitido; no se ha configurado una API de modelo de pago en n8n.
+- Workflow de estado ejecutado desde la UI real con resultado correcto.
+- Primera prueba sin producción: 11 etapas coordinadas, cinco candidatos,
+  uno rechazado y cuatro pendientes; ningún juego incorporado/publicado.
 
-Integraciones comprobadas aparte:
-- Telegram: bot validado, chat privado obtenido y mensaje de prueba enviado.
-- Buffer: Instagram, TikTok y X visibles y conectados; IDs guardados en state.
+COPIAS EXTERNAS
+- Timer systemd activo: diario 04:15 Europe/Madrid, hasta cinco minutos de
+  variación, retención local/Drive de 14 días. Telegram informa del resultado.
+- Google Drive autorizado con drive.file, limitado a archivos de la aplicación.
+- Copia cifrada con age antes de subir; tamaño y MD5 del objeto verificados.
+- Descarga y descifrado reales con comparación byte a byte del archivo original.
+- Clave de recuperación exportada al Mac (600), SHA256 comparado y clave
+  privada retirada del VPS. Tokens Drive fuera del volumen principal/imagen/Git.
+- Servicio completo probado otra vez usando solo clave pública en el VPS:
+  copia local, subida cifrada verificada y aviso Telegram entregado.
+- No se ha instalado software en el Mac.
 
-Pendiente:
-- Clave/API de Buffer, organización, acortamiento y prueba de publicación directa.
-- Token GitHub del trabajador y autenticación de descarga GHCR si es privada.
-- Sesiones Codex/Claude dentro del contenedor.
-- Aprovisionamiento netcup, Docker del host, transferencia e inicio del servicio.
-- Propietario de n8n, importación de workflows y comprobación real del ciclo.
-- Copia externa, monitor de caída y activación final tras prueba completa.
-Las pruebas externas no contienen credenciales ni publican anuncios reales.
-
-La cola rota los juegos pendientes y aparta entregas con reintentos agotados.
-Pruebas adicionales: una entrega pendiente permite comprobar el juego siguiente;
-la recuperación de un fallo conserva el mismo ID de publicación.
-
-DESPLIEGUE NETCUP COMPROBADO — 2026-12-05
-- Acceso SSH por clave dedicada y Debian 13 amd64 verificados.
-- Docker 29.10.1 y Compose 5.8.1 instalados desde el repositorio oficial.
-- Imagen descargada y contenedor sano; puertos 5678/8787 solo en localhost.
-- Tres workflows importados y exportados para verificar sus IDs y active=false.
-- GitHub, Buffer/tres canales y Telegram verificados desde el VPS.
-- Codex ha devuelto JSON válido mediante el mismo adaptador de suscripción.
-- Copia privada del estado creada, notificada por Telegram y copiada al Mac.
-- Timer de copias validado con systemd-analyze; retención local de 14 días.
-- Siguen pendientes propietario n8n, login Claude, respaldo externo automático,
-  monitor externo y prueba completa antes de activar publicaciones/despliegues.
-
-ACCESOS Y COMPROBACIÓN N8N — 2026-12-05
-- Propietario creado por el usuario; los tres workflows son visibles.
-- Asistente opcional de n8n omitido; no hay clave de modelo de pago en n8n.
-- Login de Claude por el cliente oficial completado y probado con JSON válido.
-- Preflight del VPS completo: GitHub, Telegram, Buffer, Codex y Claude correctos.
-- Workflow xyzInfraStatus01 ejecutado desde la UI real: resultado correcto.
-- Flujo completo, despliegue y publicaciones siguen desactivados hasta prueba real.
-
-ADMINISTRACIÓN Y COPIA EXTERNA PREPARADA — 2026-12-05
-- Auditoría del servidor confirma cambio de contraseña de root el 2026-12-05.
-- Usuario xyzadmin creado y probado en sesiones nuevas; sudo operativo.
-- sshd -t correcto; root/password SSH desactivados y clave habilitada.
-- Nueva conexión SSH de root rechazada; túnel n8n migrado a xyzadmin y sano.
-- 31 pruebas locales correctas, incluidas restricciones de Drive, cifrado previo
-  a la subida, verificación MD5 y conservación local ante fallos de verificación.
-- Imagen con rclone/age construida en AMD64/ARM64; cifrado y descifrado reales
-  correctos en ambas arquitecturas. Nueva imagen sana en el VPS y preflight correcto.
-- Google Drive está elegido por el usuario; autorización/subida/recuperación
-  y activación del respaldo externo siguen pendientes.
+PENDIENTE PARA ACTIVAR EL FLUJO COMPLETO
+- Afinar/verificar una fuente y un juego apto, incorporación real a la web,
+  despliegue confirmado y primera publicación real en los tres canales.
+- Monitor de caída que se ejecute fuera del VPS.
+- Programador n8n y flags de despliegue/publicación siguen desactivados
+  hasta completar la prueba real. La automatización de extremo a extremo
+  todavía no está verificada.

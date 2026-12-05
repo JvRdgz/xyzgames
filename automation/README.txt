@@ -218,8 +218,8 @@ y sesiones, y recupera su estado anterior. Solo después de una copia correcta
 borra los archivos xyz-state-*.tar.gz de más de 14 días. Registra el resultado
 en la salida Telegram persistente. El directorio y las copias son privados.
 Se ha probado una copia completa y se ha trasladado una copia inicial al Mac.
-El respaldo externo automático y un monitor fuera del VPS siguen pendientes
-de elegir destino/cuenta; una copia en el mismo VPS no cubre su pérdida total.
+El respaldo externo cifrado de Google Drive está configurado y probado.
+Sigue pendiente un monitor de caída que se ejecute fuera del VPS.
 
 ACCESO ADMINISTRATIVO
 El administrador del VPS es xyzadmin, con acceso por clave y sudo. El acceso
@@ -227,7 +227,7 @@ SSH directo de root y el de contraseña están desactivados tras probar una
 sesión nueva de xyzadmin. Root se conserva para la consola de recuperación.
 tools/secure-ssh.sh documenta la creación del administrador y el cambio en dos fases.
 
-COPIAS CIFRADAS EN GOOGLE DRIVE (PREPARADAS, PENDIENTES DE AUTORIZACIÓN)
+COPIAS CIFRADAS EN GOOGLE DRIVE (AUTORIZADAS Y VERIFICADAS)
 La imagen incluye rclone 1.76.0 y age 1.4.0, de las publicaciones oficiales,
 con SHA256 fijados por arquitectura. No se instala software en el Mac.
   sudo bash tools/setup-offsite.sh
@@ -246,3 +246,11 @@ en la carpeta dedicada; se envían a la papelera recuperable de Google.
 La papelera puede seguir ocupando espacio hasta que Google la vacíe.
 Solo se crea offsite/ENABLED después de verificar una subida y recuperación
 reales. Sin ese marcador sigue funcionando únicamente la copia local.
+
+Verificado en el VPS el 2026-12-05: archivo cifrado subido, descargado y
+descifrado con comparación byte a byte correcta. La clave privada se exportó
+al Mac con permisos 600 y se comparó su SHA256 antes de retirarla del VPS.
+La tarea systemd completa creó otra copia cifrada sin clave privada en el
+servidor, verificó la subida y entregó el aviso Telegram. El timer está activo.
+Guardar la clave local state/backup-recovery.key en un lugar privado adicional
+fuera del equipo: es necesaria para recuperar los archivos .age.
