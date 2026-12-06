@@ -5,9 +5,9 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:8cc2b613502ff248af40810c12e5d3df2463627f
+  ghcr.io/jvrdgz/xyzgames-automation:b0537c5c6275040c618ae71228a8b428ce8fb53a
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/47575834707
+  https://github.com/JvRdgz/xyzgames/actions/runs/47666518200
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -46,7 +46,7 @@ la imagen, nunca al ejecutar estos comandos de verificación del código.
 La web existente conserva Astro + GitHub Pages; el trabajador actualiza datos.
 
 Los workflows n8n están en workflows/:
-- pipeline.json: manual o cada 30 minutos, 47 nodos, etapas y espera/polling.
+- pipeline.json: manual o cada 30 minutos, 51 nodos, etapas y espera/polling.
 - errors.json: recoge fallos de n8n y los registra/avisa por Telegram.
 - infrastructure.json: comprobación manual de configuración/estado.
 Los archivos fuente se entregan desactivados; el VPS ya tiene publicados el
@@ -224,7 +224,8 @@ borra los archivos xyz-state-*.tar.gz de más de 14 días. Registra el resultado
 en la salida Telegram persistente. El directorio y las copias son privados.
 Se ha probado una copia completa y se ha trasladado una copia inicial al Mac.
 El respaldo externo cifrado de Google Drive está configurado y probado.
-Sigue pendiente un monitor de caída que se ejecute fuera del VPS.
+El monitor externo está preparado y probado desde el Mac; falta guardar el
+secret de Actions y confirmar su primera ejecución desde GitHub.
 
 ACCESO ADMINISTRATIVO
 El administrador del VPS es xyzadmin, con acceso por clave y sudo. El acceso
@@ -306,7 +307,7 @@ marcar los nuevos juegos como «partida probada».
 
 Operación: ciclo cada 30 minutos, descubrimiento externo cada 6 horas, hasta
 3 juegos anunciados por día (contador UTC). El perfil del VPS permite hasta
-24 llamadas diarias de modelo, siempre con las suscripciones y sin API de pago.
+32 llamadas diarias de modelo, siempre con las suscripciones y sin API de pago.
 Las fuentes incluyen proyectos de navegador y búsquedas GitHub por temática.
 La investigación lee documentación enlazada, no ejecuta instrucciones de las
 fuentes. Si falta un logo específico, se genera una portada propia con el título;
@@ -317,3 +318,48 @@ duplicar un juego ya anunciado automáticamente.
 Activación persistente comprobada tras la copia final y reinicio del contenedor.
 Aviso de activación entregado por Telegram. Última copia cifrada verificada:
 xyz-state-20261205T232415Z.tar.gz.age (Google Drive).
+
+AMPLIACIÓN EDITORIAL Y MONITOR EXTERNO — 2026-12-06
+El workflow incorpora una etapa editorial antes del descubrimiento (51 nodos).
+En el perfil del VPS: una selección del catálogo desde las 12:00 Europe/Madrid,
+en el primer ciclo disponible de 30 minutos,
+además de hasta tres anuncios diarios del flujo existente. El cupo diario
+editorial es independiente, con identidad persistente por fecha local y juego.
+La rotación evita juegos promocionados en los últimos siete días. Los textos
+hablan de una selección del catálogo, sin presentarla como un nuevo lanzamiento.
+La fecha forma parte del texto y la conciliación usa el texto exacto de cada
+campaña para distinguir una promoción legítima de un reenvío accidental.
+
+Telegram permite /codex pregunta y órdenes en lenguaje natural, /analizar URL,
+/vigilar URL, /dejar URL, /cuentas y /ideas. Conserva contexto de seis tareas y
+consulta el catálogo/estado sin exponer claves. Es un adaptador Codex propio
+del VPS, independiente de este chat; no ejecuta cambios arbitrarios de código
+o administración del servidor a través de Telegram.
+
+La vigilancia lee captions/datos estructurados públicos cuando se devuelven.
+Si la plataforma bloquea el feed, puede recurrir a búsqueda web alojada de
+Codex con la suscripción: resultados parciales indexados, no un feed completo.
+No se infiere recencia si la fuente no da fecha. Se notifican bloqueos, no se
+interpretan como «sin novedades». Hasta seis búsquedas y cuatro análisis
+programados al día, dentro del límite global de modelos. Las propuestas de
+noticias son borradores, no publicaciones automáticas ni copias de material.
+Se buscan hasta dos cuentas afines adicionales cada día, con fuente temática.
+No se importa la lista de seguidos desde Buffer ni se leen cuentas privadas.
+
+El monitor vive en .github/workflows/external-monitor.yml de main. Un runner
+estándar gratuito del repositorio público comprueba cada cinco minutos (en el
+minuto 3, 8, 13, etc.) el VPS, healthcheck del contenedor y workflow activo.
+Una clave SSH independiente solo puede ejecutar un comando fijo de salud;
+no permite administrar ni abrir túneles. La clave y el token Telegram se guardan
+únicamente en el secret de Actions XYZ_EXTERNAL_MONITOR_CONFIG. Su copia
+local de preparación es state/external-monitor-config.json, privada y fuera de Git.
+Tras dos fallos consecutivos avisa; repite como máximo cada seis horas y avisa
+al recuperar. Guarda estado en la rama xyz-monitor-state fuera del VPS.
+El input test_alert envía dos avisos claramente rotulados como prueba.
+GitHub puede retrasar/omitir ejecuciones programadas: no es una garantía de
+alerta inmediata. Fuente: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+Gratuidad: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+
+Perfiles iniciales comprobados y añadidos: Instagram naprincetv, pispeo.play y
+puchigeek; TikTok puchigeek. Los otros dos handles aún no se han confirmado en
+TikTok: no se confunden perfiles no verificados con fuentes accesibles.

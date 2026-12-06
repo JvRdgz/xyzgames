@@ -2,15 +2,15 @@ XYZ Games — comprobaciones
 Fecha: 2026-12-06 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 51 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 63 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
-- Verificación de sintaxis JS, 47 nodos/conexiones, versiones del lock y
+- Verificación de sintaxis JS, 51 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:8cc2b613502ff248af40810c12e5d3df2463627f
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47575834707
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:b0537c5c6275040c618ae71228a8b428ce8fb53a
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47666518200
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -53,10 +53,11 @@ INCORPORACIÓN AUTOMÁTICA Y PUBLICACIÓN
 - Ejecución real n8n #4 correcta: DOOM enviado por Buffer a los tres canales
   con confirmación sent y URLs. Aviso final entregado por Telegram.
 - Campos de partida probada conservados: solo se ha comprobado el acceso.
-- Sigue pendiente el monitor de caída que se ejecute fuera del VPS.
+- Monitor externo implementado y probado desde el Mac. Activación en GitHub
+  pendiente de guardar su secret y verificar una ejecución del runner.
 
 TAREAS TELEGRAM — CÓDIGO
-- 51 pruebas locales correctas, incluidas autorización por usuario y chat,
+- 63 pruebas locales correctas, incluidas autorización por usuario y chat,
   transacción tarea/cursor, recuperación tras reinicio, exclusión de mensajes
   antiguos, serialización con n8n y bloqueo de publicaciones sin acceso confirmado al enlace.
 - Recepción mediante long polling en el mismo trabajador del contenedor.
@@ -88,8 +89,24 @@ ACTIVACIÓN DEL PROGRAMADOR
 - Workflow principal y avisos de error publicados, active=1 y versión activa
   comprobados tras reiniciar n8n. Intervalo de ciclo: 30 minutos.
 - Búsqueda cada seis horas, máximo tres juegos anunciados por día UTC y
-  hasta 24 llamadas diarias de modelo con las suscripciones existentes.
+  hasta 32 llamadas diarias de modelo con las suscripciones existentes.
 - Copia final xyz-state-20261205T232415Z.tar.gz.age subida a Drive, cifrada
   y verificada. Servicio terminado con status 0 y aviso Telegram entregado.
 - Tras esta copia/reinicio: contenedor sano, dos workflows activos, seis posts
   confirmados y ningún aviso pendiente. Aviso de activación entregado.
+
+AMPLIACIÓN DE TELEGRAM, CATÁLOGO DIARIO Y VIGILANCIA
+- /codex respondió con el Codex real y el contexto del catálogo/horario (tarea 7).
+- Selección diaria Battle Stadium D.O.N: confirmada sent en los tres canales.
+- Repetición del ciclo conserva la misma campaña y no crea anuncios nuevos.
+- Cuatro perfiles configurados de los tres creadores indicados; perfil público
+  verificado, con feed de publicaciones bloqueado/limitado desde el VPS.
+- Búsqueda web nativa de Codex ejecutada realmente para cuentas relacionadas
+  y publicaciones indexadas. No se encontraron posts legibles de naprincetv y
+  pispeo.play en la primera revisión; se notificó, sin inventar contenido nuevo.
+- Análisis/propuestas deduplicados y búsqueda parcial diferenciada de un feed
+  completo; cuotas conservan prioridad de cuentas y avisan una vez por día.
+- Acceso xyzmonitor probado: incluso solicitar «id» devuelve solo XYZ_HEALTHY.
+- Monitor ejecutado desde fuera del VPS: healthy=true y dos alertas explícitas
+  de PRUEBA entregadas a Telegram. Falta el secret de Actions para el servicio
+  continuo: no se afirma que la vigilancia externa ya esté activa.
