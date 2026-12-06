@@ -36,7 +36,7 @@
     },
     {
       "id": "start-editorial",
-      "name": "Catálogo diario y cuentas vigiladas",
+      "name": "Catálogo, SEO y estrategia social",
       "retryOnFail": true,
       "maxTries": 3,
       "waitBetweenTries": 5000,
@@ -83,7 +83,7 @@
         0
       ],
       "parameters": {
-        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Catálogo diario y cuentas vigiladas').first().json.id }}",
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Catálogo, SEO y estrategia social').first().json.id }}",
         "options": {
           "timeout": 15000
         }
@@ -1100,7 +1100,7 @@
       "main": [
         [
           {
-            "node": "Catálogo diario y cuentas vigiladas",
+            "node": "Catálogo, SEO y estrategia social",
             "type": "main",
             "index": 0
           }
@@ -1111,14 +1111,14 @@
       "main": [
         [
           {
-            "node": "Catálogo diario y cuentas vigiladas",
+            "node": "Catálogo, SEO y estrategia social",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Catálogo diario y cuentas vigiladas": {
+    "Catálogo, SEO y estrategia social": {
       "main": [
         [
           {

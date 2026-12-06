@@ -22,7 +22,7 @@ def image(width, height, portrait):
     canvas = Image.new('RGB', (width,height), '#10151D'); d = ImageDraw.Draw(canvas)
     d.rounded_rectangle((width-350,45,width-45,125),radius=18,fill='#C6F36A')
     d.text((width-325,62),'XYZ Games',font=font(39,True),fill='#10151D')
-    d.text((60,180 if portrait else 165),'NOW ON XYZ GAMES',font=font(29,True),fill='#C6F36A')
+    d.text((60,180 if portrait else 165),spec.get('headline','NOW ON XYZ GAMES'),font=font(29,True),fill='#C6F36A')
     f=font(64 if portrait else 47,True)
     lines=wrap(d,spec['title'],f,width-120)
     if len(lines)>4: f=font(45,True); lines=wrap(d,spec['title'],f,width-120)
@@ -44,7 +44,7 @@ def image(width, height, portrait):
             for gy in range(top+140,bottom-40,85):
                 d.line((90,gy,width-90,gy),fill='#24313E',width=2)
         label_font=font(28 if portrait else 20,True)
-        d.text((90,top+35 if portrait else top+12),'BROWSER EDITION',font=label_font,fill='#C6F36A')
+        d.text((90,top+35 if portrait else top+12),spec.get('subtitle','BROWSER EDITION'),font=label_font,fill='#C6F36A')
         size=180 if portrait else 68
         cover_font=font(size,True)
         cover_lines=wrap(d,spec['title'].upper(),cover_font,width-220)

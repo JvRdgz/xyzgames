@@ -59,5 +59,9 @@
   "maxSocialPostsPerAnalysis": 4,
   "maxSocialAnalysesPerDay": 4,
   "socialIndexedSearchEnabled": false,
-  "maxSocialSearchesPerDay": 6
+  "maxSocialSearchesPerDay": 6,
+  "socialSeoEnabled": false,
+  "socialGrowthEnabled": false,
+  "socialMetricsIntervalHours": 24,
+  "socialGrowthReportDays": 7
 }

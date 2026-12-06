@@ -57,7 +57,7 @@ export async function findArtwork(job,cfg,{json=publicJson,request=publicRequest
 export async function createCreative(job,cfg,runner=run) {
   const rights=await findArtwork(job,cfg), dir=resolve(cfg.state,'media',job.id);
   await mkdir(dir,{recursive:true,mode:0o700});
-  const input={title:job.data.research.title,edition:job.data.research.edition,
+  const input={...(job.data.socialSeo?.overlay || {}),title:job.data.research.title,edition:job.data.research.edition,
     image: rights.artwork.path || null,output:dir};
   const spec=resolve(cfg.state,'jobs',job.id,'render.json');
   await writeFile(spec,JSON.stringify(input));
@@ -76,6 +76,7 @@ export async function createCreative(job,cfg,runner=run) {
   return result;
 }
 export function caption(job,cfg,network) {
+  if(job.data.socialSeo?.captions?.[network])return job.data.socialSeo.captions[network];
   const r=job.data.research, kind=['original','unspecified'].includes(r.variant)?'Browser edition':`${r.variant.charAt(0).toUpperCase()+r.variant.slice(1)} for browsers`;
   const tags=[...new Set([r.title.replace(/[^a-zA-Z0-9]/g,''),...cfg.socialHashtags,...job.data.implementation.hashtags])]
     .filter(x=>/^[a-zA-Z][a-zA-Z0-9]{1,34}$/.test(x)).slice(0,network==='twitter'?3:5).map(x=>'#'+x).join(' ');

@@ -9,7 +9,7 @@ const link=(from,to,index=0)=>{
 const manual='Ejecutar ciclo',schedule='Cada 30 minutos';
 nodes.push({id:'manual',name:manual,type:'n8n-nodes-base.manualTrigger',typeVersion:1,position:[0,0],parameters:{}});
 nodes.push({id:'schedule',name:schedule,type:'n8n-nodes-base.scheduleTrigger',typeVersion:1.2,position:[0,180],parameters:{rule:{interval:[{field:'minutes',minutesInterval:30}]}}});
-const labels={editorial:'Catálogo diario y cuentas vigiladas',discover:'Buscar juegos',research:'Investigar con Codex',verify:'Comprobar página del juego',implement:'Preparar datos con Claude',validate:'Validar catálogo y web',deploy:'Desplegar en GitHub Pages',production:'Verificar producción',creative:'Crear portada y vídeo',publish:'Publicar con Buffer',monitor:'Confirmar publicaciones',notify:'Enviar avisos Telegram'};
+const labels={editorial:'Catálogo, SEO y estrategia social',discover:'Buscar juegos',research:'Investigar con Codex',verify:'Comprobar página del juego',implement:'Preparar datos con Claude',validate:'Validar catálogo y web',deploy:'Desplegar en GitHub Pages',production:'Verificar producción',creative:'Crear portada y vídeo',publish:'Publicar con Buffer',monitor:'Confirmar publicaciones',notify:'Enviar avisos Telegram'};
 let previous=null;
 for (const [index,stage] of STAGES.entries()) {
   const x=300+index*850, name=labels[stage], wait=`Esperar ${stage}`, poll=`Consultar ${stage}`, running=`Sigue ${stage}`;

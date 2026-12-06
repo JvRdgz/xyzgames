@@ -2,6 +2,7 @@ import {readJson,Deferred,canonical} from './config.mjs';
 import {resolve} from 'node:path';
 import {catalogEntries} from './repository.mjs';
 import {prepareCatalogAnnouncement,advanceAnnouncement} from './catalog-announcement.mjs';
+import {SocialGrowth} from './social-growth.mjs';
 import {SocialWatch} from './social-watch.mjs';
 
 export function localDay(now=new Date(),timeZone='Europe/Madrid') {
@@ -39,7 +40,7 @@ export async function dailyCatalog(p,{now=new Date(),force=false}={}) {
 }
 export async function editorialCycle(p,options={}) {
   const result={};
-  for(const [name,fn] of [['daily',()=>dailyCatalog(p,options)],['watch',()=>new SocialWatch(p).cycle()]]) {
+  for(const [name,fn] of [['daily',()=>dailyCatalog(p,options)],['growth',()=>new SocialGrowth(p).cycle()],['watch',()=>new SocialWatch(p).cycle()]]) {
     try{result[name]=await fn();}catch(e){const code=e.code || 'editorial_failed';result[name]={code};const k=`editorial-error:${name}`,prior=p.store.get(k);if(!prior || prior.code!==code || Date.now()-prior.at>86_400_000){p.event(null,'editorial_attention',`${name}: ${code}. El flujo de juegos nuevos continúa.`);p.store.set(k,{code,at:Date.now()});}}
   }
   return result;

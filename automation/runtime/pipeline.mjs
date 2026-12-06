@@ -8,6 +8,7 @@ import { assertPublicUrl, publicJson, publicRequest, pageText } from './lib/net.
 import { createCreative, caption } from './lib/media.mjs';
 import { BufferClient, postInput } from './lib/buffer.mjs';
 import { run, cleanEnv } from './lib/process.mjs';
+import { socialSeo } from './lib/social-seo.mjs';
 import { editorialCycle } from './lib/editorial.mjs';
 import { checkLaunchPage } from './lib/page-availability.mjs';
 
@@ -182,7 +183,12 @@ export class Pipeline {
   async validate(job) { return this.repository.validate(job); }
   async deploy(job) { return this.repository.deploy(job); }
   async production(job) { return this.repository.production(job); }
-  async creative(job) { return this.media(job,this.cfg); }
+  async creative(job) {
+    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=this.store.update(job.id,job.state,{socialSeo:socialSeo(job,this.cfg)});
+    const creative=await this.media(job,this.cfg);
+    if(this.cfg.socialSeoEnabled && job.data.socialSeo && !this.store.posts(job.id).length)this.store.update(job.id,job.state,{socialSeo:socialSeo({...job,data:{...job.data,creative}},this.cfg)});
+    return creative;
+  }
   async checkChannels() {
     if (!this.cfg.bufferOrganizationId || !this.cfg.env.BUFFER_API_KEY) throw new Deferred('buffer_not_configured');
     const channels=await this.buffer.channels();
@@ -209,6 +215,7 @@ export class Pipeline {
       this.event(job,'verification_refreshed',`${job.data.research.title}: comprobación renovada antes del anuncio.`);
     }
     const configured=await this.checkChannels();
+    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=this.store.update(job.id,job.state,{socialSeo:socialSeo(job,this.cfg)});
     const daily=job.data.socialCampaign?.kind==='daily';
     const day=daily?job.data.socialCampaign.day:new Date().toISOString().slice(0,10), key=`publications:${daily?'daily:':''}${day}`, admitted=this.store.get(key,[]);
     if (!admitted.includes(job.id)) {
@@ -241,7 +248,7 @@ export class Pipeline {
         }
         data={channelId,text,assetId,startedAt:Date.now(),attempts:(existing?.data.attempts || 0)+1,retryAt:Date.now()+this.cfg.retryMinutes*60_000};
         this.store.savePost(job.id,network,'creating',data);
-        const created=await this.buffer.create(postInput(network,channelId,text,assetId,job.data.research.title));
+        const created=await this.buffer.create(postInput(network,channelId,text,assetId,job.data.research.title,job.data.socialSeo?.altText));
         this.store.savePost(job.id,network,'submitted',{...data,postId:created.id,retryAt:0});
         this.event(job,'post_submitted',`${job.data.research.title}: ${network} aceptado por Buffer (ID ${created.id}); pendiente de confirmación.`);
       } catch(e) {

@@ -15,6 +15,9 @@ export class BufferClient {
     if (result.errors?.length || !result.data) throw new Deferred('buffer_graphql_error');
     return result.data;
   }
+  async aggregateMetrics(channelIds,startDateTime,endDateTime) {
+    return (await this.query('query($input:AggregatedPostMetricsInput!){aggregatedPostMetrics(input:$input){metrics{name value type unit} metricsUpdatedAt}}',{input:{organizationId:this.cfg.bufferOrganizationId,channelIds,startDateTime,endDateTime}})).aggregatedPostMetrics;
+  }
   async accounts() { return (await this.query('query { account { organizations { id } } }')).account.organizations; }
   async channels() {
     return (await this.query('query($input:ChannelsInput!){ channels(input:$input){ id service name externalLink isDisconnected isLocked isQueuePaused linkShortening{isEnabled} } }', {input:{organizationId:this.cfg.bufferOrganizationId}})).channels;
@@ -58,10 +61,10 @@ export class BufferClient {
     throw new Deferred('buffer_reconciliation_incomplete');
   }
 }
-export function postInput(network, channelId, text, assetId, title) {
+export function postInput(network, channelId, text, assetId, title, altText = '') {
   if (!NETWORKS.includes(network)) throw new Deferred('unsupported_network');
   const input = { channelId, text, needsApproval:false, schedulingType:'automatic', mode:'shareNow', aiAssisted:true,
-    assets: network === 'twitter' ? [{image:{id:assetId}}] : [{video:{id:assetId}}] };
+    assets: network === 'twitter' ? [{image:{id:assetId,...(altText?{metadata:{altText}}:{})}}] : [{video:{id:assetId}}] };
   if (network === 'instagram') input.metadata={instagram:{type:'reel',shouldShareToFeed:true}};
   return input;
 }

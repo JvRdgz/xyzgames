@@ -31,10 +31,10 @@ export async function prepareCatalogAnnouncement(pipeline,query,{campaign=null}=
   let job=store.insert({title:game.title,sourceUrl,manualCatalog:true,...(campaign?{socialCampaign:campaign}:{})});
   if(job.data.research && job.data.manualCatalog)return job;
   const sha=(await repository.git(['rev-parse','HEAD'],root)).trim();
-  const research={title:game.title,launchUrl:d.url,sourceUrl:d.source || d.url,historicPlatforms:game.platforms || [],
+  const research={title:game.title,launchUrl:d.url,sourceUrl:d.source || d.url,historicPlatforms:game.platforms || (game.platform?[game.platform]:[]),
     variant:d.variant || 'unspecified',edition:d.edition || 'Browser edition',requiresAccount:false,requiresOwnFiles:false,
     actions:[{kind:'wait',selector:'',value:'10000'}]};
-  const data={manualCatalog:true,research,implementation:{title:game.title,edition:research.edition,hashtags:[entry.slug.replace(/-/g,'')]},
+  const data={manualCatalog:true,research,implementation:{title:game.title,edition:research.edition,genre:entry.genre,hashtags:[entry.slug.replace(/-/g,'')]},
     validated:{sha,id:entry.id,slug:entry.slug,landingUrl},deployed:{sha}};
   job=store.update(job.id,'manual_preparing',data);
   const production=await repository.production(job);
