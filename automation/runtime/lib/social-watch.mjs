@@ -37,6 +37,8 @@ export function extractSocialPosts(html,target) {
   }
   return [...found.values()].slice(0,20);
 }
+const searchSchema={type:'object',additionalProperties:false,properties:{summary:str,posts:{type:'array',maxItems:4,items:{type:'object',additionalProperties:false,properties:{url:str,text:str,author:str,publishedAt:str},required:['url','text','author','publishedAt']}}},required:['summary','posts']};
+const discoverySchema={type:'object',additionalProperties:false,properties:{accounts:{type:'array',maxItems:2,items:{type:'object',additionalProperties:false,properties:{url:str,evidenceUrl:str,reasonSpanish:str},required:['url','evidenceUrl','reasonSpanish']}}},required:['accounts']};
 export class SocialWatch {
   constructor(p){this.p=p;this.store=p.store;this.cfg=p.cfg;
     this.store.db.exec(`CREATE TABLE IF NOT EXISTS social_sources(url TEXT PRIMARY KEY,network TEXT,handle TEXT,enabled INTEGER NOT NULL DEFAULT 1,last_at INTEGER NOT NULL DEFAULT 0,error TEXT);
@@ -44,6 +46,25 @@ export class SocialWatch {
   }
   list(){return this.store.db.prepare('SELECT url,network,handle,enabled,last_at,error FROM social_sources ORDER BY url').all();}
   watch(url,enabled=true){const t=socialTarget(url);if(!t.profile)throw new Rejected('profile_url_required');if(this.list().filter(x=>x.enabled).length>=20 && !this.list().some(x=>x.url===t.url))throw new Rejected('watchlist_limit_20');this.store.db.prepare('INSERT INTO social_sources(url,network,handle,enabled) VALUES(?,?,?,?) ON CONFLICT(url) DO UPDATE SET enabled=excluded.enabled').run(t.url,t.network,t.handle,enabled?1:0);return t;}
+  searchBudget(){const key=`social-searches:${new Date().toISOString().slice(0,10)}`;if(this.store.get(key,0)>=4)throw new Deferred('daily_social_search_budget');this.store.set(key,this.store.get(key,0)+1);}
+  async indexedPosts(target) {
+    this.searchBudget();
+    const id=createHash('sha256').update('search:'+target.url+new Date().toISOString().slice(0,10)).digest('hex').slice(0,20);
+    const result=await this.p.agents.ask('codex',id,'indexed-posts',`Search the public web for recent actual Instagram/TikTok posts by this exact account or this exact post: ${target.url}. Use hosted web search. Return at most four source post URLs, the source caption or accurate snippet, exact author username and publishedAt only when explicitly available (otherwise empty string). Profile metadata, generic summaries, mentions by other accounts, unrelated users and guessed post IDs are NOT posts. If no actual indexed posts are found, return posts=[] and explain limitations. Never claim access to the full feed or that an undated post is new.`,searchSchema,[],{webSearch:true});
+    const posts=[];
+    for(const x of result.posts){try{const t=socialTarget(x.url);if(t.profile || t.network!==target.network || (target.handle && x.author.toLowerCase().replace(/^@/,'')!==target.handle.toLowerCase()) || (!target.profile && t.url!==target.url))continue;const date=Date.parse(x.publishedAt);posts.push({url:t.url,text:x.text.slice(0,4000),publishedAt:Number.isFinite(date)?new Date(date).toISOString():null,provenance:'public_search_index_partial'});}catch{}}
+    return posts;
+  }
+  async discoverRelated() {
+    if(!this.cfg.socialWatchEnabled)return {enabled:false};const day=new Date().toISOString().slice(0,10),key='social-account-discovery-day';if(this.store.get(key)===day)return {alreadyChecked:true};
+    this.searchBudget();
+    const known=this.list().map(x=>x.url);
+    const result=await this.p.agents.ask('codex','social-discovery-'+day,'related-accounts',`Use public web search to find up to TWO additional real Instagram or TikTok creator accounts that specifically post about browser-playable videogames or hosted web ports of recognizable console/PC titles. Seeds are naprincetv, pispeo.play and puchigeek. Pure native downloads, ROM packs, Android apps and general gaming without browser evidence are not enough. Each account needs its canonical profile URL plus a public source post/article URL demonstrating this exact topic. Never invent handles or evidence. Return accounts=[] if not verifiable. Do not copy any content or claim access to following lists. Already configured: ${JSON.stringify(known)}`,discoverySchema,[],{webSearch:true});
+    const added=[];
+    for(const x of result.accounts)try{const t=socialTarget(x.url);if(!t.profile || known.includes(t.url))continue;await this.p.assertPublicUrl(x.evidenceUrl);const profile=await this.p.publicRequest(t.url);if(profile.status!==200)continue;this.watch(t.url);added.push({...x,url:t.url});}catch{}
+    this.store.set(key,day);if(added.length)this.p.event(null,'social_accounts_discovered',added.map(x=>`${x.url}: ${x.reasonSpanish}\nFuente: ${x.evidenceUrl}`).join('\n'));
+    return {added:added.length};
+  }
   async read(url) {
     const target=socialTarget(url);const r=await this.p.publicRequest(target.url,{maxBytes:3_000_000});
     if(r.status!==200)throw new Deferred(`social_http_${r.status}`);
@@ -52,6 +73,7 @@ export class SocialWatch {
       const r=await this.p.publicRequest(`https://www.tiktok.com/oembed?url=${encodeURIComponent(target.url)}`);
       if(r.status===200)try{const b=JSON.parse(r.body);if(b.title && b.author_name)posts=[{url:target.url,text:text(b.title),publishedAt:null}];}catch{}
     }
+    if(!posts.length && this.cfg.socialIndexedSearchEnabled)posts=await this.indexedPosts(target);
     if(!posts.length)throw new Deferred('social_posts_unavailable_login_or_platform_limit');
     return {target,posts};
   }
@@ -71,11 +93,11 @@ export class SocialWatch {
   }
   ideas(){return this.store.db.prepare('SELECT url,data,analysis FROM social_items WHERE analysis IS NOT NULL ORDER BY created_at DESC LIMIT 5').all().map(r=>{const ideas=JSON.parse(r.analysis).filter(x=>x.relevant);return ideas.map(x=>`${x.gameTitle}: ${x.reasonSpanish}\n${r.url}\nBorrador: ${x.draftEnglish}`).join('\n');}).filter(Boolean).join('\n\n') || 'No hay propuestas guardadas todavía.';}
   async cycle() {
-    if(!this.cfg.socialWatchEnabled)return {enabled:false};let checked=0;
+    if(!this.cfg.socialWatchEnabled)return {enabled:false};let checked=0;let discovery;try{discovery=await this.discoverRelated();}catch(e){discovery={code:e.code || 'account_discovery_failed'};}
     for(const source of this.list().filter(x=>x.enabled && Date.now()-x.last_at>this.cfg.socialWatchIntervalHours*3_600_000).sort((a,b)=>a.last_at-b.last_at).slice(0,this.cfg.maxSocialSourcesPerCycle || 2)) {
       try{const r=await this.analyze(source.url,{onlyNew:true});this.store.db.prepare('UPDATE social_sources SET last_at=?,error=NULL WHERE url=?').run(Date.now(),source.url);if(r.count)this.p.event(null,'social_analysis',r.text);}
       catch(e){const code=e.code || 'social_analysis_failed';this.store.db.prepare('UPDATE social_sources SET last_at=?,error=? WHERE url=?').run(Date.now(),code,source.url);const key=`social-alert:${source.url}`,last=this.store.get(key,0);if(Date.now()-last>86_400_000){this.p.event(null,'social_source_attention',`${source.url}: ${code}. No se ha podido leer el contenido; no se interpreta como ausencia de novedades. Puedes enviar el enlace de una publicación con /analizar.`);this.store.set(key,Date.now());}}
       checked++;
-    }return {checked,configured:this.list().filter(x=>x.enabled).length};
+    }return {checked,discovery,configured:this.list().filter(x=>x.enabled).length};
   }
 }

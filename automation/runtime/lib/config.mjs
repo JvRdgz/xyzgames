@@ -21,7 +21,7 @@ export function config(env = process.env) {
     if (!Number.isInteger(settings[k]) || settings[k] < lo || settings[k] > hi) throw new Error(`invalid_setting_${k}`);
   }
   for(const [k,lo,hi] of [['dailyCatalogHour',0,23],['socialWatchIntervalHours',1,72],['maxSocialSourcesPerCycle',1,10],['maxSocialPostsPerAnalysis',1,4],['maxSocialAnalysesPerDay',1,12]])if(!Number.isInteger(settings[k]) || settings[k]<lo || settings[k]>hi)throw new Error(`invalid_setting_${k}`);
-  for(const key of ['dailyCatalogEnabled','socialWatchEnabled'])if(typeof settings[key]!=='boolean')throw new Error(`invalid_setting_${key}`);
+  for(const key of ['dailyCatalogEnabled','socialWatchEnabled','socialIndexedSearchEnabled'])if(typeof settings[key]!=='boolean')throw new Error(`invalid_setting_${key}`);
   new Intl.DateTimeFormat('en',{timeZone:settings.editorialTimezone}).format();
   return { ...settings, state, configDir: dir, env, deployEnabled: env.XYZ_DEPLOY_ENABLED === 'true', publishEnabled: env.XYZ_PUBLISH_ENABLED === 'true',
     telegramEnabled: env.XYZ_TELEGRAM_ENABLED === 'true', telegramPublishEnabled: env.XYZ_TELEGRAM_PUBLISH_ENABLED === 'true' };

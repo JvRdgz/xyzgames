@@ -57,5 +57,6 @@
   "socialWatchIntervalHours": 6,
   "maxSocialSourcesPerCycle": 2,
   "maxSocialPostsPerAnalysis": 4,
-  "maxSocialAnalysesPerDay": 4
+  "maxSocialAnalysesPerDay": 4,
+  "socialIndexedSearchEnabled": false
 }
