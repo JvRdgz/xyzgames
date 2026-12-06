@@ -76,6 +76,44 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Globulation 2",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/Globulation2/glob2#-get-the-game",
+      "editorialRank": 84,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-05",
+      "destinations": [
+        {
+          "url": "https://app.glob2.online/play/",
+          "source": "https://github.com/Globulation2/glob2",
+          "edition": "Early-access browser edition (WebAssembly client)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
+    },
+    {
+      "title": "CS2GO",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://en.wikipedia.org/wiki/Counter-Strike_2",
+      "editorialRank": 85,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-06",
+      "destinations": [
+        {
+          "url": "https://cs2go.3kh0.net",
+          "source": "https://github.com/3kh0/cs2go",
+          "edition": "Unofficial early beta browser port of Counter-Strike 2 with Dust II and Mirage, plus early previews of Vertigo, Nuke, Inferno, and Cache",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

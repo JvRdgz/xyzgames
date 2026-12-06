@@ -707,6 +707,29 @@
         "Silent Space Marine",
         "Doom (Cloudflare Wasm Demo)"
       ]
+    },
+    "Globulation 2": {
+      "id": "g085",
+      "slug": "globulation-2",
+      "genre": "action",
+      "aliases": [
+        "Glob2",
+        "Globulation2",
+        "Globulation 2 Online",
+        "Glob2 Online"
+      ]
+    },
+    "CS2GO": {
+      "id": "g086",
+      "slug": "cs2go",
+      "genre": "shooter",
+      "aliases": [
+        "CS2 GO",
+        "CS2GO Browser",
+        "Counter-Strike 2 Browser Port",
+        "CS2 Web",
+        "CS2GO Early Beta"
+      ]
     }
   }
 }
