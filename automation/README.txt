@@ -5,9 +5,9 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:b0537c5c6275040c618ae71228a8b428ce8fb53a
+  ghcr.io/jvrdgz/xyzgames-automation:a51e1ce334ffc6c12e8b8686ed0547fe2d4447cc
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/47666518200
+  https://github.com/JvRdgz/xyzgames/actions/runs/47671303724
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -224,8 +224,8 @@ borra los archivos xyz-state-*.tar.gz de más de 14 días. Registra el resultado
 en la salida Telegram persistente. El directorio y las copias son privados.
 Se ha probado una copia completa y se ha trasladado una copia inicial al Mac.
 El respaldo externo cifrado de Google Drive está configurado y probado.
-El monitor externo está preparado y probado desde el Mac; falta guardar el
-secret de Actions y confirmar su primera ejecución desde GitHub.
+El monitor externo tiene su secret guardado y una ejecución real de GitHub
+correcta, con health check y dos avisos de prueba aceptados por Telegram.
 
 ACCESO ADMINISTRATIVO
 El administrador del VPS es xyzadmin, con acceso por clave y sudo. El acceso
@@ -347,8 +347,8 @@ Se buscan hasta dos cuentas afines adicionales cada día, con fuente temática.
 No se importa la lista de seguidos desde Buffer ni se leen cuentas privadas.
 
 El monitor vive en .github/workflows/external-monitor.yml de main. Un runner
-estándar gratuito del repositorio público comprueba cada cinco minutos (en el
-minuto 3, 8, 13, etc.) el VPS, healthcheck del contenedor y workflow activo.
+estándar gratuito del repositorio público tiene programada una comprobación
+cada cinco minutos (*/5) del VPS, healthcheck del contenedor y workflow activo.
 Una clave SSH independiente solo puede ejecutar un comando fijo de salud;
 no permite administrar ni abrir túneles. La clave y el token Telegram se guardan
 únicamente en el secret de Actions XYZ_EXTERNAL_MONITOR_CONFIG. Su copia
@@ -363,3 +363,56 @@ Gratuidad: https://docs.github.com/en/billing/concepts/product-billing/github-ac
 Perfiles iniciales comprobados y añadidos: Instagram naprincetv, pispeo.play y
 puchigeek; TikTok puchigeek. Los otros dos handles aún no se han confirmado en
 TikTok: no se confunden perfiles no verificados con fuentes accesibles.
+
+AGENTE SOCIAL Y SEO — 2026-12-06
+El perfil del VPS activa socialSeoEnabled y socialGrowthEnabled. Cada campaña
+nueva congela sus textos antes de publicarse; el SEO incluye título canónico,
+«browser games», género y plataformas documentadas, hashtags pertinentes,
+texto visible en la imagen y alt text descriptivo de la imagen de X.
+Los créditos se incorporan después de resolver el material gráfico. Las demos
+se identifican y las selecciones diarias llevan fecha; los posts ya iniciados
+conservan sus textos para no alterar su conciliación/deduplicación.
+
+La estrategia usa el Codex de suscripción y config/social-growth-agent.md.
+Recoge métricas de Buffer por canal cada 24 horas y emite revisión semanal por
+Telegram. Distingue ausencia de datos de un cero y conserva sus fechas. Las
+confirmaciones locales se filtran al mismo período consultado, sin equiparar
+fecha de confirmación con fecha nativa de publicación. Puede seleccionar un
+experimento limitado de primera línea («title-first»/«play-first») que solo se
+aplica a campañas futuras; no cambia hechos, límites, horarios, licencias ni
+anuncios ya preparados. No promete alcance ni atribuye causalidad a muestras
+pequeñas. No usa APIs de modelos de pago ni compras/promociones.
+
+Telegram: /crecimiento consulta el informe guardado, /estrategia solicita una
+revisión, /seo título muestra textos sin publicar, /respuesta texto prepara un
+borrador útil de respuesta a un comentario real. Las interacciones externas
+continuas no están habilitadas; la API conectada no ofrece el inbox de comentarios.
+No se automatizan señales de interacción para intentar manipular el alcance.
+
+Instagram: cambio de Empresa a Creador confirmado en la web. Las sugerencias
+de cuentas en perfiles ya estaban ON y se comprobaron tras el cambio. Este
+ajuste controla sugerencias de perfiles; no garantiza distribución de los Reels.
+Bio en inglés con browser games/retro gaming guardada y comprobada tras recargar.
+TikTok: bio optimizada guardada (75/80 caracteres), perfil público comprobado;
+la web no mostró un selector equivalente a «Creador» de Instagram. Su tipo
+exacto no se da por verificado. X: bio y web guardadas; perfil profesional Creador confirmado después de
+la aceptación expresa de su política por el propietario, con gasto 0 €.
+
+Monitor comprobado desde GitHub: https://github.com/JvRdgz/xyzgames/actions/runs/47668202698
+Resultado healthy=true, consecutiveFailures=0, testAlerts=true. El workflow
+está active y el cron configurado; todavía no se ha observado una ejecución
+por evento schedule durante esta comprobación. GitHub puede retrasar ese evento.
+Fuentes: https://help.x.com/en/rules-and-policies/x-automation
+https://newsroom.tiktok.com/how-tiktok-counters-deceptive-behaviour
+https://support.buffer.com/en-us/articles/why-arent-my-instagram-posts-sending-automatically-3RJ5BbkzZv
+
+Verificación final del agente: informe real con estrategia title-first guardado
+y entregado. /seo Doom ejecutado como tarea 8 por el bot, con aviso entregado;
+no crea posts. Se mantienen los 15 posts confirmados. Tras cambiar Instagram
+a Creador fue necesario refrescar Buffer; reconexión completada y preflight
+de los tres canales correcto.
+
+Copia final de esta revisión: xyz-state-20261206T162605Z.tar.gz.age, cifrada,
+subida y verificada en Drive. El primer servicio falló por cuota temporal de
+Drive y entregó su alerta. Tras la pausa, un nuevo servicio terminó con status 0
+y aviso de éxito entregado. Se conserva la copia anterior verificada.
