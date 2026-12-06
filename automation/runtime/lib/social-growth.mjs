@@ -26,13 +26,13 @@ export class SocialGrowth {
     return {report,metrics,communityMode:'reviewed_drafts_only',automaticExternalInteractions:false};
   }
   text(){const x=this.latest();if(!x.report)return 'Agente social preparado. El primer informe se generará en el próximo ciclo; /seo título muestra la vista previa. La API conectada no ofrece el feed/inbox de comentarios: las respuestas se preparan como borradores con /respuesta texto.';return x.report.text;}
-  confirmations(start) {return this.store.db.prepare("SELECT network,count(*) count FROM posts WHERE state='sent' AND updated_at>=? GROUP BY network").all(Date.parse(start));}
+  confirmations(start,end=new Date().toISOString()) {return this.store.db.prepare("SELECT network,count(*) count FROM posts WHERE state='sent' AND updated_at>=? AND updated_at<=? GROUP BY network").all(Date.parse(start),Date.parse(end));}
   async cycle({force=false}={}) {
     if(!this.cfg.socialGrowthEnabled)return {enabled:false};
     const metrics=await this.metrics({force});const last=this.store.get('growth-last-report',0);
     if(!force && Date.now()-last<(this.cfg.socialGrowthReportDays || 7)*86400000)return {metricsCollected:true,reportDeferred:true};
     const policy=readFileSync(new URL('../../config/social-growth-agent.md',import.meta.url),'utf8');
-    const posts=this.confirmations(metrics.start);
+    const posts=this.confirmations(metrics.start,metrics.end);
     const watched=this.store.db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='social_sources'").get()?this.store.db.prepare('SELECT url,last_at,error FROM social_sources WHERE enabled=1').all():[];
     const result=await this.p.agents.ask('codex','social-growth-'+new Date().toISOString().slice(0,10),'growth-review',`${policy}\nWrite a short evidence-based review using only these provider metrics and operational facts. The account is new; report uncertainty explicitly. SEO rules already apply to captions, title overlays and supported image alt text. There is no automated engagement or inbox access; do not recommend activating reaction bots. No claim that a missing metric is zero, no follower counts, inferred video watch time or invented optimal posting hours. Local confirmation counts describe confirmations registered within the same window, not necessarily native publication dates. Separate recommendations from measured facts. Choose copyStyle=keep unless proposing one safe first-line experiment (title-first or play-first); it is an experiment, not evidence of a winning style. This bounded choice will apply only to future unposted campaigns, preserving game facts, demos, credits, daily dates and quotas.\nEVIDENCE: ${JSON.stringify({metrics,confirmationsRegisteredInWindow:posts,watchedAccounts:watched,posting:{dailyCatalog:this.cfg.dailyCatalogEnabled,newGameLimit:this.cfg.maxPublicationsPerDay},profile:this.store.get('social-profile-audit',{})})}`,schema);
     const lines=Object.entries(metrics.channels).map(([n,x])=>`${n}: ${x.status==='available'?x.metrics.map(m=>`${m.name} ${m.value}${m.unit==='percentage'?'%':''}`).join(' · '):'métricas no disponibles'}${x.updatedAt?' (actualizado '+x.updatedAt+')':''}`);
