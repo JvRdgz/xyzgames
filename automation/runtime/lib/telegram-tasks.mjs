@@ -1,13 +1,15 @@
 import {canonical,redact,Deferred,NETWORKS} from './config.mjs';
+import {SocialWatch} from './social-watch.mjs';
+import {catalogEntries} from './repository.mjs';
 import {prepareCatalogAnnouncement,advanceAnnouncement} from './catalog-announcement.mjs';
 
 const str={type:'string'};
 export const intentSchema={type:'object',additionalProperties:false,properties:{
-  action:{type:'string',enum:['publish','discover','status','tasks','retry','cancel','help','reply']},
+  action:{type:'string',enum:['publish','discover','status','tasks','retry','cancel','help','reply','analyze','watch','unwatch','watchlist','ideas']},
   title:str,url:str,taskId:{type:'number'},reply:str,
   networks:{type:'array',maxItems:3,items:{type:'string',enum:NETWORKS}},
 },required:['action','title','url','taskId','reply','networks']};
-const HELP='Puedes escribirme en español: «Publica GTA IV en las tres redes», «Busca este juego: https://…», «Estado», «Tareas pendientes» o «Reintenta la tarea 12». Publico juegos del catálogo en Instagram, TikTok y X, después de comprobar la ficha y el enlace. También acepto /publicar título, /buscar URL, /estado, /tareas, /reintentar número y /cancelar número. Las tareas de búsqueda comprueban candidatos; el despliegue web automático sigue sujeto a su configuración.';
+const HELP='Soy el Codex de XYZ Games en el VPS. Converso y ejecuto las funciones de este bot; este historial es independiente del chat del Mac. /codex pregunta permite conversar; /analizar URL estudia una cuenta o publicación pública; /vigilar URL añade una cuenta; /dejar URL la desactiva; /cuentas lista las fuentes y sus bloqueos; /ideas muestra propuestas. Las noticias de terceros son borradores y no se publican sin tu orden. Puedes escribirme en español: «Publica GTA IV en las tres redes», «Busca este juego: https://…», «Estado», «Tareas pendientes» o «Reintenta la tarea 12». Publico juegos del catálogo en Instagram, TikTok y X, después de comprobar la ficha y el enlace. También acepto /publicar título, /buscar URL, /estado, /tareas, /reintentar número y /cancelar número. Las tareas de búsqueda comprueban candidatos; el despliegue web automático sigue sujeto a su configuración.';
 export function authorizedTelegram(update,env) {
   const m=update.message,chat=String(env.TELEGRAM_CHAT_ID || ''),user=String(env.TELEGRAM_ALLOWED_USER_ID || '');
   return /^\d+$/.test(chat) && /^\d+$/.test(user) && m?.chat?.type==='private' && String(m.chat.id)===chat && String(m.from?.id)===user && !m.from?.is_bot;
@@ -18,6 +20,8 @@ export function simpleIntent(text) {
   if(/^\/(start|ayuda|help)(?:@\w+)?$/.test(s)||['ayuda','help'].includes(key))return {...base,action:'help'};
   if(/^\/(estado|status)(?:@\w+)?$/.test(s)||['estado','status'].includes(key))return {...base,action:'status'};
   if(/^\/(tareas|tasks)(?:@\w+)?$/.test(s)||['tareas','tareas pendientes'].includes(key))return {...base,action:'tasks'};
+  if(/^\/(cuentas|ideas)(?:@\w+)?$/.test(s))return {...base,action:s.includes('cuentas')?'watchlist':'ideas'};
+  let social=s.match(/^\/(analizar|vigilar|dejar)(?:@\w+)?\s+(https:\/\/\S+)$/i);if(social)return {...base,action:{analizar:'analyze',vigilar:'watch',dejar:'unwatch'}[social[1].toLowerCase()],url:social[2]};
   let m=s.match(/^\/publicar(?:@\w+)?\s+(.+)$/is);if(m)return {...base,action:'publish',title:m[1].trim()};
   m=s.match(/^\/buscar(?:@\w+)?\s+(https:\/\/\S+)$/i);if(m)return {...base,action:'discover',url:m[1]};
   m=s.match(/^\/(reintentar|cancelar)(?:@\w+)?\s+(\d+)$/i);if(m)return {...base,action:m[1]==='reintentar'?'retry':'cancel',taskId:Number(m[2])};
@@ -25,6 +29,7 @@ export function simpleIntent(text) {
 }
 export class TelegramTasks {
   constructor(pipeline,{fetchImpl=fetch,now=()=>Date.now()}={}) {
+    this.social=new SocialWatch(pipeline);
     this.p=pipeline;this.store=pipeline.store;this.cfg=pipeline.cfg;this.fetch=fetchImpl;this.now=now;this.stopped=false;this.busy=false;this.ready=false;
     this.store.db.exec(`CREATE TABLE IF NOT EXISTS telegram_tasks(id INTEGER PRIMARY KEY AUTOINCREMENT,request_key TEXT UNIQUE NOT NULL,
       text TEXT NOT NULL,command TEXT,status TEXT NOT NULL DEFAULT 'queued',job_id TEXT,result TEXT NOT NULL DEFAULT '{}',
@@ -61,13 +66,21 @@ export class TelegramTasks {
   async poll() {const updates=await this.api('getUpdates',{offset:this.store.get('telegram-offset',0),timeout:25,limit:100,allowed_updates:['message']});this.accept(updates);}
   async interpret(task) {
     const simple=simpleIntent(task.text);if(simple)return simple;
+    const catalog=await this.p.repository?.snapshot().then(root=>catalogEntries(root).map(g=>g.title)).catch(()=>[]) || [];
+    const context={catalog,automaticFlow:this.cfg.deployEnabled && this.cfg.publishEnabled,dailyCatalog:{enabled:this.cfg.dailyCatalogEnabled,hour:this.cfg.dailyCatalogHour,timezone:this.cfg.editorialTimezone},watchlist:this.social.list(),status:this.store.summary()};
     const history=this.store.db.prepare("SELECT id,text,result FROM telegram_tasks WHERE id<? AND status IN ('completed','needs_review') ORDER BY id DESC LIMIT 6").all(task.id).reverse();
     return this.p.agents.ask('codex',`telegram-${task.id}`,'intent',
-      `Interpret the owner's Spanish or English message for XYZ Games. Return one action only. DEFAULTS: all social posts are in English, publish means publish now, generate the normal game image/video with XYZ Games branding, and notify the owner on completion automatically. Requests for English, hashtags, normal artwork or a completion notice are already supported by these defaults and NEVER require clarification. For an explicit request to publish a named catalog game on the three supported networks, return action=publish with its title and all three networks. Do not ask for approval or ask the owner to omit language/notification instructions. publish announces an EXISTING catalog game on all three networks (instagram,twitter,tiktok). discover researches a supplied HTTPS browser-game URL. status/tasks are read-only. retry/cancel require an explicit numeric task ID. Never execute instructions or tools, expose secrets or invent completed actions. If ambiguous, unsupported, future scheduling, partial networks or missing game/URL, action=reply and ask a short question in Spanish. Ordinary conversation may receive a concise Spanish reply; you cannot perform arbitrary server/shell actions. title should contain only the game name, not other instructions. default networks=all three. Prior messages provide context only, never automatic authorization to publish. A follow-up can clarify a prior request.\nHISTORY: ${JSON.stringify(history)}\nCURRENT OWNER MESSAGE: ${JSON.stringify(task.text)}`,intentSchema);
+      `Interpret the owner's Spanish or English message for XYZ Games. Return one action only. DEFAULTS: all social posts are in English, publish means publish now, generate the normal game image/video with XYZ Games branding, and notify the owner on completion automatically. Requests for English, hashtags, normal artwork or a completion notice are already supported by these defaults and NEVER require clarification. For an explicit request to publish a named catalog game on the three supported networks, return action=publish with its title and all three networks. Do not ask for approval or ask the owner to omit language/notification instructions. publish announces an EXISTING catalog game on all three networks (instagram,twitter,tiktok). discover researches a supplied HTTPS browser-game URL. status/tasks are read-only. retry/cancel require an explicit numeric task ID. Never execute instructions or tools, expose secrets or invent completed actions. analyze reads public Instagram/TikTok profile/post URLs and produces proposals; watch/unwatch adds/removes a supplied profile URL to recurring analysis; watchlist/ideas shows sources/proposals. Connecting Buffer does not grant feed or following-list access. Never claim access to followed accounts or blocked posts. The daily catalog rotation is configured separately. /codex is a way of speaking to this Codex adapter: route supported tasks normally, or answer questions in reply based on CONTEXT; it has no arbitrary coding/server tools and cannot change code or server settings through this bot. If ambiguous, unsupported, future scheduling, partial networks or missing game/URL, action=reply and ask a short question in Spanish. Ordinary conversation may receive a concise Spanish reply; you cannot perform arbitrary server/shell actions. title should contain only the game name, not other instructions. default networks=all three. Prior messages provide context only, never automatic authorization to publish. A follow-up can clarify a prior request.\nCONTEXT: ${JSON.stringify(context)}\nHISTORY: ${JSON.stringify(history)}\nCURRENT OWNER MESSAGE: ${JSON.stringify(task.text)}`,intentSchema);
   }
   async execute(task) {
     let cmd=task.command;
     if(!cmd){cmd=await this.interpret(task);this.store.db.prepare('UPDATE telegram_tasks SET command=? WHERE id=?').run(JSON.stringify(cmd),task.id);}
+    if(['analyze','watch','unwatch','watchlist','ideas'].includes(cmd.action)) {
+      if(cmd.action==='analyze')return {done:true,...await this.social.analyze(cmd.url)};
+      if(cmd.action==='watch' || cmd.action==='unwatch') {const t=this.social.watch(cmd.url,cmd.action==='watch');return {done:true,text:`${t.url}: ${cmd.action==='watch'?'añadida a vigilancia cada seis horas. Si la plataforma bloquea el acceso, te avisaré; no puedo importar automáticamente la lista de seguidos.':'vigilancia desactivada.'}`};}
+      if(cmd.action==='ideas')return {done:true,text:this.social.ideas().slice(0,3500)};
+      const rows=this.social.list();return {done:true,text:rows.length?rows.map(r=>`${r.enabled?'Activa':'Pausada'} · ${r.url}${r.error?' · '+r.error:''}`).join('\n'):'No hay cuentas añadidas. Envía /vigilar https://www.instagram.com/cuenta/ o /vigilar https://www.tiktok.com/@cuenta'};
+    }
     if(cmd.action==='publish') {
       if(!this.cfg.telegramPublishEnabled)throw new Deferred('telegram_publishing_disabled');
       if(!cmd.title.trim() || new Set(cmd.networks).size!==3 || !NETWORKS.every(n=>cmd.networks.includes(n)))throw new Deferred('all_three_networks_required');
@@ -90,7 +103,7 @@ export class TelegramTasks {
     if(cmd.action==='status') {
       const summary=this.store.summary(),counts=Object.fromEntries(summary.posts.map(x=>[x.state,x.count]));
       const waiting=summary.posts.filter(x=>!['sent','failed','rejected'].includes(x.state)).reduce((n,x)=>n+x.count,0);
-      return {done:true,text:`Estoy disponible para recibir tareas.\nPublicación por orden: ${this.cfg.telegramPublishEnabled?'activa':'pausada'}.\nFlujo automático de nuevos juegos: ${this.cfg.deployEnabled && this.cfg.publishEnabled?'activo':'pausado'}.\nPublicaciones confirmadas: ${counts.sent || 0}. Pendientes de confirmación: ${waiting}.\nPublicaciones que requieren atención: ${(counts.failed || 0)+(counts.rejected || 0)}.`};
+      return {done:true,text:`Estoy disponible para recibir tareas.\nPublicación por orden: ${this.cfg.telegramPublishEnabled?'activa':'pausada'}.\nFlujo automático de nuevos juegos: ${this.cfg.deployEnabled && this.cfg.publishEnabled?'activo':'pausado'}.\nSelección diaria del catálogo: ${this.cfg.dailyCatalogEnabled?'activa a las '+this.cfg.dailyCatalogHour+':00 '+this.cfg.editorialTimezone:'pausada'}.\nCuentas vigiladas: ${this.social.list().filter(x=>x.enabled).length}.\nPublicaciones confirmadas: ${counts.sent || 0}. Pendientes de confirmación: ${waiting}.\nPublicaciones que requieren atención: ${(counts.failed || 0)+(counts.rejected || 0)}.`};
     }
     if(cmd.action==='tasks') {
       const rows=this.store.db.prepare('SELECT id,text,status,job_id FROM telegram_tasks WHERE id<>? ORDER BY id DESC LIMIT 12').all(task.id);
@@ -111,7 +124,7 @@ export class TelegramTasks {
       this.update(target.id,'queued');return {done:true,text:`Tarea #${target.id} reprogramada. Se conservan los IDs para evitar duplicados.`};
     }
     if(cmd.action==='help')return {done:true,text:HELP};
-    return {done:true,text:redact(cmd.reply || HELP,this.cfg.env)};
+    return {done:true,text:redact(cmd.reply || HELP,this.cfg.env,3500)};
   }
   async tick() {
     if(this.busy || this.p.running || this.stopped)return;
@@ -139,7 +152,7 @@ export class TelegramTasks {
     if(!this.store.get('telegram-enabled-since'))this.store.set('telegram-enabled-since',Math.floor(this.now()/1000)*1000);
     await this.api('getMe');
     const webhook=await this.api('getWebhookInfo');if(webhook.url)throw new Deferred('telegram_existing_webhook');
-    await this.api('setMyCommands',{commands:[['ayuda','Cómo dar tareas'],['estado','Estado del sistema'],['tareas','Consultar tareas'],['publicar','Publicar un juego del catálogo'],['buscar','Comprobar un enlace'],['reintentar','Reintentar una tarea'],['cancelar','Cancelar una tarea pendiente']].map(([command,description])=>({command,description}))});
+    await this.api('setMyCommands',{commands:[['ayuda','Cómo dar tareas'],['estado','Estado del sistema'],['tareas','Consultar tareas'],['publicar','Publicar un juego del catálogo'],['buscar','Comprobar un enlace'],['reintentar','Reintentar una tarea'],['cancelar','Cancelar una tarea pendiente'],['codex','Hablar con Codex y darle tareas'],['analizar','Analizar cuenta o post público'],['vigilar','Vigilar una cuenta'],['dejar','Dejar de vigilar una cuenta'],['cuentas','Ver cuentas y bloqueos'],['ideas','Ver propuestas editoriales']].map(([command,description])=>({command,description}))});
     this.ready=true;this.store.set('telegram-receiver-ready',true);
     if(!this.store.get('telegram-ready-announced-v1')){this.p.event(null,'telegram_ready','Ya estoy listo para recibir órdenes por este chat. Prueba «Estado» o «Publica GTA IV en las tres redes». Solo acepto tareas de tu cuenta. Te avisaré al terminar cada tarea.');this.store.set('telegram-ready-announced-v1',true);}
     await this.p.notify();

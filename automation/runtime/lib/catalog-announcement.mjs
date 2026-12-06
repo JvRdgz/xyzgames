@@ -15,7 +15,7 @@ export function resolveCatalogGame(root,query) {
   if(!destination?.url)throw new Rejected('catalog_launch_missing');
   return {game,entry,destination};
 }
-export async function prepareCatalogAnnouncement(pipeline,query) {
+export async function prepareCatalogAnnouncement(pipeline,query,{campaign=null}={}) {
   const {repository,cfg,store}=pipeline;
   const root=await repository.snapshot();
   const {game,entry,destination:d}=resolveCatalogGame(root,query);
@@ -23,11 +23,12 @@ export async function prepareCatalogAnnouncement(pipeline,query) {
   // An automatic discovery uses its source URL as identity. Reuse that ledger
   // when the owner later asks about the same published catalog page.
   const previous=store.db.prepare("SELECT id FROM jobs WHERE json_extract(data,'$.validated.landingUrl')=? AND json_extract(data,'$.production.sha') IS NOT NULL ORDER BY created_at LIMIT 1").get(landingUrl);
-  if(previous) {
+  if(previous && !campaign) {
     const existing=store.job(previous.id);
     return existing.data.manualCatalog?existing:store.update(existing.id,existing.state,{manualCatalog:true});
   }
-  let job=store.insert({title:game.title,sourceUrl:landingUrl,manualCatalog:true});
+  const sourceUrl=campaign?`${landingUrl}?xyz_campaign=${encodeURIComponent(campaign.kind+'-'+campaign.day)}`:landingUrl;
+  let job=store.insert({title:game.title,sourceUrl,manualCatalog:true,...(campaign?{socialCampaign:campaign}:{})});
   if(job.data.research && job.data.manualCatalog)return job;
   const sha=(await repository.git(['rev-parse','HEAD'],root)).trim();
   const research={title:game.title,launchUrl:d.url,sourceUrl:d.source || d.url,historicPlatforms:game.platforms || [],

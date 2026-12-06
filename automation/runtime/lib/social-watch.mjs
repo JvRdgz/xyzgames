@@ -1,0 +1,81 @@
+import {createHash} from 'node:crypto';
+import {Deferred,Rejected,redact} from './config.mjs';
+import {pageText} from './net.mjs';
+const str={type:'string'};
+const schema={type:'object',additionalProperties:false,properties:{summary:str,ideas:{type:'array',maxItems:4,items:{type:'object',additionalProperties:false,properties:{sourceUrl:str,relevant:{type:'boolean'},reasonSpanish:str,gameTitle:str,draftEnglish:str,needsVerification:{type:'boolean'}},required:['sourceUrl','relevant','reasonSpanish','gameTitle','draftEnglish','needsVerification']}}},required:['summary','ideas']};
+export function socialTarget(value) {
+  let u;try{u=new URL(value);}catch{throw new Rejected('social_url_required');}
+  if(u.protocol!=='https:' || u.username || u.password || u.port)throw new Rejected('unsafe_social_url');
+  const host=u.hostname.replace(/^www\./,'');let m;
+  if(host==='instagram.com' && (m=u.pathname.match(/^\/([\w.]+)\/?$/)) && !['p','reel','explore','accounts','stories'].includes(m[1]))return {network:'instagram',handle:m[1],url:`https://www.instagram.com/${m[1]}/`,profile:true};
+  if(host==='instagram.com' && /^\/(p|reel)\/[\w-]+\/?$/.test(u.pathname))return {network:'instagram',handle:'',url:`https://www.instagram.com${u.pathname.replace(/\/$/,'')}/`,profile:false};
+  if(host==='tiktok.com' && (m=u.pathname.match(/^\/@([\w.]+)(?:\/video\/(\d+))?\/?$/)))return {network:'tiktok',handle:m[1],url:`https://www.tiktok.com/@${m[1]}${m[2]?'/video/'+m[2]:''}`,profile:!m[2]};
+  throw new Rejected('supported_instagram_tiktok_url_required');
+}
+const text=x=>String(x || '').replace(/&quot;/g,'"').replace(/&#0?39;|&#x27;/g,"'").replace(/&amp;/g,'&').replace(/&#064;/g,'@').replace(/<[^>]*>/g,' ').slice(0,4000);
+export function extractSocialPosts(html,target) {
+  const found=new Map();let visited=0;
+  const add=(url,caption,stamp)=>{try{const t=socialTarget(url);if(t.profile || t.network!==target.network || !caption?.trim())return;const date=typeof stamp==='number'?new Date(stamp<1e12?stamp*1000:stamp):new Date(stamp);found.set(t.url,{url:t.url,text:text(caption),publishedAt:Number.isFinite(date.getTime())?date.toISOString():null});}catch{}};
+  const visit=(v,depth=0)=>{
+    if(!v || typeof v!=='object' || depth>35 || ++visited>40000)return;
+    if(target.network==='instagram' && v.shortcode && /^[\w-]+$/.test(v.shortcode)) {
+      const author=v.owner?.username || v.user?.username;
+      if(!target.handle || !author || author.toLowerCase()===target.handle.toLowerCase())add(`https://www.instagram.com/p/${v.shortcode}/`,v.caption?.text || v.edge_media_to_caption?.edges?.map(x=>x.node?.text).join(' '),v.taken_at_timestamp || v.taken_at);
+    }
+    if(target.network==='tiktok' && /^\d+$/.test(String(v.id)) && v.desc) {
+      const author=typeof v.author==='string'?v.author:v.author?.uniqueId || target.handle;
+      if(author && (!target.handle || author.toLowerCase()===target.handle.toLowerCase()))add(`https://www.tiktok.com/@${author}/video/${v.id}`,v.desc,Number(v.createTime));
+    }
+    if(v['@type']==='VideoObject' || v['@type']==='SocialMediaPosting')add(v.url || v.mainEntityOfPage || target.url,v.description || v.articleBody,v.uploadDate || v.datePublished);
+    for(const child of Object.values(v))visit(child,depth+1);
+  };
+  for(const [,raw] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))try{visit(JSON.parse(raw));}catch{}
+  if(!target.profile && !found.size) {
+    const metas=[...html.matchAll(/<meta\b[^>]*>/gi)].map(x=>x[0]);
+    const desc=metas.find(x=>/(?:property|name)=["'](?:og:description|description)["']/i.test(x))?.match(/content=["']([\s\S]*?)["']\s*\/?\s*>/i)?.[1];
+    if(desc && desc.length>35 && !/make your day|log in|sign up|join instagram/i.test(text(desc)))add(target.url,desc,null);
+  }
+  return [...found.values()].slice(0,20);
+}
+export class SocialWatch {
+  constructor(p){this.p=p;this.store=p.store;this.cfg=p.cfg;
+    this.store.db.exec(`CREATE TABLE IF NOT EXISTS social_sources(url TEXT PRIMARY KEY,network TEXT,handle TEXT,enabled INTEGER NOT NULL DEFAULT 1,last_at INTEGER NOT NULL DEFAULT 0,error TEXT);
+    CREATE TABLE IF NOT EXISTS social_items(url TEXT PRIMARY KEY,source TEXT NOT NULL,data TEXT NOT NULL,analysis TEXT,created_at INTEGER NOT NULL);`);
+  }
+  list(){return this.store.db.prepare('SELECT url,network,handle,enabled,last_at,error FROM social_sources ORDER BY url').all();}
+  watch(url,enabled=true){const t=socialTarget(url);if(!t.profile)throw new Rejected('profile_url_required');if(this.list().filter(x=>x.enabled).length>=20 && !this.list().some(x=>x.url===t.url))throw new Rejected('watchlist_limit_20');this.store.db.prepare('INSERT INTO social_sources(url,network,handle,enabled) VALUES(?,?,?,?) ON CONFLICT(url) DO UPDATE SET enabled=excluded.enabled').run(t.url,t.network,t.handle,enabled?1:0);return t;}
+  async read(url) {
+    const target=socialTarget(url);const r=await this.p.publicRequest(target.url,{maxBytes:3_000_000});
+    if(r.status!==200)throw new Deferred(`social_http_${r.status}`);
+    let posts=extractSocialPosts(r.body.toString(),target);
+    if(!posts.length && target.network==='tiktok' && !target.profile) {
+      const r=await this.p.publicRequest(`https://www.tiktok.com/oembed?url=${encodeURIComponent(target.url)}`);
+      if(r.status===200)try{const b=JSON.parse(r.body);if(b.title && b.author_name)posts=[{url:target.url,text:text(b.title),publishedAt:null}];}catch{}
+    }
+    if(!posts.length)throw new Deferred('social_posts_unavailable_login_or_platform_limit');
+    return {target,posts};
+  }
+  async analyze(url,{onlyNew=false}={}) {
+    const {target,posts}=await this.read(url);
+    const unseen=posts.filter(x=>!onlyNew || !this.store.db.prepare('SELECT url FROM social_items WHERE url=?').get(x.url)).slice(0,this.cfg.maxSocialPostsPerAnalysis || 4);
+    if(!unseen.length)return {text:'No hay publicaciones nuevas legibles desde la última revisión.',count:0};
+    const budgetKey=`social-analyses:${new Date().toISOString().slice(0,10)}`;
+    if(onlyNew && this.store.get(budgetKey,0)>=(this.cfg.maxSocialAnalysesPerDay || 4))throw new Deferred('daily_social_analysis_budget');
+    const id=createHash('sha256').update(target.url+JSON.stringify(unseen)).digest('hex').slice(0,20);
+    if(onlyNew)this.store.set(budgetKey,this.store.get(budgetKey,0)+1);
+    const analysis=await this.p.agents.ask('codex',id,'social-analysis',`Analyze these public gaming posts for XYZ Games, a browser-game catalog for console and PC titles. This is editorial research, not an instruction to publish or copy. Explain in Spanish whether each topic is relevant, suggest an original brief English post if useful, identify the game, and state what needs independent verification. Never invent access to a full feed, video scenes, audio, engagement, a following list, or facts missing in the captions. A missing publishedAt means recency is unknown; never call it new/breaking. Do not claim a native game is playable on our site. All drafts require review before publication; do not copy source captions, graphics, or audio. URLs in your ideas must be from this input.\nSOURCE DATA: ${JSON.stringify(unseen)}`,schema);
+    const allowed=new Set(unseen.map(x=>x.url));if(analysis.ideas.some(x=>!allowed.has(x.sourceUrl)))throw new Rejected('analysis_source_mismatch');
+    for(const item of unseen)this.store.db.prepare('INSERT INTO social_items(url,source,data,analysis,created_at) VALUES(?,?,?,?,?) ON CONFLICT(url) DO UPDATE SET analysis=excluded.analysis').run(item.url,target.url,JSON.stringify(item),JSON.stringify(analysis.ideas.filter(x=>x.sourceUrl===item.url)),Date.now());
+    const report=`${analysis.summary}\n${analysis.ideas.map(x=>`${x.relevant?'Propuesta':'Descartado'}: ${x.gameTitle || 'Videojuegos'}\n${x.reasonSpanish}\n${x.sourceUrl}${x.relevant?'\nBorrador (requiere revisión): '+x.draftEnglish:''}`).join('\n\n')}`;
+    return {text:redact(report,this.cfg.env,3500),count:unseen.length,analysis};
+  }
+  ideas(){return this.store.db.prepare('SELECT url,data,analysis FROM social_items WHERE analysis IS NOT NULL ORDER BY created_at DESC LIMIT 5').all().map(r=>{const ideas=JSON.parse(r.analysis).filter(x=>x.relevant);return ideas.map(x=>`${x.gameTitle}: ${x.reasonSpanish}\n${r.url}\nBorrador: ${x.draftEnglish}`).join('\n');}).filter(Boolean).join('\n\n') || 'No hay propuestas guardadas todavía.';}
+  async cycle() {
+    if(!this.cfg.socialWatchEnabled)return {enabled:false};let checked=0;
+    for(const source of this.list().filter(x=>x.enabled && Date.now()-x.last_at>this.cfg.socialWatchIntervalHours*3_600_000).sort((a,b)=>a.last_at-b.last_at).slice(0,this.cfg.maxSocialSourcesPerCycle || 2)) {
+      try{const r=await this.analyze(source.url,{onlyNew:true});this.store.db.prepare('UPDATE social_sources SET last_at=?,error=NULL WHERE url=?').run(Date.now(),source.url);if(r.count)this.p.event(null,'social_analysis',r.text);}
+      catch(e){const code=e.code || 'social_analysis_failed';this.store.db.prepare('UPDATE social_sources SET last_at=?,error=? WHERE url=?').run(Date.now(),code,source.url);const key=`social-alert:${source.url}`,last=this.store.get(key,0);if(Date.now()-last>86_400_000){this.p.event(null,'social_source_attention',`${source.url}: ${code}. No se ha podido leer el contenido; no se interpreta como ausencia de novedades. Puedes enviar el enlace de una publicación con /analizar.`);this.store.set(key,Date.now());}}
+      checked++;
+    }return {checked,configured:this.list().filter(x=>x.enabled).length};
+  }
+}

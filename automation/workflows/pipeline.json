@@ -35,6 +35,93 @@
       }
     },
     {
+      "id": "start-editorial",
+      "name": "Catálogo diario y cuentas vigiladas",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/operations",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"stage\":\"editorial\"}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "wait-editorial",
+      "name": "Esperar editorial",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 10,
+        "unit": "seconds"
+      },
+      "webhookId": "xyz-wait-editorial"
+    },
+    {
+      "id": "poll-editorial",
+      "name": "Consultar editorial",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        700,
+        0
+      ],
+      "parameters": {
+        "url": "={{ 'http://127.0.0.1:8765/operations/' + $('Catálogo diario y cuentas vigiladas').first().json.id }}",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "if-editorial",
+      "name": "Sigue editorial",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        900,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "condition-editorial",
+              "leftValue": "={{ $json.status }}",
+              "rightValue": "running",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
       "id": "start-discover",
       "name": "Buscar juegos",
       "retryOnFail": true,
@@ -43,7 +130,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        300,
+        1150,
         0
       ],
       "parameters": {
@@ -63,7 +150,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        500,
+        1350,
         0
       ],
       "parameters": {
@@ -79,7 +166,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        700,
+        1550,
         0
       ],
       "parameters": {
@@ -95,7 +182,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        900,
+        1750,
         0
       ],
       "parameters": {
@@ -130,7 +217,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1150,
+        2000,
         0
       ],
       "parameters": {
@@ -150,7 +237,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        1350,
+        2200,
         0
       ],
       "parameters": {
@@ -166,7 +253,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1550,
+        2400,
         0
       ],
       "parameters": {
@@ -182,7 +269,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1750,
+        2600,
         0
       ],
       "parameters": {
@@ -217,7 +304,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2000,
+        2850,
         0
       ],
       "parameters": {
@@ -237,7 +324,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        2200,
+        3050,
         0
       ],
       "parameters": {
@@ -253,7 +340,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2400,
+        3250,
         0
       ],
       "parameters": {
@@ -269,7 +356,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2600,
+        3450,
         0
       ],
       "parameters": {
@@ -304,7 +391,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2850,
+        3700,
         0
       ],
       "parameters": {
@@ -324,7 +411,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        3050,
+        3900,
         0
       ],
       "parameters": {
@@ -340,7 +427,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3250,
+        4100,
         0
       ],
       "parameters": {
@@ -356,7 +443,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3450,
+        4300,
         0
       ],
       "parameters": {
@@ -391,7 +478,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3700,
+        4550,
         0
       ],
       "parameters": {
@@ -411,7 +498,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        3900,
+        4750,
         0
       ],
       "parameters": {
@@ -427,7 +514,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4100,
+        4950,
         0
       ],
       "parameters": {
@@ -443,7 +530,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        4300,
+        5150,
         0
       ],
       "parameters": {
@@ -478,7 +565,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4550,
+        5400,
         0
       ],
       "parameters": {
@@ -498,7 +585,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        4750,
+        5600,
         0
       ],
       "parameters": {
@@ -514,7 +601,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4950,
+        5800,
         0
       ],
       "parameters": {
@@ -530,7 +617,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        5150,
+        6000,
         0
       ],
       "parameters": {
@@ -565,7 +652,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        5400,
+        6250,
         0
       ],
       "parameters": {
@@ -585,7 +672,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        5600,
+        6450,
         0
       ],
       "parameters": {
@@ -601,7 +688,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        5800,
+        6650,
         0
       ],
       "parameters": {
@@ -617,7 +704,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        6000,
+        6850,
         0
       ],
       "parameters": {
@@ -652,7 +739,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        6250,
+        7100,
         0
       ],
       "parameters": {
@@ -672,7 +759,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        6450,
+        7300,
         0
       ],
       "parameters": {
@@ -688,7 +775,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        6650,
+        7500,
         0
       ],
       "parameters": {
@@ -704,7 +791,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        6850,
+        7700,
         0
       ],
       "parameters": {
@@ -739,7 +826,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        7100,
+        7950,
         0
       ],
       "parameters": {
@@ -759,7 +846,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        7300,
+        8150,
         0
       ],
       "parameters": {
@@ -775,7 +862,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        7500,
+        8350,
         0
       ],
       "parameters": {
@@ -791,7 +878,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        7700,
+        8550,
         0
       ],
       "parameters": {
@@ -826,7 +913,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        7950,
+        8800,
         0
       ],
       "parameters": {
@@ -846,7 +933,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        8150,
+        9000,
         0
       ],
       "parameters": {
@@ -862,7 +949,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        8350,
+        9200,
         0
       ],
       "parameters": {
@@ -878,7 +965,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        8550,
+        9400,
         0
       ],
       "parameters": {
@@ -913,7 +1000,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        8800,
+        9650,
         0
       ],
       "parameters": {
@@ -933,7 +1020,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        9000,
+        9850,
         0
       ],
       "parameters": {
@@ -949,7 +1036,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        9200,
+        10050,
         0
       ],
       "parameters": {
@@ -965,7 +1052,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        9400,
+        10250,
         0
       ],
       "parameters": {
@@ -997,7 +1084,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        9650,
+        10500,
         0
       ],
       "parameters": {
@@ -1013,7 +1100,7 @@
       "main": [
         [
           {
-            "node": "Buscar juegos",
+            "node": "Catálogo diario y cuentas vigiladas",
             "type": "main",
             "index": 0
           }
@@ -1022,6 +1109,57 @@
     },
     "Cada 30 minutos": {
       "main": [
+        [
+          {
+            "node": "Catálogo diario y cuentas vigiladas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Catálogo diario y cuentas vigiladas": {
+      "main": [
+        [
+          {
+            "node": "Esperar editorial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esperar editorial": {
+      "main": [
+        [
+          {
+            "node": "Consultar editorial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar editorial": {
+      "main": [
+        [
+          {
+            "node": "Sigue editorial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sigue editorial": {
+      "main": [
+        [
+          {
+            "node": "Esperar editorial",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Buscar juegos",

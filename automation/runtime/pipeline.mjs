@@ -8,6 +8,7 @@ import { assertPublicUrl, publicJson, publicRequest, pageText } from './lib/net.
 import { createCreative, caption } from './lib/media.mjs';
 import { BufferClient, postInput } from './lib/buffer.mjs';
 import { run, cleanEnv } from './lib/process.mjs';
+import { editorialCycle } from './lib/editorial.mjs';
 import { checkLaunchPage } from './lib/page-availability.mjs';
 
 const INPUT_STATES={research:['discovered'],verify:['researched'],implement:['verified'],validate:['implemented'],deploy:['validated'],production:['deployed'],creative:['production'],publish:['creative','publishing'],monitor:['publishing']};
@@ -35,7 +36,7 @@ export class Pipeline {
     return {deployEnabled:c.deployEnabled,publishEnabled:c.publishEnabled,configured:missing.length===0,missing,
       subscriptionLogins:'verify with ./xyz preflight; presence of a token is not proof of authorization',...this.store.summary()};
   }
-  event(job,action,message) { this.store.event(job?.id || null,action,redact(message,this.cfg.env)); }
+  event(job,action,message) { this.store.event(job?.id || null,action,redact(message,this.cfg.env,3500)); }
   async dispatch(stage,jobId=null) {
     if (!STAGES.includes(stage)) throw new Rejected('unknown_stage');
     if (this.running) throw new Deferred('operation_busy');
@@ -51,6 +52,7 @@ export class Pipeline {
   }
   async stage(stage,jobId=null) {
     if (stage==='notify') return this.notify();
+    if (stage==='editorial') return editorialCycle(this);
     if (stage==='discover') return this.discover();
     if(!INPUT_STATES[stage])throw new Rejected('unknown_stage');
     const selected=jobId?this.store.job(jobId):null;
@@ -207,9 +209,10 @@ export class Pipeline {
       this.event(job,'verification_refreshed',`${job.data.research.title}: comprobación renovada antes del anuncio.`);
     }
     const configured=await this.checkChannels();
-    const day=new Date().toISOString().slice(0,10), key=`publications:${day}`, admitted=this.store.get(key,[]);
+    const daily=job.data.socialCampaign?.kind==='daily';
+    const day=daily?job.data.socialCampaign.day:new Date().toISOString().slice(0,10), key=`publications:${daily?'daily:':''}${day}`, admitted=this.store.get(key,[]);
     if (!admitted.includes(job.id)) {
-      if (admitted.length>=this.cfg.maxPublicationsPerDay) throw new Deferred('daily_publication_budget');
+      if (admitted.length>=(daily?1:this.cfg.maxPublicationsPerDay)) throw new Deferred('daily_publication_budget');
       this.store.set(key,[...admitted,job.id]);
     }
     this.store.update(job.id,'publishing');
@@ -229,7 +232,7 @@ export class Pipeline {
         }
         const text=caption(job,this.cfg,network);
         // Also reconcile before the first create: protects against restoring an older backup.
-        const previous=await this.buffer.reconcile(channelId,text,job.created_at,job.data.validated.landingUrl);
+        const previous=await this.buffer.reconcile(channelId,text,job.created_at,job.data.socialCampaign?'':job.data.validated.landingUrl);
         if(previous.length) {
           this.store.savePost(job.id,network,previous.length===1?'submitted':'uncertain',
             {channelId,text,assetId,startedAt:job.created_at,...(previous.length===1?{postId:previous[0].id}:{alerted:true})});
@@ -256,7 +259,7 @@ export class Pipeline {
       try {
         let data=post.data;
         if (['uncertain','creating'].includes(post.state)) {
-          const matches=await this.buffer.reconcile(data.channelId,data.text,data.startedAt,job.data.validated.landingUrl);
+          const matches=await this.buffer.reconcile(data.channelId,data.text,data.startedAt,job.data.socialCampaign?'':job.data.validated.landingUrl);
           if (matches.length!==1) {
             if (!data.alerted) this.event(job,'post_uncertain',`${job.data.research.title}: ${post.network}, resultado de creación sin confirmar. Se conserva sin reenviar para evitar duplicados.`);
             this.store.savePost(job.id,post.network,'uncertain',{...data,alerted:true}); continue;

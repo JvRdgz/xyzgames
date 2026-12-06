@@ -49,5 +49,13 @@
       "type": "github",
       "query": "\"nintendo\" \"browser\" in:description archived:false fork:false stars:>5"
     }
-  ]
+  ],
+  "dailyCatalogEnabled": false,
+  "dailyCatalogHour": 12,
+  "editorialTimezone": "Europe/Madrid",
+  "socialWatchEnabled": false,
+  "socialWatchIntervalHours": 6,
+  "maxSocialSourcesPerCycle": 2,
+  "maxSocialPostsPerAnalysis": 4,
+  "maxSocialAnalysesPerDay": 4
 }

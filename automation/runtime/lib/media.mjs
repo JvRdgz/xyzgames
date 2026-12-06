@@ -81,9 +81,10 @@ export function caption(job,cfg,network) {
     .filter(x=>/^[a-zA-Z][a-zA-Z0-9]{1,34}$/.test(x)).slice(0,network==='twitter'?3:5).map(x=>'#'+x).join(' ');
   const credit=[job.data.creative.rights.artwork.credit,job.data.creative.rights.music?.credit].filter(Boolean).join(' | ');
   const title=network==='twitter'?r.title.slice(0,75):r.title;
-  const body=`${title} is now on XYZ Games!\n${kind}. Play in your browser in one click.\n${job.data.validated.landingUrl}\n${tags}${credit?'\n'+credit:''}`;
+  const opening=job.data.socialCampaign?.kind==='daily'?`Today's pick: ${title} 🎮\nFrom the XYZ Games catalog · ${job.data.socialCampaign.day}`:`${title} is now on XYZ Games!`;
+  const body=`${opening}\n${kind}. Play in your browser in one click.\n${job.data.validated.landingUrl}\n${tags}${credit?'\n'+credit:''}`;
   if (network==='twitter' && body.length>280) {
-    const compact=`${title} — ${kind}. Play now on XYZ Games:\n${job.data.validated.landingUrl}${credit?'\n'+credit:''}`;
+    const compact=`${job.data.socialCampaign?.kind==='daily'?`Today's pick (${job.data.socialCampaign.day}): `:''}${title} — ${kind}. Play on XYZ Games:\n${job.data.validated.landingUrl}${credit?'\n'+credit:''}`;
     if (compact.length>280) throw new Deferred('caption_credit_exceeds_limit');
     return compact;
   }
