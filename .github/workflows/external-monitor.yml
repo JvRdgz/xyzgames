@@ -1,0 +1,33 @@
+name: XYZ external VPS monitor
+on:
+  schedule:
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: Send clearly labelled outage and recovery test alerts
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: xyz-external-vps-monitor
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: github.repository == 'JvRdgz/xyzgames' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check VPS and report transitions
+        env:
+          XYZ_EXTERNAL_MONITOR_CONFIG: ${{ secrets.XYZ_EXTERNAL_MONITOR_CONFIG }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MONITOR_TEST_ALERT: ${{ inputs.test_alert || 'false' }}
+        run: node .github/scripts/external-monitor.mjs
