@@ -35,3 +35,6 @@ test('index fallback is explicit partial evidence and rejects other authors',asy
  const w=new SocialWatch({store,cfg:{socialIndexedSearchEnabled:true},publicRequest:async()=>({status:403}),agents:{ask:async(...a)=>{options=a[6];return {summary:'Partial index',posts:[{url:'https://www.tiktok.com/@abc/video/123',text:'Browser game',author:'abc',publishedAt:''},{url:'https://www.tiktok.com/@other/video/456',text:'Other author',author:'other',publishedAt:''}]};}}});
  const r=await w.read('https://www.tiktok.com/@abc');assert.equal(r.posts.length,1);assert.equal(r.posts[0].publishedAt,null);assert.equal(r.posts[0].provenance,'public_search_index_partial');assert.equal(options.webSearch,true);
 });
+test('budget deferral preserves source priority instead of starving the last account',async t=>{
+ const store=new Store();t.after(()=>store.close());const w=new SocialWatch({store,cfg:{socialWatchEnabled:true,socialWatchIntervalHours:6,maxSocialSourcesPerCycle:2},event:()=>{}});w.watch('https://instagram.com/abc');w.discoverRelated=async()=>({added:0});w.analyze=async()=>{const {Deferred}=await import('../runtime/lib/config.mjs');throw new Deferred('daily_agent_budget');};await w.cycle();assert.equal(w.list()[0].last_at,0);
+});

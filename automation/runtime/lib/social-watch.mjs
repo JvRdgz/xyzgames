@@ -46,7 +46,7 @@ export class SocialWatch {
   }
   list(){return this.store.db.prepare('SELECT url,network,handle,enabled,last_at,error FROM social_sources ORDER BY url').all();}
   watch(url,enabled=true){const t=socialTarget(url);if(!t.profile)throw new Rejected('profile_url_required');if(this.list().filter(x=>x.enabled).length>=20 && !this.list().some(x=>x.url===t.url))throw new Rejected('watchlist_limit_20');this.store.db.prepare('INSERT INTO social_sources(url,network,handle,enabled) VALUES(?,?,?,?) ON CONFLICT(url) DO UPDATE SET enabled=excluded.enabled').run(t.url,t.network,t.handle,enabled?1:0);return t;}
-  searchBudget(){const key=`social-searches:${new Date().toISOString().slice(0,10)}`;if(this.store.get(key,0)>=4)throw new Deferred('daily_social_search_budget');this.store.set(key,this.store.get(key,0)+1);}
+  searchBudget(){const key=`social-searches:${new Date().toISOString().slice(0,10)}`;if(this.store.get(key,0)>=(this.cfg.maxSocialSearchesPerDay || 6))throw new Deferred('daily_social_search_budget');this.store.set(key,this.store.get(key,0)+1);}
   async indexedPosts(target) {
     this.searchBudget();
     const id=createHash('sha256').update('search:'+target.url+new Date().toISOString().slice(0,10)).digest('hex').slice(0,20);
@@ -95,7 +95,7 @@ export class SocialWatch {
     if(!this.cfg.socialWatchEnabled)return {enabled:false};let checked=0;let discovery;try{discovery=await this.discoverRelated();}catch(e){discovery={code:e.code || 'account_discovery_failed'};}
     for(const source of this.list().filter(x=>x.enabled && Date.now()-x.last_at>this.cfg.socialWatchIntervalHours*3_600_000).sort((a,b)=>a.last_at-b.last_at).slice(0,this.cfg.maxSocialSourcesPerCycle || 2)) {
       try{const r=await this.analyze(source.url,{onlyNew:true});this.store.db.prepare('UPDATE social_sources SET last_at=?,error=NULL WHERE url=?').run(Date.now(),source.url);if(r.count)this.p.event(null,'social_analysis',r.text);}
-      catch(e){const code=e.code || 'social_analysis_failed';this.store.db.prepare('UPDATE social_sources SET last_at=?,error=? WHERE url=?').run(Date.now(),code,source.url);const key=`social-alert:${source.url}`,last=this.store.get(key,0);if(Date.now()-last>86_400_000){this.p.event(null,'social_source_attention',`${source.url}: ${code}. No se ha podido leer el contenido; no se interpreta como ausencia de novedades. Puedes enviar el enlace de una publicación con /analizar.`);this.store.set(key,Date.now());}}
+      catch(e){const code=e.code || 'social_analysis_failed';if(/^daily_/.test(code)){this.p.event(null,'social_budget_wait',`${source.url}: revisión aplazada por el límite diario. Conserva su prioridad para el siguiente ciclo con cuota.`);break;}this.store.db.prepare('UPDATE social_sources SET last_at=?,error=? WHERE url=?').run(Date.now(),code,source.url);const key=`social-alert:${source.url}`,last=this.store.get(key,0);if(Date.now()-last>86_400_000){this.p.event(null,'social_source_attention',`${source.url}: ${code}. No se ha podido leer el contenido; no se interpreta como ausencia de novedades. Puedes enviar el enlace de una publicación con /analizar.`);this.store.set(key,Date.now());}}
       checked++;
     }return {checked,discovery,configured:this.list().filter(x=>x.enabled).length};
   }

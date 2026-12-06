@@ -58,5 +58,6 @@
   "maxSocialSourcesPerCycle": 2,
   "maxSocialPostsPerAnalysis": 4,
   "maxSocialAnalysesPerDay": 4,
-  "socialIndexedSearchEnabled": false
+  "socialIndexedSearchEnabled": false,
+  "maxSocialSearchesPerDay": 6
 }

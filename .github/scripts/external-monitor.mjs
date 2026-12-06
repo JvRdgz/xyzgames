@@ -19,7 +19,7 @@ async function main() {
   }finally{rmSync(dir,{recursive:true,force:true});}
   const notify=async(kind,test=false)=>{
     const labels={down:'ALERTA: el VPS o el contenedor de XYZ Games no responde correctamente en dos comprobaciones externas consecutivas.',recovery:'RECUPERADO: el VPS y el contenedor de XYZ Games vuelven a responder correctamente.'};
-    const r=await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:cfg.chatId,text:`${test?'PRUEBA DEL MONITOR EXTERNO\n':''}${labels[kind]}\nComprobado desde GitHub Actions, fuera del VPS.`,disable_web_page_preview:true}),signal:AbortSignal.timeout(20000)});
+    const r=await fetch(`https://api.telegram.org/bot${cfg.botToken}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:cfg.chatId,text:`${test?'PRUEBA DEL MONITOR EXTERNO\n':''}${labels[kind]}\nComprobado desde ${process.env.GITHUB_ACTIONS==='true'?'GitHub Actions':'una prueba local externa'}, fuera del VPS.`,disable_web_page_preview:true}),signal:AbortSignal.timeout(20000)});
     if(!r.ok || !(await r.json()).ok)throw Error('monitor_telegram_failed');
   };
   const repo=process.env.GITHUB_REPOSITORY,token=process.env.GITHUB_TOKEN;
