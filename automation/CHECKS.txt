@@ -110,3 +110,8 @@ AMPLIACIÓN DE TELEGRAM, CATÁLOGO DIARIO Y VIGILANCIA
 - Monitor ejecutado desde fuera del VPS: healthy=true y dos alertas explícitas
   de PRUEBA entregadas a Telegram. Falta el secret de Actions para el servicio
   continuo: no se afirma que la vigilancia externa ya esté activa.
+- Revisión final de las cuatro fuentes terminada sin posts utilizables. La
+  lectura real regular de estos feeds NO está verificada; el bot lo comunica.
+- Copia final xyz-state-20261206T153057Z.tar.gz.age cifrada, subida y verificada
+  en Drive; servicio status 0. Después: contenedor sano, workflows activos,
+  15 posts sent y aviso final entregado sin notificaciones pendientes.
