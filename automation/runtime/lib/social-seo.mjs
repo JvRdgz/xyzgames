@@ -9,7 +9,8 @@ export function socialSeo(job,cfg={}) {
   const variant={demo:'browser demo',adaptation:'browser adaptation',multiplayer:'multiplayer browser edition'}[r.variant] || 'browser edition';
   const keyword=genre?`${genre[0]} browser games`:'browser games';
   const date=d.socialCampaign?.kind==='daily'?d.socialCampaign.day:null;
-  const lead=date?`Today's browser-game pick (${date}): ${title}.`:`${title} — ${variant}, now on XYZ Games.`;
+  const defaultLead=date?`Today's browser-game pick (${date}): ${title}.`:`${title} — ${variant}, now on XYZ Games.`;
+  const lead=cfg.copyStyle==='play-first'?`Play ${title} in your browser — ${variant}.${date?'\nDaily pick · '+date: '\nNow on XYZ Games.'}`:defaultLead;
   const detail=`Discover ${keyword}${retro?' and retro gaming':''}. ${r.variant==='demo'?'Try the demo in your browser.':'Play this '+variant+' in your browser.'}`;
   const tags=[safeTag(title),'BrowserGames',genre?.[1],historic.find(x=>x!=='PC')?`${historic.find(x=>x!=='PC')}Games`:null,'XYZGames'].filter(Boolean).filter((x,i,a)=>a.findIndex(v=>canonical(v)===canonical(x))===i).slice(0,5);
   const credit=[d.creative?.rights?.artwork?.credit,d.creative?.rights?.music?.credit].filter(Boolean).join(' | ');

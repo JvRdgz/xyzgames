@@ -85,7 +85,7 @@ export class TelegramTasks {
       if(cmd.action==='strategy'){await growth.cycle({force:true});return {done:true,text:growth.text()};}
       if(cmd.action==='community_draft')return {done:true,text:await growth.draft(cmd.title)};
       const root=await this.p.repository.snapshot();const {game,entry,destination}=resolveCatalogGame(root,cmd.title);
-      const seo=socialSeo({data:{research:{title:game.title,variant:destination.variant,historicPlatforms:game.platforms || (game.platform?[game.platform]:[])},implementation:{genre:entry.genre},validated:{landingUrl:this.cfg.productionUrl.replace(/\/$/,'')+'/en/juego/'+entry.slug+'/'}}},this.cfg);
+      const seo=socialSeo({data:{research:{title:game.title,variant:destination.variant,historicPlatforms:game.platforms || (game.platform?[game.platform]:[])},implementation:{genre:entry.genre},validated:{landingUrl:this.cfg.productionUrl.replace(/\/$/,'')+'/en/juego/'+entry.slug+'/'}}},{...this.cfg,copyStyle:this.store.get('active-social-strategy')?.copyStyle || 'title-first'});
       return {done:true,text:'Vista previa SEO (sin publicar):\n'+Object.entries(seo.captions).map(([n,s])=>n+':\n'+s).join('\n\n')};
     }
     if(['analyze','watch','unwatch','watchlist','ideas'].includes(cmd.action)) {

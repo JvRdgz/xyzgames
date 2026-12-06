@@ -183,10 +183,11 @@ export class Pipeline {
   async validate(job) { return this.repository.validate(job); }
   async deploy(job) { return this.repository.deploy(job); }
   async production(job) { return this.repository.production(job); }
+  seo(job) {return socialSeo(job,{...this.cfg,copyStyle:this.store.get('active-social-strategy')?.copyStyle || 'title-first'});}
   async creative(job) {
-    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=this.store.update(job.id,job.state,{socialSeo:socialSeo(job,this.cfg)});
+    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=this.store.update(job.id,job.state,{socialSeo:this.seo(job)});
     const creative=await this.media(job,this.cfg);
-    if(this.cfg.socialSeoEnabled && job.data.socialSeo && !this.store.posts(job.id).length)this.store.update(job.id,job.state,{socialSeo:socialSeo({...job,data:{...job.data,creative}},this.cfg)});
+    if(this.cfg.socialSeoEnabled && job.data.socialSeo && !this.store.posts(job.id).length)this.store.update(job.id,job.state,{socialSeo:this.seo({...job,data:{...job.data,creative}})});
     return creative;
   }
   async checkChannels() {
@@ -215,7 +216,7 @@ export class Pipeline {
       this.event(job,'verification_refreshed',`${job.data.research.title}: comprobación renovada antes del anuncio.`);
     }
     const configured=await this.checkChannels();
-    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=this.store.update(job.id,job.state,{socialSeo:socialSeo(job,this.cfg)});
+    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=this.store.update(job.id,job.state,{socialSeo:this.seo(job)});
     const daily=job.data.socialCampaign?.kind==='daily';
     const day=daily?job.data.socialCampaign.day:new Date().toISOString().slice(0,10), key=`publications:${daily?'daily:':''}${day}`, admitted=this.store.get(key,[]);
     if (!admitted.includes(job.id)) {
