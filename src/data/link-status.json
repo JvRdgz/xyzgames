@@ -1071,6 +1071,15 @@
       "title": "Globulation 2",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://cs2go.3kh0.net": {
+      "url": "https://cs2go.3kh0.net",
+      "checkedAt": "2026-12-06T04:50:05.410Z",
+      "httpStatus": 200,
+      "finalUrl": "https://cs2go.3kh0.net/",
+      "title": "CS2GO",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

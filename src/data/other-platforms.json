@@ -95,6 +95,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "CS2GO",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://en.wikipedia.org/wiki/Counter-Strike_2",
+      "editorialRank": 85,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-06",
+      "destinations": [
+        {
+          "url": "https://cs2go.3kh0.net",
+          "source": "https://github.com/3kh0/cs2go",
+          "edition": "Unofficial early beta browser port of Counter-Strike 2 with Dust II and Mirage, plus early previews of Vertigo, Nuke, Inferno, and Cache",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
