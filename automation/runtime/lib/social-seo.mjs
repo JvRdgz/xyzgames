@@ -17,8 +17,15 @@ export function socialSeo(job,cfg={}) {
   const url=d.validated.landingUrl,cta='Follow XYZ Games for browser-game discoveries and daily picks.';
   const captions={};
   for(const network of ['instagram','tiktok','twitter']) {
+    const editorial=d.socialEditorial;
     const hashtags=tags.slice(0,network==='twitter'?2:network==='tiktok'?3:5).map(x=>'#'+x).join(' ');
     let body=`${lead}\n${detail}\n${url}\n${network==='tiktok'?'Follow for daily browser-game discoveries.':cta}\n${hashtags}${credit?'\n'+credit:''}`;
+    if(editorial){
+      const hook=editorial[network];
+      const edition=`${title}: ${variant}.${date?' Daily pick · '+date+'.':''}`;
+      const ask=network==='twitter'?`Play: ${url}`:editorial.ask==='follow'?'Follow for browser-game discoveries.':'Play via the link in bio.';
+      body=[hook,edition,detail,ask,credit,hashtags].filter(Boolean).join('\n\n');
+    }
     if(network==='twitter' && body.length>280)body=`${date?`Today's browser pick (${date}): `:''}${title.slice(0,75)} — ${variant}.\nPlay in your browser: ${url}\n${hashtags}${credit?'\n'+credit:''}`;
     if(network==='twitter' && body.length>280)body=`${date?`Daily pick ${date}: `:''}${title.slice(0,50)} — ${variant}.\n${url}${credit?'\n'+credit:''}`;
     if(network==='twitter' && body.length>280)throw Error('seo_caption_credit_exceeds_limit');

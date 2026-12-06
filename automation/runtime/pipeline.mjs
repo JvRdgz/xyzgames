@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -8,6 +9,7 @@ import { assertPublicUrl, publicJson, publicRequest, pageText } from './lib/net.
 import { createCreative, caption } from './lib/media.mjs';
 import { BufferClient, postInput } from './lib/buffer.mjs';
 import { run, cleanEnv } from './lib/process.mjs';
+import { socialDraft,validateSocialDraft } from './lib/social-agent.mjs';
 import { socialSeo } from './lib/social-seo.mjs';
 import { editorialCycle } from './lib/editorial.mjs';
 import { checkLaunchPage } from './lib/page-availability.mjs';
@@ -184,8 +186,25 @@ export class Pipeline {
   async deploy(job) { return this.repository.deploy(job); }
   async production(job) { return this.repository.production(job); }
   seo(job) {return socialSeo(job,{...this.cfg,copyStyle:this.store.get('active-social-strategy')?.copyStyle || 'title-first'});}
+  async socialPlan(job,{preview=false}={}) {
+    if(this.store.posts(job.id).length)return job;
+    if(!job.data.socialEditorial){
+      let draft=await socialDraft(this,job);
+      let check=JSON.parse(await run('python3',[fileURLToPath(new URL('./skill-lint.py',import.meta.url))],{input:JSON.stringify({draft}),timeout:30000}));
+      draft=check.draft;validateSocialDraft(draft,job.data.research.title,job.data.socialCampaign?.kind==='daily');
+      const planned={...job,data:{...job.data,socialEditorial:draft}};
+      const seo=this.seo(planned);
+      check=JSON.parse(await run('python3',[fileURLToPath(new URL('./skill-lint.py',import.meta.url))],{input:JSON.stringify({draft,caption:seo.captions.instagram}),timeout:30000}));
+      if(check.caption.verdict==='FIX')throw new Deferred('instagram_caption_lint_failed');
+      const patch={socialEditorial:{...draft,lint:{caption:check.caption,human:check.human,reviewReason:'Short factual static announcement; required attribution retained. Local heuristic scores are advisory, not a platform reach prediction.'}},socialSeo:seo};
+      if(preview)return {...job,data:{...job.data,...patch}};
+      job=this.store.update(job.id,job.state,patch);
+      this.event(job,'social_copy',`${job.data.research.title}: texto preparado por ${draft.model}, Instagram Agent Skill, lint ${check.caption.verdict}.`);
+    }
+    return job;
+  }
   async creative(job) {
-    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=this.store.update(job.id,job.state,{socialSeo:this.seo(job)});
+    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=await this.socialPlan(job);
     const creative=await this.media(job,this.cfg);
     if(this.cfg.socialSeoEnabled && job.data.socialSeo && !this.store.posts(job.id).length)this.store.update(job.id,job.state,{socialSeo:this.seo({...job,data:{...job.data,creative}})});
     return creative;
@@ -216,7 +235,7 @@ export class Pipeline {
       this.event(job,'verification_refreshed',`${job.data.research.title}: comprobación renovada antes del anuncio.`);
     }
     const configured=await this.checkChannels();
-    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=this.store.update(job.id,job.state,{socialSeo:this.seo(job)});
+    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=await this.socialPlan(job);
     const daily=job.data.socialCampaign?.kind==='daily';
     const day=daily?job.data.socialCampaign.day:new Date().toISOString().slice(0,10), key=`publications:${daily?'daily:':''}${day}`, admitted=this.store.get(key,[]);
     if (!admitted.includes(job.id)) {

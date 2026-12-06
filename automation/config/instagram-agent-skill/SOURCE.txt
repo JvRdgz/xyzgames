@@ -1,0 +1,4 @@
+Instagram Agent Skill
+https://github.com/Jakeschincariol/instagram-agent-skill
+Commit: d03c56bb598be770c60b201f94237e5d1a4268a6
+MIT license retained. Vendored subset; XYZ adapter preserves the authorized static format, Buffer delivery, facts and quotas.
