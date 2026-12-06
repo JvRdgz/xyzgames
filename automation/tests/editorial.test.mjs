@@ -30,3 +30,8 @@ test('social analysis deduplicates items and rejects invented source URLs',async
  const w=new SocialWatch(p);assert.equal((await w.analyze('https://www.tiktok.com/@abc',{onlyNew:true})).count,1);assert.equal((await w.analyze('https://www.tiktok.com/@abc',{onlyNew:true})).count,0);assert.equal(calls,1);
  p.agents.ask=async()=>({summary:'bad',ideas:[{sourceUrl:'https://evil.org',relevant:true}]});await assert.rejects(w.analyze('https://www.tiktok.com/@abc'),/analysis_source_mismatch/);
 });
+test('index fallback is explicit partial evidence and rejects other authors',async t=>{
+ const store=new Store();t.after(()=>store.close());let options;
+ const w=new SocialWatch({store,cfg:{socialIndexedSearchEnabled:true},publicRequest:async()=>({status:403}),agents:{ask:async(...a)=>{options=a[6];return {summary:'Partial index',posts:[{url:'https://www.tiktok.com/@abc/video/123',text:'Browser game',author:'abc',publishedAt:''},{url:'https://www.tiktok.com/@other/video/456',text:'Other author',author:'other',publishedAt:''}]};}}});
+ const r=await w.read('https://www.tiktok.com/@abc');assert.equal(r.posts.length,1);assert.equal(r.posts[0].publishedAt,null);assert.equal(r.posts[0].provenance,'public_search_index_partial');assert.equal(options.webSearch,true);
+});

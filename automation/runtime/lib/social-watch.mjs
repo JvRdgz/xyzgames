@@ -66,11 +66,10 @@ export class SocialWatch {
     return {added:added.length};
   }
   async read(url) {
-    const target=socialTarget(url);const r=await this.p.publicRequest(target.url,{maxBytes:3_000_000});
-    if(r.status!==200)throw new Deferred(`social_http_${r.status}`);
+    const target=socialTarget(url);let r;try{r=await this.p.publicRequest(target.url,{maxBytes:3_000_000});if(r.status!==200)throw new Deferred(`social_http_${r.status}`);}catch(e){if(!this.cfg.socialIndexedSearchEnabled)throw e;r={body:Buffer.from('')};}
     let posts=extractSocialPosts(r.body.toString(),target);
     if(!posts.length && target.network==='tiktok' && !target.profile) {
-      const r=await this.p.publicRequest(`https://www.tiktok.com/oembed?url=${encodeURIComponent(target.url)}`);
+      let r;try{r=await this.p.publicRequest(`https://www.tiktok.com/oembed?url=${encodeURIComponent(target.url)}`);}catch{r={status:0};}
       if(r.status===200)try{const b=JSON.parse(r.body);if(b.title && b.author_name)posts=[{url:target.url,text:text(b.title),publishedAt:null}];}catch{}
     }
     if(!posts.length && this.cfg.socialIndexedSearchEnabled)posts=await this.indexedPosts(target);

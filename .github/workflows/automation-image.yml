@@ -10,7 +10,7 @@ permissions:
   contents: read
   packages: write
 concurrency:
-  group: xyz-automation-image-native
+  group: xyz-automation-image-native-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   image:
@@ -40,7 +40,7 @@ jobs:
             });
             for (const run of data.workflow_runs) {
               if (run.id < context.runId && ['in_progress', 'queued', 'pending', 'waiting', 'requested'].includes(run.status)) {
-                try { await github.rest.actions.cancelWorkflowRun({ ...context.repo, run_id: run.id }); }
+                try { await github.request('POST /repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel', { ...context.repo, run_id: run.id }); }
                 catch (error) { if (error.status !== 409) throw error; }
               }
             }
