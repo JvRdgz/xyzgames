@@ -26,7 +26,8 @@ export async function discoverGameCover(job,cfg,{request=publicRequest,json=publ
  for(const c of candidates){try{const page=await request(c.source);const text=page.body.toString().replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<[^>]+>/g,' ');if(page.status===200&&canonical(text).includes(canonical(title))&&/video game|box art|cover art/i.test(text))verified.push(c);}catch{}}
  candidates=verified;
  if(!candidates.length){
-  const titles=[title,`${title} (video game)`];const years=[...(r.edition||'').matchAll(/\b(19\d{2}|20\d{2})\b/g)].map(m=>m[1]);for(const year of years)titles.push(`${title} (${year} video game)`);
+  const articleCase=title===title.toUpperCase()?title.charAt(0)+title.slice(1).toLowerCase():title;
+  const titles=[...new Set([title,articleCase,`${title} (video game)`,`${articleCase} (video game)`])];const years=[...(r.edition||'').matchAll(/\b(19\d{2}|20\d{2})\b/g)].map(m=>m[1]);for(const year of years)titles.push(`${title} (${year} video game)`);
   const params={action:'query',format:'json',redirects:'1',prop:'pageimages|extracts',piprop:'original',pilicense:'any',exintro:'1',explaintext:'1',exchars:'1800'};
   try{const data=await json('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({...params,titles:titles.join('|')}));candidates=wikiCoverCandidates(Object.values(data.query?.pages||{}),title);}catch{}
   if(!candidates.length){try{const data=await json('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({...params,generator:'search',gsrsearch:'"'+title+'" video game',gsrlimit:'8'}));candidates=wikiCoverCandidates(Object.values(data.query?.pages||{}),title);}catch{}}
