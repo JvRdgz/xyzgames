@@ -1,16 +1,16 @@
 XYZ Games — comprobaciones
-Fecha: 2026-12-06 (Europe/Madrid)
+Fecha: 2026-12-07 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 76 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 81 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
 - Verificación de sintaxis JS, 51 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:a51e1ce334ffc6c12e8b8686ed0547fe2d4447cc
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47671303724
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:dcdf2115aa7ab778c4cba2a86a1faa697d745889
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47718727951
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -120,7 +120,7 @@ AGENTE SOCIAL Y MONITOR — SEGUNDA COMPROBACIÓN
 - Secret GitHub guardado por el propietario; ejecución 47668202698 correcta
   desde un runner de GitHub. Healthy true y avisos TEST de caída/recuperación
   aceptados por Telegram; workflow activo, programación configurada.
-- 76 pruebas correctas: SEO, demos, fecha diaria, atribución, alt text, cuotas,
+- 81 pruebas correctas: SEO, demos, fecha diaria, atribución, alt text, cuotas,
   publicación parcial heredada, métricas ausentes frente a cero y ventanas.
 - Instagram Creador confirmado y sugerencias de perfiles ON; bios de las tres
   redes optimizadas y persistidas, web agregada al perfil de X.
@@ -137,10 +137,28 @@ AGENTE SOCIAL Y MONITOR — SEGUNDA COMPROBACIÓN
 - Segunda revisión real guarda estrategia title-first y entrega el informe.
 - Tarea 8 /seo Doom completada por el daemon y entregada por Telegram;
   devuelve los textos de las tres redes sin crear publicaciones.
-- Cadencia del monitor: cron estándar */5 guardado en main a9cf522; no se ha
-  observado todavía una ejecución schedule, solo la prueba manual correcta.
+- Cadencia del monitor: cron estándar */5 guardado en main a9cf522; la primera
+  ejecución schedule se verificó en la revisión del 7 de diciembre (abajo).
 
 Copia final de esta revisión: xyz-state-20261206T162605Z.tar.gz.age, cifrada,
 subida y verificada en Drive. El primer servicio falló por cuota temporal de
 Drive y entregó su alerta. Tras la pausa, un nuevo servicio terminó con status 0
 y aviso de éxito entregado. Se conserva la copia anterior verificada.
+
+SELECTOR SOCIAL Y MONITOR — 2026-12-07
+- Evento schedule real 47712495251 correcto: healthy true, cero fallos, sin
+  alertas porque el VPS estaba sano. No acredita intervalos exactos de 5 min.
+- Imagen dcdf211 desplegada, 81 pruebas y ambos smoke tests correctos.
+- Claude por defecto, /model confirmado por el daemon (tarea 11).
+- /seo Doom con Claude real completado y entregado (tarea 12).
+- /model chatgpt completado (13), /seo Doom con Codex real completado y
+  entregado (14), sin añadir posts: el contador sigue en 15 sent.
+- /model claude vuelve al predeterminado; elección durable en SQLite.
+- Skill oficial vendorizada con MIT/pin; ig-caption e ig-human en el prompt,
+  humanización local solo de hooks y linter ejecutados antes de preparar texto.
+- El límite interno de 32 llamadas se respetó: las dos vistas previas reales
+  se ejecutaron después de su renovación UTC, sin APIs ni pagos adicionales.
+
+Cierre del selector: Claude confirmado tras reiniciar el contenedor. Copia
+xyz-state-20261207T000319Z.tar.gz.age cifrada, subida y verificada en Drive;
+servicio terminado con status 0 y aviso Telegram entregado.

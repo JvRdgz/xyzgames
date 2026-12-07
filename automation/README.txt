@@ -1,13 +1,13 @@
 XYZ GAMES — AUTOMATIZACIÓN N8N EN UNA IMAGEN DOCKER
 
-ESTADO COMPROBADO — 2026-12-06
+ESTADO COMPROBADO — 2026-12-07
 Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:a51e1ce334ffc6c12e8b8686ed0547fe2d4447cc
+  ghcr.io/jvrdgz/xyzgames-automation:dcdf2115aa7ab778c4cba2a86a1faa697d745889
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/47671303724
+  https://github.com/JvRdgz/xyzgames/actions/runs/47718727951
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -400,8 +400,8 @@ la aceptación expresa de su política por el propietario, con gasto 0 €.
 
 Monitor comprobado desde GitHub: https://github.com/JvRdgz/xyzgames/actions/runs/47668202698
 Resultado healthy=true, consecutiveFailures=0, testAlerts=true. El workflow
-está active y el cron configurado; todavía no se ha observado una ejecución
-por evento schedule durante esta comprobación. GitHub puede retrasar ese evento.
+está active y el cron configurado; la primera ejecución schedule se verificó en la revisión del 7 de diciembre
+(ver registro al final). GitHub puede retrasar ese evento.
 Fuentes: https://help.x.com/en/rules-and-policies/x-automation
 https://newsroom.tiktok.com/how-tiktok-counters-deceptive-behaviour
 https://support.buffer.com/en-us/articles/why-arent-my-instagram-posts-sending-automatically-3RJ5BbkzZv
@@ -416,3 +416,37 @@ Copia final de esta revisión: xyz-state-20261206T162605Z.tar.gz.age, cifrada,
 subida y verificada en Drive. El primer servicio falló por cuota temporal de
 Drive y entregó su alerta. Tras la pausa, un nuevo servicio terminó con status 0
 y aviso de éxito entregado. Se conserva la copia anterior verificada.
+
+SELECTOR SOCIAL — 2026-12-07
+/model consulta el agente; /model claude y /model chatgpt seleccionan el editor
+de las próximas campañas de Instagram, TikTok y X. Claude es el valor inicial;
+la elección explícita se conserva en SQLite tras reinicios. ChatGPT usa Codex
+con su sesión de suscripción. No hay fallback silencioso ni APIs de pago.
+Las campañas ya preparadas mantienen el modelo, texto e IDs aunque se cambie.
+
+Instagram Agent Skill está fijada al commit d03c56bb598be770c60b201f94237e5d1a4268a6
+con su licencia MIT en config/instagram-agent-skill. Se cargan ig-caption e
+ig-human en la petición, y se ejecutan el humanizer y linter locales. El agente
+redacta el gancho por red y elige una CTA; el adaptador conserva edición/demo,
+fecha diaria, palabras clave, créditos, hashtags, cuotas y entrega por Buffer.
+Instagram apunta a la bio y X conserva el enlace directo. El formato estático
+autorizado prevalece sobre las propuestas genéricas de la skill. Los scores
+locales de estilo son orientativos, nunca una predicción de alcance.
+La revisión social y las respuestas en borrador usan también el agente elegido;
+la búsqueda web de juegos/fuentes conserva su adaptador Codex y la integración
+web conserva Claude, sin alterar el flujo que ya funcionaba.
+
+Monitor: primer evento schedule confirmado, ejecución 47712495251 correcta,
+2026-12-06 a las 23:50 Europe/Madrid. Healthy true, consecutiveFailures 0,
+notification null y testAlerts false: comprobación automática sin falsas alertas.
+https://github.com/JvRdgz/xyzgames/actions/runs/47712495251
+El cron es best effort de GitHub: observar una ejecución no acredita intervalos
+exactos de cinco minutos. No se promete una alerta inmediata.
+
+Prueba real del selector: /model confirma Claude (tarea 11), vista previa de
+Claude entregada (12), cambio a ChatGPT (13), vista previa con Codex entregada
+(14), vuelta a Claude confirmada y entregada (15). No se añadieron posts.
+
+Cierre del selector: Claude confirmado tras reiniciar el contenedor. Copia
+xyz-state-20261207T000319Z.tar.gz.age cifrada, subida y verificada en Drive;
+servicio terminado con status 0 y aviso Telegram entregado.
