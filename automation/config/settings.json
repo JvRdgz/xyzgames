@@ -63,5 +63,6 @@
   "socialSeoEnabled": false,
   "socialGrowthEnabled": false,
   "socialMetricsIntervalHours": 24,
-  "socialGrowthReportDays": 7
+  "socialGrowthReportDays": 7,
+  "requireGameCover": false
 }

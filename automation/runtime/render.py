@@ -1,7 +1,7 @@
 """Deterministic XYZ Games social images; runs only inside the image (Pillow)."""
 import json, sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter, ImageEnhance
 
 spec = json.loads(Path(sys.argv[1]).read_text())
 out = Path(spec['output'])
@@ -18,7 +18,31 @@ def wrap(draw, text, f, width):
         else: line = next_line
     if line: lines.append(line)
     return lines
+def cover_image(width,height,portrait):
+    cover=Image.open(spec['image']); cover.load(); cover=ImageOps.exif_transpose(cover).convert('RGB')
+    # The complete cover stays visible; its blurred artwork fills the canvas.
+    background=ImageOps.fit(cover,(width,height),method=Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(28))
+    canvas=ImageEnhance.Brightness(background).enhance(0.35)
+    max_w,max_h=(int(width*.78),int(height*.68)) if portrait else (int(width*.70),int(height*.84))
+    ratio=min(max_w/cover.width,max_h/cover.height)
+    art=cover.resize((int(cover.width*ratio),int(cover.height*ratio)),Image.Resampling.LANCZOS)
+    x,y=(width-art.width)//2,(height-art.height)//2
+    shadow=Image.new('RGBA',(width,height)); sd=ImageDraw.Draw(shadow)
+    sd.rounded_rectangle((x-18,y-18,x+art.width+18,y+art.height+18),radius=18,fill=(0,0,0,180))
+    canvas=Image.alpha_composite(canvas.convert('RGBA'),shadow.filter(ImageFilter.GaussianBlur(18))).convert('RGB')
+    canvas.paste(art,(x,y)); d=ImageDraw.Draw(canvas)
+    # One brand mark, outside the cover; no second typographic game cover.
+    f=font(30 if portrait else 24,True); label='XYZ Games'; box=d.textbbox((0,0),label,font=f); bw=box[2]+38; bh=58 if portrait else 48
+    bx,by=width-bw-45,235 if portrait else 30
+    d.rounded_rectangle((bx,by,bx+bw,by+bh),radius=13,fill='#C6F36A');d.text((bx+19,by+10),label,font=f,fill='#10151D')
+    kind={'demo':'BROWSER DEMO','adaptation':'BROWSER ADAPTATION'}.get(spec.get('variant'),'BROWSER EDITION')
+    d.text((45,by+12),kind,font=font(22 if portrait else 20,True),fill='#F1F4F8')
+    footer='Play on XYZ Games';ff=font(30 if portrait else 22,True);bounds=d.textbbox((0,0),footer,font=ff)
+    d.text(((width-(bounds[2]-bounds[0]))//2, height-235 if portrait else height-40),footer,font=ff,fill='#F1F4F8')
+    return canvas
+
 def image(width, height, portrait):
+    if spec.get('style')=='game-cover' and spec.get('image'): return cover_image(width,height,portrait)
     canvas = Image.new('RGB', (width,height), '#10151D'); d = ImageDraw.Draw(canvas)
     d.rounded_rectangle((width-350,45,width-45,125),radius=18,fill='#C6F36A')
     d.text((width-325,62),'XYZ Games',font=font(39,True),fill='#10151D')

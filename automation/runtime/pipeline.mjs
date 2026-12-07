@@ -193,13 +193,13 @@ export class Pipeline {
   seo(job) {return socialSeo(job,{...this.cfg,copyStyle:this.store.get('active-social-strategy')?.copyStyle || 'title-first'});}
   async socialPlan(job,{preview=false}={}) {
     if(this.store.posts(job.id).length)return job;
-    if(!job.data.socialEditorial){
+    if(!job.data.socialEditorial || job.data.socialEditorial.version<2){
       let draft=await socialDraft(this,job);
       let check=JSON.parse(await run('python3',[fileURLToPath(new URL('./skill-lint.py',import.meta.url))],{input:JSON.stringify({draft}),timeout:30000}));
-      draft=check.draft;validateSocialDraft(draft,job.data.research.title,job.data.socialCampaign?.kind==='daily');
+      draft=check.draft;validateSocialDraft(draft,job.data.research.title,job.data.socialCampaign?.kind==='daily',job.data.research.variant);
       const planned={...job,data:{...job.data,socialEditorial:draft}};
       const seo=this.seo(planned);
-      check=JSON.parse(await run('python3',[fileURLToPath(new URL('./skill-lint.py',import.meta.url))],{input:JSON.stringify({draft,caption:seo.captions.instagram}),timeout:30000}));
+      check=JSON.parse(await run('python3',[fileURLToPath(new URL('./skill-lint.py',import.meta.url))],{input:JSON.stringify({draft,caption:seo.captions.instagram,keywords:[job.data.research.title,job.data.research.variant==='demo'?'browser demo':job.data.research.variant==='adaptation'?'browser adaptation':'browser edition']}),timeout:30000}));
       if(check.caption.verdict==='FIX')throw new Deferred('instagram_caption_lint_failed');
       const patch={socialEditorial:{...draft,lint:{caption:check.caption,human:check.human,reviewReason:'Short factual static announcement; required attribution retained. Local heuristic scores are advisory, not a platform reach prediction.'}},socialSeo:seo};
       if(preview)return {...job,data:{...job.data,...patch}};
@@ -209,8 +209,8 @@ export class Pipeline {
     return job;
   }
   async creative(job) {
-    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=await this.socialPlan(job);
-    const creative=await this.media(job,this.cfg);
+    if(this.cfg.socialSeoEnabled && (!job.data.socialSeo || job.data.socialSeo.version<2) && !this.store.posts(job.id).length)job=await this.socialPlan(job);
+    const creative=await this.media(job,this.cfg,undefined,{agents:this.agents,store:this.store});
     if(this.cfg.socialSeoEnabled && job.data.socialSeo && !this.store.posts(job.id).length)this.store.update(job.id,job.state,{socialSeo:this.seo({...job,data:{...job.data,creative}})});
     return creative;
   }
@@ -240,7 +240,7 @@ export class Pipeline {
       this.event(job,'verification_refreshed',`${job.data.research.title}: comprobación renovada antes del anuncio.`);
     }
     const configured=await this.checkChannels();
-    if(this.cfg.socialSeoEnabled && !job.data.socialSeo && !this.store.posts(job.id).length)job=await this.socialPlan(job);
+    if(this.cfg.socialSeoEnabled && (!job.data.socialSeo || job.data.socialSeo.version<2) && !this.store.posts(job.id).length)job=await this.socialPlan(job);
     const daily=job.data.socialCampaign?.kind==='daily';
     const day=daily?job.data.socialCampaign.day:new Date().toISOString().slice(0,10), key=`publications:${daily?'daily:':''}${day}`, admitted=this.store.get(key,[]);
     if (!admitted.includes(job.id)) {

@@ -15,6 +15,6 @@ payload=json.load(sys.stdin);lex=human.load_lexicon()
 for key,value in payload['draft'].items():
  if key in ['instagram','tiktok','twitter']:
   value,_=human.pass_invisible(value,lex);value,_=human.pass_typographic(value,lex);value,_=human.pass_lexical(value,lex);payload['draft'][key]=value.strip()
-checks=caption.analyse(payload['caption'],keywords=['browser games']) if payload.get('caption') else None
+checks=caption.analyse(payload['caption'],keywords=payload.get('keywords',['browser games'])) if payload.get('caption') else None
 scores,overall,verdict=detect.run(payload.get('caption') or payload['draft']['instagram'],lex)
 print(json.dumps({'draft':payload['draft'],'caption':checks,'human':{'score':overall,'verdict':verdict,'checks':scores}}))

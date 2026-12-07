@@ -22,16 +22,17 @@ export function socialSeo(job,cfg={}) {
     let body=`${lead}\n${detail}\n${url}\n${network==='tiktok'?'Follow for daily browser-game discoveries.':cta}\n${hashtags}${credit?'\n'+credit:''}`;
     if(editorial){
       const hook=editorial[network];
-      const edition=`${title}: ${variant}.${date?' Daily pick · '+date+'.':''}`;
+      const edition=hook.toLowerCase().includes(variant)?'':`${variant.charAt(0).toUpperCase()+variant.slice(1)} on XYZ Games.`;
+      const daily=date?'Daily pick · '+date:'';
       const ask=network==='twitter'?`Play: ${url}`:editorial.ask==='follow'?'Follow for browser-game discoveries.':'Play via the link in bio.';
-      body=[hook,edition,detail,ask,credit,hashtags].filter(Boolean).join('\n\n');
+      body=[hook,edition,daily,ask,credit,hashtags].filter(Boolean).join('\n\n');
     }
     if(network==='twitter' && body.length>280)body=`${date?`Today's browser pick (${date}): `:''}${title.slice(0,75)} — ${variant}.\nPlay in your browser: ${url}\n${hashtags}${credit?'\n'+credit:''}`;
     if(network==='twitter' && body.length>280)body=`${date?`Daily pick ${date}: `:''}${title.slice(0,50)} — ${variant}.\n${url}${credit?'\n'+credit:''}`;
     if(network==='twitter' && body.length>280)throw Error('seo_caption_credit_exceeds_limit');
     captions[network]=body;
   }
-  return {version:1,keywords:[title,'browser games',...(genre?[genre[0]+' games']:[]),...(retro?['retro gaming']:[])],hashtags:tags,captions,
+  return {version:2,keywords:[title,'browser games',...(genre?[genre[0]+' games']:[]),...(retro?['retro gaming']:[])],hashtags:tags,captions,
     overlay:{headline:date?'TODAY’S BROWSER GAME':'PLAY IN YOUR BROWSER',subtitle:(genre?genre[0].toUpperCase()+' · ':'')+'BROWSER EDITION'},
     altText:`XYZ Games graphic showing the title ${title}, promoting its ${variant}, with XYZ Games branding.`,
     restrictions:['No unsupported full-game, native-console emulation or gameplay-tested claims.','No invented popularity, followers or reach guarantees.','No irrelevant trending hashtags or automated engagement farming.']};
