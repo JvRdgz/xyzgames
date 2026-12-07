@@ -19,6 +19,7 @@ export class Store {
       CREATE TABLE IF NOT EXISTS operations(id TEXT PRIMARY KEY, stage TEXT, status TEXT, result TEXT, created_at INTEGER, updated_at INTEGER);
       CREATE UNIQUE INDEX IF NOT EXISTS one_operation ON operations(status) WHERE status='running';
       CREATE TABLE IF NOT EXISTS kv(key TEXT PRIMARY KEY,value TEXT NOT NULL);`);
+    if(!this.db.prepare('PRAGMA table_info(events)').all().some(c=>c.name==='muted'))this.db.exec('ALTER TABLE events ADD COLUMN muted INTEGER NOT NULL DEFAULT 0');
   }
   close() { this.db.close(); }
   recover() {
@@ -58,7 +59,14 @@ export class Store {
   event(jobId, action, message) {
     return this.db.prepare('INSERT INTO events(job_id,action,message,created_at) VALUES(?,?,?,?)').run(jobId, action, message, Date.now()).lastInsertRowid;
   }
-  pendingEvents(limit = 20) { return this.db.prepare('SELECT * FROM events WHERE delivered=0 AND next_at<=? ORDER BY id LIMIT ?').all(Date.now(), limit); }
+  eventOnce(key,jobId,action,message) {
+    this.db.exec('BEGIN IMMEDIATE');
+    try {if(this.get(key)){this.db.exec('COMMIT');return false;}this.event(jobId,action,message);this.set(key,true);this.db.exec('COMMIT');return true;}
+    catch(e){this.db.exec('ROLLBACK');throw e;}
+  }
+  muteEvent(id){this.db.prepare('UPDATE events SET muted=1 WHERE id=? AND delivered=0').run(id);}
+  muteRoutineEvents(){this.db.exec("UPDATE events SET muted=1 WHERE delivered=0 AND muted=0 AND action NOT IN ('game_validated','complete','task_reply')");}
+  pendingEvents(limit = 20) { return this.db.prepare('SELECT * FROM events WHERE delivered=0 AND muted=0 AND next_at<=? ORDER BY id LIMIT ?').all(Date.now(), limit); }
   delivered(id) { this.db.prepare('UPDATE events SET delivered=1 WHERE id=?').run(id); }
   retryEvent(id) { this.db.prepare('UPDATE events SET attempts=attempts+1,next_at=? WHERE id=?').run(Date.now() + 300_000, id); }
   post(id, network) { const r = this.db.prepare('SELECT * FROM posts WHERE job_id=? AND network=?').get(id, network); return r ? { ...r, data: JSON.parse(r.data) } : null; }
@@ -76,6 +84,6 @@ export class Store {
   summary() {
     return { jobs: this.db.prepare('SELECT state,count(*) AS count FROM jobs GROUP BY state').all(),
       posts: this.db.prepare('SELECT state,count(*) AS count FROM posts GROUP BY state').all(),
-      pendingNotifications: this.db.prepare('SELECT count(*) AS count FROM events WHERE delivered=0').get().count };
+      pendingNotifications: this.db.prepare('SELECT count(*) AS count FROM events WHERE delivered=0 AND muted=0').get().count };
   }
 }

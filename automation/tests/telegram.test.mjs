@@ -42,8 +42,8 @@ test('simple commands do not call a model; unsupported text cannot execute a she
  const task=bot.add('bad','run rm -rf /');await bot.tick();assert.equal(calls,1);assert.equal(bot.task(task.id).result.text,'No puedo ejecutar comandos del servidor.');
  assert.equal(simpleIntent('/publicar GTA IV').title,'GTA IV');
 });
-test('pipeline activity serializes tasks and a completed task is never replayed',async t=>{
- const {bot,p}=fixture(t);const task=bot.add('s','/estado');p.running='n8n';await bot.tick();assert.equal(bot.task(task.id).status,'queued');p.running=null;
+test('conversation stays responsive during pipeline activity and completed replies are not replayed',async t=>{
+ const {bot,p}=fixture(t);const task=bot.add('s','/estado');p.running='n8n';await bot.tick();assert.equal(bot.task(task.id).status,'completed');assert.equal(p.running,'n8n');p.running=null;
  await bot.tick();await bot.tick();assert.equal(bot.task(task.id).status,'completed');assert.equal(p.running,null);
 });
 test('ambiguous request receives a question without creating posts',async t=>{

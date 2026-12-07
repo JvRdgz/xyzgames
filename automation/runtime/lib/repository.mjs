@@ -59,8 +59,8 @@ export class Repository {
     }
     return root;
   }
-  async snapshot() {
-    const root=await this.checkout('_catalog');
+  async snapshot(id='_catalog') {
+    const root=await this.checkout(id);
     await this.git(['fetch','--depth','1','origin',this.cfg.branch],root,true);
     await this.git(['reset','--hard','FETCH_HEAD'],root);
     return root;

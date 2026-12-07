@@ -1,3 +1,6 @@
+import {AsyncLocalStorage} from 'node:async_hooks';
+const budgetContext=new AsyncLocalStorage();
+export const conversationCall=fn=>budgetContext.run('conversation',fn);
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { run, cleanEnv } from './process.mjs';
@@ -23,9 +26,10 @@ export const implementationSchema = obj({ title: str, edition: str,
 export class Agents {
   constructor(cfg, store, runner = run) { this.cfg = cfg; this.store = store; this.run = runner; }
   budget() {
-    const key = `agent-calls:${new Date().toISOString().slice(0,10)}`;
+    const conversation=budgetContext.getStore()==='conversation';
+    const key = `${conversation?'conversation-calls':'agent-calls'}:${new Date().toISOString().slice(0,10)}`;
     const count = this.store.get(key, 0);
-    if (count >= this.cfg.maxAgentCallsPerDay) throw new Deferred('daily_agent_budget');
+    if (!conversation && count >= this.cfg.maxAgentCallsPerDay) throw new Deferred('daily_agent_budget');
     this.store.set(key, count + 1);
   }
   async ask(provider, jobId, name, prompt, schema, images = [], {webSearch=false} = {}) {

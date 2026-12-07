@@ -65,6 +65,7 @@ export class Pipeline {
       try {
         const output=await this[stage](job);
         if (stage!=='monitor' && stage!=='publish') this.store.update(job.id,NEXT[stage],{[FIELD[stage]]:output,lastError:null});
+        if(stage==='verify' && output.result==='page_accessible')this.announceValidGame(this.store.job(job.id));
         if (stage!=='monitor' && stage!=='publish') this.event(job,stage,`${job.data.research?.title || job.data.title}: ${stage} completado.`);
         result.push({id:job.id,ok:true});
       } catch(e) {
@@ -174,6 +175,10 @@ export class Pipeline {
     const root=await this.repository.snapshot();
     if (knownGame(root,r) || !this.store.claimTitle(job.id,r.title)) throw new Rejected('already_cataloged_or_discovered');
     return r;
+  }
+  announceValidGame(job) {
+    if(job.data.manualCatalog || !job.data.research || job.data.evidence?.result!=='page_accessible')return false;
+    return this.store.eventOnce(`notice:valid:${job.id}`,job.id,'game_validated',`Nuevo juego válido: ${job.data.research.title}\nEdición: ${job.data.research.edition || job.data.research.variant}\n${job.data.research.launchUrl}`);
   }
   async verify(job) { return checkLaunchPage(this,job); }
   async implement(job) {
@@ -311,9 +316,10 @@ export class Pipeline {
       } catch(e) { this.event(job,'monitor_error',`${post.network}: no se pudo consultar la publicación (${e.code || 'provider_unavailable'}).`); }
     }
     const expected=NETWORKS.map(network=>[network,this.cfg.channels[network]]).filter(([,id])=>id);
-    if (expected.length && expected.every(([n])=>this.store.post(job.id,n)?.state==='sent')) {
+    if (expected.length===NETWORKS.length && NETWORKS.every(n=>this.store.post(job.id,n)?.state==='sent')) {
       this.store.update(job.id,'complete',{completedAt:new Date().toISOString()});
-      this.event(job,'complete',`${job.data.research.title}: incorporación y publicaciones completadas.`);
+      const links=NETWORKS.map(n=>`${n==='twitter'?'X':n==='instagram'?'Instagram':'TikTok'}: ${this.store.post(job.id,n).data.url || 'publicación confirmada'}`).join('\n');
+      this.store.eventOnce(`notice:complete:${job.id}`,job.id,'complete',`${job.data.research.title}: publicado en las tres redes.\n${links}`);
     } else if (expected.some(([n])=>{
       const post=this.store.post(job.id,n);
       return post?.state==='failed' || (post?.state==='rejected' && post.data.attempts>=this.cfg.maxAttemptsPerStage);
@@ -333,11 +339,14 @@ export class Pipeline {
     this.notifying=true;
     let count=0;
     try {
+    this.store.muteRoutineEvents();
     for (const event of this.store.pendingEvents()) {
+      if(event.action==='complete' && !NETWORKS.every(n=>this.store.post(event.job_id,n)?.state==='sent')){this.store.muteEvent(event.id);continue;}
+      if(event.action==='game_validated' && this.store.job(event.job_id)?.state==='rejected'){this.store.muteEvent(event.id);continue;}
       try {
         const response=await this.fetch(`https://api.telegram.org/bot${e.TELEGRAM_BOT_TOKEN}/sendMessage`,{
           method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({chat_id:e.TELEGRAM_CHAT_ID,text:`XYZ Games · ${event.action}\n${event.message}\nEvento #${event.id}`,disable_web_page_preview:true}),
+          body:JSON.stringify({chat_id:e.TELEGRAM_CHAT_ID,text:event.message,disable_web_page_preview:true}),
           signal:AbortSignal.timeout(15_000),redirect:'error',
         });
         if (!response.ok || !(await response.json()).ok) throw new Error();

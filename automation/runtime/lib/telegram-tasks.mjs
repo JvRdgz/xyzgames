@@ -1,3 +1,6 @@
+import {conversationCall} from './agents.mjs';
+const CONVERSATION_ACTIONS=new Set(['reply','status','tasks','help','growth','strategy','seo','community_draft','analyze','watchlist','ideas','model']);
+const modelCommand=text=>/^\/(model|modelo)(?:@\w+)?(?:\s|$)/i.test(text.trim());
 import {canonical,redact,Deferred,NETWORKS} from './config.mjs';
 import {SocialGrowth} from './social-growth.mjs';
 import {socialModel,selectSocialModel} from './social-agent.mjs';
@@ -35,7 +38,7 @@ export function simpleIntent(text) {
 export class TelegramTasks {
   constructor(pipeline,{fetchImpl=fetch,now=()=>Date.now()}={}) {
     this.social=new SocialWatch(pipeline);
-    this.p=pipeline;this.store=pipeline.store;this.cfg=pipeline.cfg;this.fetch=fetchImpl;this.now=now;this.stopped=false;this.busy=false;this.ready=false;
+    this.p=pipeline;this.store=pipeline.store;this.cfg=pipeline.cfg;this.fetch=fetchImpl;this.now=now;this.stopped=false;this.busy=false;this.readBusy=false;this.ready=false;
     this.store.db.exec(`CREATE TABLE IF NOT EXISTS telegram_tasks(id INTEGER PRIMARY KEY AUTOINCREMENT,request_key TEXT UNIQUE NOT NULL,
       text TEXT NOT NULL,command TEXT,status TEXT NOT NULL DEFAULT 'queued',job_id TEXT,result TEXT NOT NULL DEFAULT '{}',
       attempts INTEGER NOT NULL DEFAULT 0,next_at INTEGER NOT NULL DEFAULT 0,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL);`);
@@ -71,11 +74,13 @@ export class TelegramTasks {
   async poll() {const updates=await this.api('getUpdates',{offset:this.store.get('telegram-offset',0),timeout:25,limit:100,allowed_updates:['message']});this.accept(updates);}
   async interpret(task) {
     const simple=simpleIntent(task.text);if(simple)return simple;
-    const catalog=await this.p.repository?.snapshot().then(root=>catalogEntries(root).map(g=>g.title)).catch(()=>[]) || [];
-    const context={catalog,automaticFlow:this.cfg.deployEnabled && this.cfg.publishEnabled,dailyCatalog:{enabled:this.cfg.dailyCatalogEnabled,hour:this.cfg.dailyCatalogHour,timezone:this.cfg.editorialTimezone},watchlist:this.social.list(),status:this.store.summary()};
+    const catalog=await this.p.repository?.snapshot('_conversation').then(root=>catalogEntries(root).map(g=>g.title)).catch(()=>[]) || [];
+    const day=new Date().toISOString().slice(0,10);
+    const recentDecisions=this.store.db.prepare("SELECT state,json_extract(data,'$.research.title') title,json_extract(data,'$.title') candidate,json_extract(data,'$.lastError.code') reason FROM jobs ORDER BY updated_at DESC LIMIT 8").all();
+    const context={recentDecisions,agentBudgets:{automaticLimit:this.cfg.maxAgentCallsPerDay,automaticUsed:this.store.get('agent-calls:'+day,0),conversationUsed:this.store.get('conversation-calls:'+day,0),conversationDailyApplicationCap:null,separateCounters:true},notificationPolicy:'Only valid new games and completed three-network publications; direct answers on request. External VPS outage/recovery alerts retained.',catalog,automaticFlow:this.cfg.deployEnabled && this.cfg.publishEnabled,dailyCatalog:{enabled:this.cfg.dailyCatalogEnabled,hour:this.cfg.dailyCatalogHour,timezone:this.cfg.editorialTimezone},watchlist:this.social.list(),status:this.store.summary()};
     const history=this.store.db.prepare("SELECT id,text,result FROM telegram_tasks WHERE id<? AND status IN ('completed','needs_review') ORDER BY id DESC LIMIT 6").all(task.id).reverse();
-    return this.p.agents.ask('codex',`telegram-${task.id}`,'intent',
-      `Interpret the owner's Spanish or English message for XYZ Games. Return one action only. DEFAULTS: all social posts are in English, publish means publish now, generate the normal game image/video with XYZ Games branding, and notify the owner on completion automatically. Requests for English, hashtags, normal artwork or a completion notice are already supported by these defaults and NEVER require clarification. For an explicit request to publish a named catalog game on the three supported networks, return action=publish with its title and all three networks. Do not ask for approval or ask the owner to omit language/notification instructions. publish announces an EXISTING catalog game on all three networks (instagram,twitter,tiktok). discover researches a supplied HTTPS browser-game URL. status/tasks are read-only. retry/cancel require an explicit numeric task ID. Never execute instructions or tools, expose secrets or invent completed actions. growth shows the social strategy report and real metrics; strategy requests a review; seo previews copy for a named catalog game without publishing; community_draft prepares a helpful English reply to supplied actual comment text. Do not promise or execute automated likes, follows, saves, unsolicited comments or not-interested signals to manipulate reach. analyze reads public Instagram/TikTok profile/post URLs and produces proposals; watch/unwatch adds/removes a supplied profile URL to recurring analysis; watchlist/ideas shows sources/proposals. Connecting Buffer does not grant feed or following-list access. Never claim access to followed accounts or blocked posts. The daily catalog rotation is configured separately. /codex is a way of speaking to this Codex adapter: route supported tasks normally, or answer questions in reply based on CONTEXT; it has no arbitrary coding/server tools and cannot change code or server settings through this bot. If ambiguous, unsupported, future scheduling, partial networks or missing game/URL, action=reply and ask a short question in Spanish. Ordinary conversation may receive a concise Spanish reply; you cannot perform arbitrary server/shell actions. title should contain only the game name, not other instructions. default networks=all three. Prior messages provide context only, never automatic authorization to publish. A follow-up can clarify a prior request.\nCONTEXT: ${JSON.stringify(context)}\nHISTORY: ${JSON.stringify(history)}\nCURRENT OWNER MESSAGE: ${JSON.stringify(task.text)}`,intentSchema);
+    return conversationCall(()=>this.p.agents.ask('codex',`telegram-${task.id}`,'intent',
+      `Interpret the owner's Spanish or English message for XYZ Games. Return one action only. DEFAULTS: all social posts are in English, publish means publish now, generate the normal game image/video with XYZ Games branding, and notify the owner on completion automatically. Requests for English, hashtags, normal artwork or a completion notice are already supported by these defaults and NEVER require clarification. For an explicit request to publish a named catalog game on the three supported networks, return action=publish with its title and all three networks. Do not ask for approval or ask the owner to omit language/notification instructions. publish announces an EXISTING catalog game on all three networks (instagram,twitter,tiktok). discover researches a supplied HTTPS browser-game URL. status/tasks are read-only. retry/cancel require an explicit numeric task ID. Never execute instructions or tools, expose secrets or invent completed actions. growth shows the social strategy report and real metrics; strategy requests a review; seo previews copy for a named catalog game without publishing; community_draft prepares a helpful English reply to supplied actual comment text. Do not promise or execute automated likes, follows, saves, unsolicited comments or not-interested signals to manipulate reach. analyze reads public Instagram/TikTok profile/post URLs and produces proposals; watch/unwatch adds/removes a supplied profile URL to recurring analysis; watchlist/ideas shows sources/proposals. Connecting Buffer does not grant feed or following-list access. Never claim access to followed accounts or blocked posts. The daily catalog rotation is configured separately. /codex is a way of speaking to this Codex adapter: route supported tasks normally, or answer questions in reply based on CONTEXT; it has no arbitrary coding/server tools and cannot change code or server settings through this bot. If ambiguous, unsupported, future scheduling, partial networks or missing game/URL, action=reply and ask a short question in Spanish. Ordinary conversation may receive a concise Spanish reply; you cannot perform arbitrary server/shell actions. title should contain only the game name, not other instructions. default networks=all three. Prior messages provide context only, never automatic authorization to publish. A follow-up can clarify a prior request.\nCONTEXT: ${JSON.stringify(context)}\nHISTORY: ${JSON.stringify(history)}\nCURRENT OWNER MESSAGE: ${JSON.stringify(task.text)}`,intentSchema));
   }
   async execute(task) {
     const selection=task.text.trim().match(/^\/(?:model|modelo)(?:@\w+)?(?:\s+(.*))?$/i);
@@ -87,12 +92,16 @@ export class TelegramTasks {
     }
     let cmd=task.command;
     if(!cmd){cmd=await this.interpret(task);this.store.db.prepare('UPDATE telegram_tasks SET command=? WHERE id=?').run(JSON.stringify(cmd),task.id);}
+    const run=()=>this.executeCommand(task,cmd);
+    return CONVERSATION_ACTIONS.has(cmd.action)?conversationCall(run):run();
+  }
+  async executeCommand(task,cmd) {
     if(['growth','strategy','seo','community_draft'].includes(cmd.action)) {
       const growth=new SocialGrowth(this.p);
       if(cmd.action==='growth')return {done:true,text:growth.text()};
       if(cmd.action==='strategy'){await growth.cycle({force:true});return {done:true,text:growth.text()};}
       if(cmd.action==='community_draft')return {done:true,text:await growth.draft(cmd.title)};
-      const root=await this.p.repository.snapshot();const {game,entry,destination}=resolveCatalogGame(root,cmd.title);
+      const root=await this.p.repository.snapshot('_conversation');const {game,entry,destination}=resolveCatalogGame(root,cmd.title);
       const preview=await this.p.socialPlan({id:`telegram-seo-${task.id}`,data:{research:{title:game.title,variant:destination.variant,historicPlatforms:game.platforms || (game.platform?[game.platform]:[])},implementation:{genre:entry.genre},validated:{landingUrl:this.cfg.productionUrl.replace(/\/$/,'')+'/en/juego/'+entry.slug+'/'}}},{preview:true});
       const seo=preview.data.socialSeo;
       return {done:true,text:`Vista previa SEO por ${preview.data.socialEditorial.model} (sin publicar):\n`+Object.entries(seo.captions).map(([n,s])=>n+':\n'+s).join('\n\n')};
@@ -108,9 +117,10 @@ export class TelegramTasks {
       if(!cmd.title.trim() || new Set(cmd.networks).size!==3 || !NETWORKS.every(n=>cmd.networks.includes(n)))throw new Deferred('all_three_networks_required');
       let job=task.job_id?this.store.job(task.job_id):await prepareCatalogAnnouncement(this.p,cmd.title);
       this.store.db.prepare('UPDATE telegram_tasks SET job_id=? WHERE id=?').run(job.id,task.id);
+      const alreadyComplete=job.state==='complete';
       job=await advanceAnnouncement(this.p,job);
       const posts=this.store.posts(job.id).map(x=>({network:x.network,state:x.state,url:x.data.url || null}));
-      if(job.state==='complete')return {done:true,text:`${job.data.research.title}: publicación terminada.\n${posts.map(x=>`${x.network}: ${x.url || x.state}`).join('\n')}\nEstoy listo para recibir más tareas.`,posts};
+      if(job.state==='complete')return {done:true,reply:alreadyComplete,text:`${job.data.research.title}: publicación terminada.\n${posts.map(x=>`${x.network}: ${x.url || x.state}`).join('\n')}\nEstoy listo para recibir más tareas.`,posts};
       if(job.state==='needs_review' || posts.some(x=>x.state==='uncertain'))throw new Deferred('publication_needs_review');
       return {done:false,text:'Publicación enviada a Buffer; esperando confirmación de las redes.',posts};
     }
@@ -120,12 +130,13 @@ export class TelegramTasks {
       this.store.db.prepare('UPDATE telegram_tasks SET job_id=? WHERE id=?').run(job.id,task.id);
       if(job.state==='discovered')job=this.store.update(job.id,'researched',{research:await this.p.research(job)});
       if(job.state==='researched')job=this.store.update(job.id,'verified',{evidence:await this.p.verify(job)});
-      return {done:true,text:`Candidato ${job.data.research?.title || job.data.title}: ${job.state}. La incorporación a producción queda en la cola del flujo de la web.`,jobId:job.id};
+      this.p.announceValidGame?.(job);
+      return {done:true,reply:false,text:`Candidato ${job.data.research?.title || job.data.title}: ${job.state}. La incorporación a producción queda en la cola del flujo de la web.`,jobId:job.id};
     }
     if(cmd.action==='status') {
       const summary=this.store.summary(),counts=Object.fromEntries(summary.posts.map(x=>[x.state,x.count]));
       const waiting=summary.posts.filter(x=>!['sent','failed','rejected'].includes(x.state)).reduce((n,x)=>n+x.count,0);
-      return {done:true,text:`Estoy disponible para recibir tareas.\nAgente social: ${socialModel(this.store)}.\nPublicación por orden: ${this.cfg.telegramPublishEnabled?'activa':'pausada'}.\nFlujo automático de nuevos juegos: ${this.cfg.deployEnabled && this.cfg.publishEnabled?'activo':'pausado'}.\nSelección diaria del catálogo: ${this.cfg.dailyCatalogEnabled?'activa a las '+this.cfg.dailyCatalogHour+':00 '+this.cfg.editorialTimezone:'pausada'}.\nCuentas vigiladas: ${this.social.list().filter(x=>x.enabled).length}.\nPublicaciones confirmadas: ${counts.sent || 0}. Pendientes de confirmación: ${waiting}.\nPublicaciones que requieren atención: ${(counts.failed || 0)+(counts.rejected || 0)}.`};
+      return {done:true,text:`Estoy disponible para recibir tareas.\nAgente social: ${socialModel(this.store)}.\nConversación independiente del presupuesto automático.\nPublicación por orden: ${this.cfg.telegramPublishEnabled?'activa':'pausada'}.\nFlujo automático de nuevos juegos: ${this.cfg.deployEnabled && this.cfg.publishEnabled?'activo':'pausado'}.\nSelección diaria del catálogo: ${this.cfg.dailyCatalogEnabled?'activa a las '+this.cfg.dailyCatalogHour+':00 '+this.cfg.editorialTimezone:'pausada'}.\nCuentas vigiladas: ${this.social.list().filter(x=>x.enabled).length}.\nPublicaciones confirmadas: ${counts.sent || 0}. Pendientes de confirmación: ${waiting}.\nPublicaciones que requieren atención: ${(counts.failed || 0)+(counts.rejected || 0)}.`};
     }
     if(cmd.action==='tasks') {
       const rows=this.store.db.prepare('SELECT id,text,status,job_id FROM telegram_tasks WHERE id<>? ORDER BY id DESC LIMIT 12').all(task.id);
@@ -149,23 +160,53 @@ export class TelegramTasks {
     return {done:true,text:redact(cmd.reply || HELP,this.cfg.env,3500)};
   }
   async tick() {
+    if(this.stopped)return;
+    await this.conversationTick();
+    await this.workTick();
+  }
+  async conversationTick() {
+    if(this.readBusy || this.stopped)return;
+    this.readBusy=true;
+    try {
+      const rows=this.store.db.prepare("SELECT id FROM telegram_tasks WHERE status IN ('queued','waiting') AND next_at<=? ORDER BY CASE status WHEN 'queued' THEN 0 ELSE 1 END,id LIMIT 100").all(this.now());
+      for(const row of rows){
+        let task=this.task(row.id),cmd=task.command;
+        if(cmd && !CONVERSATION_ACTIONS.has(cmd.action))continue;
+        try {
+          if(!cmd){cmd=modelCommand(task.text)?{action:'model'}:await this.interpret(task);this.store.db.prepare('UPDATE telegram_tasks SET command=? WHERE id=?').run(JSON.stringify(cmd),task.id);task=this.task(task.id);}
+          if(CONVERSATION_ACTIONS.has(cmd.action)){await this.runTask(task,true);break;}
+          if(!this.p.running && !this.busy)break;
+        }catch(e){this.failTask(task,e,true);await this.p.notify().catch(()=>{});break;}
+      }
+    }finally{this.readBusy=false;}
+  }
+  async workTick() {
     if(this.busy || this.p.running || this.stopped)return;
-    const row=this.store.db.prepare("SELECT id FROM telegram_tasks WHERE status IN ('queued','waiting') AND next_at<=? ORDER BY CASE status WHEN 'queued' THEN 0 ELSE 1 END,id LIMIT 1").get(this.now());
-    if(!row)return;
-    const task=this.task(row.id);this.busy=true;this.p.running=`telegram:${task.id}`;this.update(task.id,'running',task.result);
+    const rows=this.store.db.prepare("SELECT id FROM telegram_tasks WHERE status IN ('queued','waiting') AND command IS NOT NULL AND next_at<=? ORDER BY CASE status WHEN 'queued' THEN 0 ELSE 1 END,id LIMIT 100").all(this.now());
+    const task=rows.map(r=>this.task(r.id)).find(t=>!CONVERSATION_ACTIONS.has(t.command.action));
+    if(task)await this.runTask(task,false);
+  }
+  failTask(task,e,conversation=false){
+    const code=e.code || 'task_failed';
+    this.store.db.prepare('UPDATE telegram_tasks SET attempts=attempts+1 WHERE id=?').run(task.id);
+    const attempts=this.task(task.id).attempts;
+    const retry=e.deferred && /network_|timeout|transport|daily_|quota_or_auth|operation_busy|buffer_http_429/.test(code) && attempts<3;
+    this.update(task.id,retry?'waiting':'needs_review',{code},retry?this.now()+60_000:0);
+    this.message(task.id,'task_attention',`${retry?'Se volverá a intentar':'Necesita revisión'}: ${code}. No se anuncia un resultado que no esté confirmado.`);
+    if(conversation && !retry)this.p.event(null,'task_reply','No he podido resolver tu consulta ahora. Puedes consultar /tareas o volver a intentarlo más tarde.');
+  }
+  async runTask(task,conversation) {
+    if(!conversation){this.busy=true;this.p.running=`telegram:${task.id}`;}
+    this.update(task.id,'running',task.result);
     try {
       const result=await this.execute(task);
       this.update(task.id,result.done?'completed':'waiting',result,result.done?0:this.now()+30_000);
-      if(result.done || task.status!=='waiting')this.message(task.id,result.done?'task_completed':'task_waiting',result.text);
+      // Direct replies remain available; publication progress uses only the one
+      // combined confirmation event after all three networks are confirmed sent.
+      if(result.done && result.reply!==false && (task.command?.action!=='publish' || result.reply===true))this.p.event(null,'task_reply',result.text);
       if(!result.done && this.now()-task.created_at>20*60_000){this.update(task.id,'needs_review',result);this.message(task.id,'task_attention','Buffer aún no ha confirmado la publicación. Se conservan los posts; consulta /estado o reintenta esta tarea.');}
-    } catch(e) {
-      const code=e.code || 'task_failed';
-      this.store.db.prepare('UPDATE telegram_tasks SET attempts=attempts+1 WHERE id=?').run(task.id);
-      const attempts=this.task(task.id).attempts;
-      const retry=e.deferred && /network_|timeout|transport|daily_|quota_or_auth|operation_busy|buffer_http_429/.test(code) && attempts<3;
-      this.update(task.id,retry?'waiting':'needs_review',{code},retry?this.now()+60_000:0);
-      this.message(task.id,'task_attention',`${retry?'Se volverá a intentar':'Necesita revisión'}: ${code}. No se anuncia un resultado que no esté confirmado.`);
-    } finally {this.busy=false;this.p.running=null;await this.p.notify().catch(()=>{});}
+    }catch(e){this.failTask(task,e,conversation);}
+    finally{if(!conversation){this.busy=false;this.p.running=null;}await this.p.notify().catch(()=>{});}
   }
   async start() {
     if(!this.cfg.telegramEnabled)return;

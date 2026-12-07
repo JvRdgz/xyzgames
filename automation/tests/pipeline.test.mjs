@@ -56,7 +56,9 @@ test('complete cycle persists game, uploads two assets, publishes three networks
   assert.equal(calls.created.find(p=>p.channelId==='ig').metadata.instagram.type,'reel');
   assert.deepEqual(calls.created.map(p=>p.channelId).sort(),['ig','tt','x']);
   assert.equal(calls.created.every(p=>p.schedulingType==='automatic' && p.needsApproval===false),true);
-  assert.ok(calls.messages.some(m=>m.text.includes('publicado en instagram')));
+  assert.equal(calls.messages.length,2,'only valid game and combined publication milestones');
+  assert.ok(calls.messages.some(m=>m.text.includes('Nuevo juego válido')));
+  assert.ok(calls.messages.some(m=>m.text.includes('publicado en las tres redes')));
   assert.equal(calls.messages.some(m=>/secret-/.test(m.text)),false);
   await p.stage('publish');await p.stage('monitor');await p.notify();
   assert.equal(calls.created.length,3,'another cycle cannot duplicate completed posts');
@@ -186,7 +188,7 @@ test('restart converts an in-flight create into uncertain rather than enabling a
 });
 test('Telegram outbox survives provider failure and does not mark events delivered',async t=>{
   const {p,store}=await fixture(t);
-  store.event(null,'test','Example');
+  store.event(null,'task_reply','Example');
   p.fetch=async()=>new Response('{"ok":false}',{status:500});
   assert.equal((await p.notify()).delivered,0);
   assert.equal(store.summary().pendingNotifications,1);
