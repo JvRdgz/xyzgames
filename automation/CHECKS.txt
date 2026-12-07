@@ -2,15 +2,15 @@ XYZ Games — comprobaciones
 Fecha: 2026-12-07 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 81 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 87 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
 - Verificación de sintaxis JS, 51 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:dcdf2115aa7ab778c4cba2a86a1faa697d745889
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47718727951
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:fbe927253a17eb3acefd89a1aab6e5ebf15dabec
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47723476779
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -120,7 +120,7 @@ AGENTE SOCIAL Y MONITOR — SEGUNDA COMPROBACIÓN
 - Secret GitHub guardado por el propietario; ejecución 47668202698 correcta
   desde un runner de GitHub. Healthy true y avisos TEST de caída/recuperación
   aceptados por Telegram; workflow activo, programación configurada.
-- 81 pruebas correctas: SEO, demos, fecha diaria, atribución, alt text, cuotas,
+- 76 pruebas correctas: SEO, demos, fecha diaria, atribución, alt text, cuotas,
   publicación parcial heredada, métricas ausentes frente a cero y ventanas.
 - Instagram Creador confirmado y sugerencias de perfiles ON; bios de las tres
   redes optimizadas y persistidas, web agregada al perfil de X.
@@ -162,3 +162,26 @@ SELECTOR SOCIAL Y MONITOR — 2026-12-07
 Cierre del selector: Claude confirmado tras reiniciar el contenedor. Copia
 xyz-state-20261207T000319Z.tar.gz.age cifrada, subida y verificada en Drive;
 servicio terminado con status 0 y aviso Telegram entregado.
+
+CONVERSACIÓN SEPARADA Y AVISOS REDUCIDOS — 2026-12-07
+- 87 pruebas correctas: independencia de presupuestos, aislamiento del contexto
+  asíncrono, conversación con cuota automática agotada y operación activa,
+  consultas durante publicaciones manuales, avisos conjuntos y deduplicación.
+- Solo game_validated y complete son avisos espontáneos del trabajador;
+  task_reply conserva respuestas directas a peticiones del propietario.
+- Completar requiere sent en los tres canales. No se envían candidatos,
+  descartes, pasos, reintentos, backups ni reportes sociales rutinarios.
+- Los eventos silenciados siguen en SQLite con muted=1 y delivered=0.
+- La excepción de caída/recuperación del VPS fue confirmada por el propietario:
+  el monitor externo permanece intacto.
+
+- Imagen fbe9272 desplegada, preflight de los tres canales correcto y dos
+  workflows activos. Se conservan 15 posts sent y Claude seleccionado.
+- Prueba aislada con Codex real: cuota automática 32/32, conversación responde
+  con su propio contador y conserva el lock de la operación simulada. La
+  respuesta se interceptó; cero mensajes de prueba enviados a Telegram.
+
+Verificación final: evento interno 208 silenciado (muted=1, delivered=0).
+Copia xyz-state-20261207T004434Z.tar.gz.age cifrada, subida y verificada en
+Drive; servicio status 0. Su evento quedó registrado sin aviso Telegram, como
+pide la nueva política (delivered=0). No se enviaron avisos de prueba.

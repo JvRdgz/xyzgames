@@ -5,9 +5,9 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:dcdf2115aa7ab778c4cba2a86a1faa697d745889
+  ghcr.io/jvrdgz/xyzgames-automation:fbe927253a17eb3acefd89a1aab6e5ebf15dabec
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/47718727951
+  https://github.com/JvRdgz/xyzgames/actions/runs/47723476779
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -47,7 +47,7 @@ La web existente conserva Astro + GitHub Pages; el trabajador actualiza datos.
 
 Los workflows n8n están en workflows/:
 - pipeline.json: manual o cada 30 minutos, 51 nodos, etapas y espera/polling.
-- errors.json: recoge fallos de n8n y los registra/avisa por Telegram.
+- errors.json: recoge fallos de n8n y los conserva en el registro interno.
 - infrastructure.json: comprobación manual de configuración/estado.
 Los archivos fuente se entregan desactivados; el VPS ya tiene publicados el
 planificador y el workflow de errores. No contienen tokens ni claves API.
@@ -90,9 +90,12 @@ ETAPAS IMPLEMENTADAS
     el MISMO post ID. Un create de resultado ambiguo se reconcilia buscando
     el anuncio; no se repite a ciegas. Se comprueba también antes de crear
     cada post para reducir duplicados tras restaurar una copia anterior.
-11. Cada acción genera un evento persistente y un aviso Telegram con ID.
-    Si Telegram falla, la salida pendiente se reintenta. Una respuesta perdida
-    de Telegram puede duplicar un aviso con el mismo ID; no un anuncio social.
+11. Cada acción conserva su registro interno. Telegram solo envía el hallazgo
+    de un juego validado y una confirmación conjunta tras los tres posts sent.
+    Las respuestas a preguntas/órdenes explícitas permanecen disponibles.
+    Las alertas externas de caída/recuperación del VPS se conservan por petición.
+    La salida permitida se reintenta si Telegram falla; una respuesta perdida
+    puede duplicar un aviso, nunca crear otro anuncio social.
 
 ALCANCE DEL CATÁLOGO EXISTENTE
 El catálogo actual tiene filtros PS2, PS3, PC y Otras. Los títulos PS1/PS4/Xbox/
@@ -138,7 +141,8 @@ Recrear tras editar .env:
 Conectar las tres cuentas en Buffer y verificar publicación automática.
 Para activar el flujo completo, fijar XYZ_DEPLOY_ENABLED=true y
 XYZ_PUBLISH_ENABLED=true, ejecutar ./xyz start y después ./xyz activate.
-Se mantienen las cuotas de las suscripciones: al agotarse se espera y avisa.
+Se mantienen las cuotas de las suscripciones: los errores quedan registrados;
+no generan avisos automáticos de pasos intermedios.
 La configuración por sí sola no acredita sesiones/autorizaciones válidas.
 
 CONTROLES
@@ -221,7 +225,8 @@ Instala el timer systemd xyz-games-backup.timer: cada día a las 04:15 Europe/Ma
 con hasta 5 minutos de variación. Detiene el contenedor mientras copia las SQLite
 y sesiones, y recupera su estado anterior. Solo después de una copia correcta
 borra los archivos xyz-state-*.tar.gz de más de 14 días. Registra el resultado
-en la salida Telegram persistente. El directorio y las copias son privados.
+en el registro interno persistente, sin aviso rutinario por Telegram.
+El directorio y las copias son privados.
 Se ha probado una copia completa y se ha trasladado una copia inicial al Mac.
 El respaldo externo cifrado de Google Drive está configurado y probado.
 El monitor externo tiene su secret guardado y una ejecución real de GitHub
@@ -307,7 +312,8 @@ marcar los nuevos juegos como «partida probada».
 
 Operación: ciclo cada 30 minutos, descubrimiento externo cada 6 horas, hasta
 3 juegos anunciados por día (contador UTC). El perfil del VPS permite hasta
-32 llamadas diarias de modelo, siempre con las suscripciones y sin API de pago.
+32 llamadas diarias para automatización, con las suscripciones y sin API de pago.
+La conversación tiene contador independiente, sin ese tope diario de aplicación.
 Las fuentes incluyen proyectos de navegador y búsquedas GitHub por temática.
 La investigación lee documentación enlazada, no ejecuta instrucciones de las
 fuentes. Si falta un logo específico, se genera una portada propia con el título;
@@ -339,7 +345,7 @@ o administración del servidor a través de Telegram.
 La vigilancia lee captions/datos estructurados públicos cuando se devuelven.
 Si la plataforma bloquea el feed, puede recurrir a búsqueda web alojada de
 Codex con la suscripción: resultados parciales indexados, no un feed completo.
-No se infiere recencia si la fuente no da fecha. Se notifican bloqueos, no se
+No se infiere recencia si la fuente no da fecha. Los bloqueos se registran para consulta y no se
 interpretan como «sin novedades». Hasta seis búsquedas y cuatro análisis
 programados al día, dentro del límite global de modelos. Las propuestas de
 noticias son borradores, no publicaciones automáticas ni copias de material.
@@ -374,8 +380,8 @@ se identifican y las selecciones diarias llevan fecha; los posts ya iniciados
 conservan sus textos para no alterar su conciliación/deduplicación.
 
 La estrategia usa el Codex de suscripción y config/social-growth-agent.md.
-Recoge métricas de Buffer por canal cada 24 horas y emite revisión semanal por
-Telegram. Distingue ausencia de datos de un cero y conserva sus fechas. Las
+Recoge métricas de Buffer por canal cada 24 horas y guarda una revisión semanal,
+consultable con /crecimiento. No la envía espontáneamente por Telegram. Distingue ausencia de datos de un cero y conserva sus fechas. Las
 confirmaciones locales se filtran al mismo período consultado, sin equiparar
 fecha de confirmación con fecha nativa de publicación. Puede seleccionar un
 experimento limitado de primera línea («title-first»/«play-first») que solo se
@@ -450,3 +456,32 @@ Claude entregada (12), cambio a ChatGPT (13), vista previa con Codex entregada
 Cierre del selector: Claude confirmado tras reiniciar el contenedor. Copia
 xyz-state-20261207T000319Z.tar.gz.age cifrada, subida y verificada en Drive;
 servicio terminado con status 0 y aviso Telegram entregado.
+
+CONVERSACIÓN Y AVISOS — 2026-12-07
+Las consultas se interpretan con presupuesto conversation-calls independiente.
+No tienen el tope interno de 32 llamadas, que queda en agent-calls para tareas
+automáticas. Siguen aplicándose las cuotas reales de las suscripciones.
+Consultas y trabajo tienen carriles de ejecución distintos: una operación
+activa no bloquea /estado ni las preguntas; las mutaciones/publicaciones siguen
+serializadas. El catálogo consultado por conversación tiene checkout separado.
+/model conserva Claude/Codex como antes; no se modifican los IDs de posts.
+
+Avisos espontáneos del trabajador, exclusivamente:
+1. Nuevo juego válido, después de elegibilidad, deduplicación y página accesible.
+2. Una confirmación conjunta con enlaces, después de posts sent en las tres redes.
+Ambos hitos se deduplican por campaña. Los descartes y pasos intermedios quedan
+silenciados, al igual que avisos rutinarios de backups, métricas y vigilancia.
+La respuesta directa a una consulta del propietario no es un aviso espontáneo.
+Los errores, cuotas y tareas pendientes siguen consultables mediante /estado,
+/tareas o una pregunta; no se anuncian resultados sin confirmar.
+
+Se conserva la excepción autorizada: el monitor externo de GitHub sigue avisando
+si el VPS cae y cuando se recupera. No se ha modificado su secret ni su cron.
+Los eventos silenciados conservan muted=1, delivered=0; nunca se da por enviado
+un mensaje descartado. La migración SQLite es automática al cargar la imagen.
+No se han reproducido ni reenviado las consultas antiguas 9 y 10.
+
+Verificación final: evento interno 208 silenciado (muted=1, delivered=0).
+Copia xyz-state-20261207T004434Z.tar.gz.age cifrada, subida y verificada en
+Drive; servicio status 0. Su evento quedó registrado sin aviso Telegram, como
+pide la nueva política (delivered=0). No se enviaron avisos de prueba.
