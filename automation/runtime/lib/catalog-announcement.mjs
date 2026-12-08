@@ -3,6 +3,18 @@ import {catalogEntries} from './repository.mjs';
 import {resolve} from 'node:path';
 import {checkLaunchPage} from './page-availability.mjs';
 
+export function resolveCatalogUrl(root,value,productionUrl) {
+  const url=new URL(value),site=new URL(productionUrl),editorial=readJson(resolve(root,'src/data/editorial.json')).games;
+  const normalized=value=>{const u=new URL(value);for(const key of [...u.searchParams.keys()])if(/^utm_|^(fbclid|gclid)$/.test(key))u.searchParams.delete(key);return u.href;};
+  const matches=catalogEntries(root).filter(g=>{
+    const meta=editorial[g.title];
+    if(url.origin===site.origin && meta?.slug && [`/en/juego/${meta.slug}/`,`/juego/${meta.slug}/`].includes(url.pathname.replace(/\/?$/,'/')))return true;
+    return [g.url,...(g.destinations||[]).map(d=>d.url)].filter(Boolean).some(value=>normalized(value)===normalized(url.href));
+  });
+  const unique=[...new Map(matches.map(g=>[g.title,g])).values()];
+  if(unique.length>1)throw new Rejected('catalog_game_ambiguous');
+  return unique.length?resolveCatalogGame(root,unique[0].title):null;
+}
 export function resolveCatalogGame(root,query) {
   const editorial=readJson(resolve(root,'src/data/editorial.json')).games;
   const key=canonical(query);
@@ -15,7 +27,7 @@ export function resolveCatalogGame(root,query) {
   if(!destination?.url)throw new Rejected('catalog_launch_missing');
   return {game,entry,destination};
 }
-export async function prepareCatalogAnnouncement(pipeline,query,{campaign=null}={}) {
+export async function prepareCatalogAnnouncement(pipeline,query,{campaign=null,deferProduction=false}={}) {
   const {repository,cfg,store}=pipeline;
   const root=await repository.snapshot();
   const {game,entry,destination:d}=resolveCatalogGame(root,query);
@@ -37,6 +49,7 @@ export async function prepareCatalogAnnouncement(pipeline,query,{campaign=null}=
   const data={manualCatalog:true,research,implementation:{title:game.title,edition:research.edition,genre:entry.genre,hashtags:[entry.slug.replace(/-/g,'')]},
     validated:{sha,id:entry.id,slug:entry.slug,landingUrl},deployed:{sha}};
   job=store.update(job.id,'manual_preparing',data);
+  if(deferProduction)return job;
   const production=await repository.production(job);
   return store.update(job.id,'manual_preparing',{production});
 }

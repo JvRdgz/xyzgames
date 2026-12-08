@@ -16,6 +16,7 @@ import { checkLaunchPage } from './lib/page-availability.mjs';
 import {browserPortCandidates,isBrowserGameRepository,obviousNonGameRepository} from './lib/discovery.mjs';
 
 const INPUT_STATES={research:['discovered'],verify:['researched'],implement:['verified'],validate:['implemented'],deploy:['validated'],production:['deployed'],creative:['production'],publish:['creative','publishing'],monitor:['publishing']};
+export const GAME_STAGE_FOR_STATE=Object.freeze(Object.fromEntries(Object.entries(INPUT_STATES).filter(([stage])=>stage!=='monitor').flatMap(([stage,states])=>states.map(state=>[state,stage]))));
 const NEXT={research:'researched',verify:'verified',implement:'implemented',validate:'validated',deploy:'deployed',production:'production',creative:'creative',publish:'publishing'};
 const FIELD={research:'research',verify:'evidence',implement:'implementation',validate:'validated',deploy:'deployed',production:'production',creative:'creative'};
 export class Pipeline {
@@ -76,7 +77,7 @@ export class Pipeline {
         const state=e.rejected?'rejected':(!configuration && count>=this.cfg.maxAttemptsPerStage?'needs_review':job.state);
         // A concurrent website update needs a fresh data patch and all checks again.
         const nextState=code==='repository_advanced_revalidate'?'implemented':state;
-        this.store.update(job.id,nextState,{lastError:{stage,code,at:Date.now()}},Date.now()+this.cfg.retryMinutes*60_000);
+        this.store.update(job.id,nextState,{lastError:{stage,code,at:Date.now()}},Date.now()+(code==='deployment_pending'?60_000:this.cfg.retryMinutes*60_000));
         if (job.data.lastError?.code!==code || Date.now()-job.data.lastError.at>86_400_000) this.event(job,'attention',`${job.data.research?.title || job.data.title}: ${stage} pendiente (${code}). Estado: ${nextState}.`);
         result.push({id:job.id,ok:false,code,state:nextState});
       }
