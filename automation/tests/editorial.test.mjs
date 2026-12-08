@@ -38,3 +38,14 @@ test('index fallback is explicit partial evidence and rejects other authors',asy
 test('budget deferral preserves source priority instead of starving the last account',async t=>{
  const store=new Store();t.after(()=>store.close());const w=new SocialWatch({store,cfg:{socialWatchEnabled:true,socialWatchIntervalHours:6,maxSocialSourcesPerCycle:2},event:()=>{}});w.watch('https://instagram.com/abc');w.discoverRelated=async()=>({added:0});w.analyze=async()=>{const {Deferred}=await import('../runtime/lib/config.mjs');throw new Deferred('daily_agent_budget');};await w.cycle();assert.equal(w.list()[0].last_at,0);
 });
+
+test('daily selection skips unavailable links without abandoning the date or repeating games',async t=>{
+ const store=new Store();t.after(()=>store.close());const job=store.insert({sourceUrl:'https://example.org/daily'});store.update(job.id,'manual_preparing',{research:{title:'Unavailable',launchUrl:'https://example.org/missing'}});
+ store.set('daily-catalog:2026-12-08',{day:'2026-12-08',title:'Unavailable',jobId:job.id,complete:false});
+ const p={store,cfg:{dailyCatalogEnabled:true,publishEnabled:true,dailyCatalogHour:12,editorialTimezone:'Europe/Madrid'},repository:{production:async()=>({sha:'s'})},assertPublicUrl:async()=>{},publicRequest:async()=>({status:404}),event:()=>{}};
+ const result=await dailyCatalog(p,{now:new Date('2026-12-08T18:00:00Z'),attempt:2});assert.equal(result.complete,false);assert.equal(store.job(job.id).state,'needs_review');assert.equal(store.get('daily-catalog:2026-12-08').jobId,undefined);assert.equal(store.get('daily-catalog:2026-12-08').skipped[0].title,'Unavailable');assert.equal(store.summary().posts.length,0);
+});
+test('daily selection cannot replace a candidate with a partially created social post',async t=>{
+ const store=new Store();t.after(()=>store.close());const job=store.insert({sourceUrl:'https://example.org/partial'});store.update(job.id,'manual_preparing',{research:{title:'Partial',launchUrl:'https://example.org/missing'}});store.savePost(job.id,'instagram','submitted',{postId:'existing'});store.set('daily-catalog:2026-12-08',{day:'2026-12-08',title:'Partial',jobId:job.id,complete:false});
+ const p={store,cfg:{dailyCatalogEnabled:true,publishEnabled:true,dailyCatalogHour:12,editorialTimezone:'Europe/Madrid'},repository:{production:async()=>({sha:'s'})},assertPublicUrl:async()=>{},publicRequest:async()=>({status:404}),event:()=>{}};await assert.rejects(dailyCatalog(p,{now:new Date('2026-12-08T18:00:00Z')}),/launch_page_unavailable/);assert.equal(store.get('daily-catalog:2026-12-08').jobId,job.id);assert.equal(store.post(job.id,'instagram').data.postId,'existing');
+});

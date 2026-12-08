@@ -16,25 +16,35 @@ export function chooseDailyGame(games,editorial,history,now=Date.now()) {
     .sort((a,b)=>(Math.max(0,...history.filter(h=>canonical(h.title)===canonical(a.title)).map(h=>h.at))-
       Math.max(0,...history.filter(h=>canonical(h.title)===canonical(b.title)).map(h=>h.at))) || a.title.localeCompare(b.title))[0];
 }
-export async function dailyCatalog(p,{now=new Date(),force=false}={}) {
+export async function dailyCatalog(p,{now=new Date(),force=false,attempt=0}={}) {
   const {cfg,store}=p;if(!cfg.dailyCatalogEnabled || !cfg.publishEnabled)return {enabled:false};
   const {day,hour}=localDay(now,cfg.editorialTimezone),key=`daily-catalog:${day}`;
   if(!force && hour<cfg.dailyCatalogHour)return {waitingUntilHour:cfg.dailyCatalogHour};
   let record=store.get(key);
   if(record?.complete)return record;
-  if(!record) {
+  if(!record?.jobId) {
     const root=await p.repository.snapshot(),history=store.db.prepare("SELECT data,created_at FROM jobs WHERE json_extract(data,'$.socialCampaign.kind')='daily'").all().map(r=>({title:JSON.parse(r.data).research?.title,at:r.created_at}));
     // Avoid promoting a game that has just been announced by the new-game flow.
     for(const r of store.db.prepare("SELECT data,created_at FROM jobs WHERE state='complete' AND created_at>?").all(now.getTime()-7*86_400_000))history.push({title:JSON.parse(r.data).research?.title,at:r.created_at});
     const game=chooseDailyGame(catalogEntries(root),readJson(resolve(root,'src/data/editorial.json')).games,history,now.getTime());
     if(!game)throw new Deferred('daily_catalog_no_eligible_game');
     const job=await prepareCatalogAnnouncement(p,game.title,{campaign:{kind:'daily',day}});
-    record={day,title:game.title,jobId:job.id,complete:false};store.set(key,record);
+    record={day,title:game.title,jobId:job.id,complete:false,...(record?.skipped?{skipped:record.skipped}:{})};store.set(key,record);
     p.event(job,'daily_catalog_selected',`Selección diaria del catálogo: ${game.title}. No es un anuncio de juego nuevo.`);
   }
   let job=store.job(record.jobId);
   if(job.state==='needs_review' || job.state==='rejected')return {...record,needsReview:true};
-  job=await advanceAnnouncement(p,job);
+  try {job=await advanceAnnouncement(p,job);}
+  catch(e){
+    const skippable=/^launch_page_(unavailable|interstitial)$|^artwork_(missing_cover|cover_ambiguous|cover_invalid_image)$/.test(e.code||'');
+    if(!skippable || store.posts(job.id).length)throw e;
+    store.update(job.id,'needs_review',{lastError:{stage:'daily-catalog',code:e.code,at:now.getTime()}});
+    const skipped=[...(record.skipped||[]),{title:record.title,jobId:job.id,code:e.code}];
+    store.set(key,{day,complete:false,skipped});
+    p.event(job,'daily_candidate_skipped',`${record.title}: selección diaria omitida (${e.code}); no se ha creado ninguna publicación.`);
+    if(attempt<2)return dailyCatalog(p,{now,force,attempt:attempt+1});
+    return {day,complete:false,candidatesSkipped:skipped.length};
+  }
   record={...record,complete:job.state==='complete'};store.set(key,record);
   return record;
 }

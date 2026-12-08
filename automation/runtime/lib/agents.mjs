@@ -25,16 +25,17 @@ export const implementationSchema = obj({ title: str, edition: str,
 
 export class Agents {
   constructor(cfg, store, runner = run) { this.cfg = cfg; this.store = store; this.run = runner; }
-  budget() {
+  budget(name='') {
     const conversation=budgetContext.getStore()==='conversation';
-    const key = `${conversation?'conversation-calls':'agent-calls'}:${new Date().toISOString().slice(0,10)}`;
+    const publishing=['implementation','social-copy','cover-choice'].includes(name);
+    const key = `${conversation?'conversation-calls':publishing?'publishing-calls':'agent-calls'}:${new Date().toISOString().slice(0,10)}`;
     const count = this.store.get(key, 0);
-    if (!conversation && count >= this.cfg.maxAgentCallsPerDay) throw new Deferred('daily_agent_budget');
+    if (!conversation && !publishing && count >= this.cfg.maxAgentCallsPerDay) throw new Deferred('daily_agent_budget');
     this.store.set(key, count + 1);
   }
   async ask(provider, jobId, name, prompt, schema, images = [], {webSearch=false} = {}) {
     await assertSubscription(provider,this.cfg);
-    this.budget();
+    this.budget(name);
     const dir = resolve(this.cfg.state, 'jobs', jobId);
     await mkdir(dir, { recursive: true, mode: 0o700 });
     const schemaPath = resolve(dir, `${name}.schema.json`);
