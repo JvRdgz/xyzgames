@@ -5,9 +5,9 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:fab7e90aa887c98d4ee9ee163d6012e7335e1192
+  ghcr.io/jvrdgz/xyzgames-automation:ca0dbc62a14bebaad9e5ac9b2163b06e36be2718
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/48158343283
+  https://github.com/JvRdgz/xyzgames/actions/runs/48162594523
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -628,3 +628,42 @@ se conserva completada; siguiente selección a partir del 9 de diciembre,
 
 Cierre de esta configuración: copia xyz-state-20261208T205739Z.tar.gz.age
 cifrada y verificada en Drive. Contenedor sano después del reinicio.
+
+INCORPORACIÓN COMPLETA POR TELEGRAM — 2026-12-08
+El propietario puede enviar /anadir https://URL_DEL_JUEGO, /añadir, /incorporar
+o /add, o pegar directamente un enlace HTTPS de juego. Los enlaces sueltos
+de redes sociales se interpretan aparte. El lenguaje natural distingue una
+orden de incorporación de una consulta o una instrucción negativa.
+
+La tarea add_game continúa hasta confirmar la ficha desplegada y posts sent
+en Instagram, TikTok y X: investigación, acceso a la página (sin partida),
+metadatos, validación del sitio, despliegue, confirmación de producción, portada
+y publicación. Comparte las etapas y el job persistido del flujo n8n: cada
+avance conserva progreso, cuotas e IDs y se retoma tras reinicios. No se marca
+como completada al validar el enlace ni se limita a veinte minutos de espera.
+La espera por GitHub Pages se reconsulta cada minuto; otras esperas respetan
+las cuotas y los plazos del pipeline. /estado y las consultas siguen disponibles.
+
+Si el enlace corresponde a una ficha existente (española/inglesa) o a su URL
+de juego, se reutiliza el anuncio; los parámetros de seguimiento conocidos no
+crean otra ficha. Una campaña ya completada devuelve su resultado sin nuevos
+posts. Un anuncio aún pendiente continúa conservando medios e IDs.
+Solo se aceptan destinos públicos HTTPS y las tres redes; se respetan los
+interruptores de despliegue, publicación y permiso de publicación de Telegram.
+/anadir necesita esos permisos activos; /publicar título mantiene su función
+de anunciar un juego ya existente. /buscar sigue siendo la comprobación antigua
+de candidatos: para solicitar todo el proceso, utilizar /anadir o el enlace.
+
+Cancelar antes de tramitar posts detiene también el job y evita que una fuente
+actualizada o el catálogo diario lo reactive. Una orden nueva del propietario
+puede reanudarlo. Si Buffer ya tiene posts tramitándose, /cancelar no promete
+retirarlos: conserva su seguimiento y explica que no se ha cancelado.
+Se mantiene la política de avisos: juego válido y confirmación conjunta de las
+tres redes; pasos intermedios silenciados y respuestas directas a consultas.
+
+Comprobado en el VPS: /anadir registrado, interpretación positiva/negativa con
+Codex real y reutilización de GTA IV sin escrituras externas ni posts nuevos.
+Imagen ca0dbc6; 120 pruebas Node y seis Python correctas en ambas arquitecturas.
+
+Copia de cierre: xyz-state-20261208T211954Z.tar.gz.age, cifrada y verificada
+en Google Drive; servicio success y sin avisos rutinarios.

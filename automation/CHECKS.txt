@@ -2,15 +2,15 @@ XYZ Games — comprobaciones
 Fecha: 2026-12-08 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 110 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 120 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
 - Verificación de sintaxis JS, 51 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:fab7e90aa887c98d4ee9ee163d6012e7335e1192
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/48158343283
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:ca0dbc62a14bebaad9e5ac9b2163b06e36be2718
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/48162594523
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -283,3 +283,28 @@ No se han creado posts extra: 21 sent y campaña diaria de hoy conservadas.
 Copia final xyz-state-20261208T205739Z.tar.gz.age, 100354854 bytes: subida,
 cifrada y verificada en Drive; servicio success y aviso de copia silenciado.
 Contenedor sano y monitor externo enabled/active después del reinicio.
+
+INCORPORACIÓN TELEGRAM COMPLETA — 2026-12-08
+- 120 pruebas Node y seis Python correctas; sintaxis, 51 nodos/conexiones y
+  revisión de credenciales correctos.
+- Entrada autorizada por Telegram -> investigación -> validación -> despliegue
+  pendiente -> producción -> tres posts pendientes -> confirmación completa.
+- No se ejecuta gameplay. La tarea espera durante más de veinte minutos,
+  recupera tras reinicio y no repite despliegue ni posts al repetir la URL.
+- Enlaces de fichas o juegos existentes se reutilizan sin modificar la web;
+  esperas por producción conservan el vínculo tarea/job desde el principio.
+- Cuotas agotadas dejan la tarea pendiente. Interruptores desactivados y
+  destinos privados impiden crear un juego o publicar.
+- Cancelación antes de los posts detiene el job y su reactivación automática;
+  una nueva orden explícita puede reanudarlo. No se promete retirar posts que
+  ya están en Buffer.
+- Imagen ca0dbc6 desplegada y sana; run 48162594523 correcto en AMD64/ARM64.
+- /anadir registrado realmente entre los 19 comandos de Telegram.
+- Codex real: orden positiva -> add_game; orden negativa -> reply.
+- Reutilización de GTA IV comprobada con copia aislada de los registros reales,
+  base original abierta solo para lectura: mismo job, tres redes, cero
+  escrituras externas. No se han creado publicaciones de prueba.
+
+Copia final de incorporación Telegram: xyz-state-20261208T211954Z.tar.gz.age,
+100170080 bytes, cifrada y verificada en Drive. Servicio success después de
+un fallo transitorio; aviso rutinario silenciado.
