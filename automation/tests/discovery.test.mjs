@@ -19,3 +19,8 @@ test('curated source rotates beyond known entries and an unsafe URL cannot poiso
  const p=new Pipeline(cfg,s,{repository:{snapshot:async()=>null},publicJson:async()=>({content:Buffer.from(markdown).toString('base64')}),assertPublicUrl:async url=>{if(url.includes('127.0.0.1'))throw Error('unsafe');}});
  assert.equal((await p.discover()).added.length,1);assert.equal((await p.discover()).added.length,1);assert.equal(s.jobs(['discovered'],10).length,2);
 });
+test('obvious developer tooling in the existing queue is rejected before calling a model',async t=>{
+ const s=new Store();t.after(()=>s.close());const j=s.insert({title:'Graphics',sourceUrl:'https://github.com/owner/tool',repository:'owner/tool'});let calls=0;
+ const p=new Pipeline({env:{}},s,{publicJson:async()=>({description:'A graphics middleware SDK for WebAssembly games'}),agents:{ask:async()=>{calls++;}}});
+ await assert.rejects(p.research(j),/source_not_specific_game/);assert.equal(calls,0);
+});
