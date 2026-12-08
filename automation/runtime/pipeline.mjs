@@ -95,7 +95,7 @@ export class Pipeline {
       const before=this.store.db.prepare('SELECT id FROM jobs WHERE source_key=?').get(new URL(candidate.sourceUrl).href);
       let job=this.store.insert(candidate);
       if(before && candidate.sourceVersion && candidate.sourceVersion!==job.data.sourceVersion
-        && ['rejected','needs_review'].includes(job.state) && job.data.lastError?.code!=='already_cataloged_or_discovered' && !this.store.posts(job.id).length) {
+        && ['rejected','needs_review'].includes(job.state) && !['already_cataloged_or_discovered','owner_cancelled'].includes(job.data.lastError?.code) && !this.store.posts(job.id).length) {
         this.store.db.prepare("UPDATE jobs SET state='discovered',data=?,attempts='{}',title_key=NULL,next_at=0,updated_at=? WHERE id=?")
           .run(JSON.stringify(candidate),Date.now(),job.id);
         job=this.store.job(job.id);

@@ -30,3 +30,9 @@ test('changing discovery sources takes effect immediately without resetting the 
  const p=new Pipeline(cfg,s,{repository:{snapshot:async()=>null},publicJson:async()=>{fetched++;return {name:'New game',html_url:'https://github.com/owner/new-game',homepage:'https://example.org/play/',full_name:'owner/new-game'};}});
  assert.equal((await p.discover()).added.length,1);assert.ok((await p.discover()).searchDeferredUntil);assert.equal(fetched,1);
 });
+test('a source update cannot silently resume a game cancelled by the owner',async t=>{
+ const s=new Store();t.after(()=>s.close());const job=s.insert({title:'Game',sourceUrl:'https://github.com/owner/game',sourceVersion:'v1'});s.update(job.id,'rejected',{lastError:{code:'owner_cancelled'}});
+ const cfg={sources:[{type:'github-project',repository:'owner/game'}],configDir:'/path/not-present',maxNewCandidatesPerDiscovery:5,discoveryIntervalHours:0};
+ const p=new Pipeline(cfg,s,{repository:{snapshot:async()=>null},publicJson:async()=>({name:'Game',full_name:'owner/game',html_url:'https://github.com/owner/game',homepage:'https://game.example/',pushed_at:'v2'})});
+ await p.discover();assert.equal(s.job(job.id).state,'rejected');assert.equal(s.job(job.id).data.lastError.code,'owner_cancelled');
+});
