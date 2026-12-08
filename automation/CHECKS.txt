@@ -1,16 +1,16 @@
 XYZ Games — comprobaciones
-Fecha: 2026-12-07 (Europe/Madrid)
+Fecha: 2026-12-08 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 87 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 93 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
 - Verificación de sintaxis JS, 51 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:fbe927253a17eb3acefd89a1aab6e5ebf15dabec
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47723476779
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:75612ce4ffd0966c57c6bd3f2138af23fbda6c19
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47948863558
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -185,3 +185,23 @@ Verificación final: evento interno 208 silenciado (muted=1, delivered=0).
 Copia xyz-state-20261207T004434Z.tar.gz.age cifrada, subida y verificada en
 Drive; servicio status 0. Su evento quedó registrado sin aviso Telegram, como
 pide la nueva política (delivered=0). No se enviaron avisos de prueba.
+
+PORTADAS Y DESCRIPCIONES — 2026-12-08
+- 93 pruebas: título único en prosa, etiqueta de edición obligatoria, rechazo
+  de títulos duplicados, extracción de originales de Google Imágenes, respaldo
+  identificado/caché y exclusión de secuelas/logos sin correspondencia.
+- Diferencia BLACK/Black corregida y cubierta por una prueba de coincidencia.
+- El propietario confirma solo reels con portada, sin alternar carruseles.
+- Vista previa real de BLACK con Claude: JPG vertical y horizontal, MP4 de
+  10 s validado con ffprobe; imagen vertical inspeccionada visualmente.
+- Google devuelve enablejs en el VPS; la portada de BLACK proviene del artículo
+  identificado Black (video game), con fuente y estado de búsqueda registrados.
+- Cero posts o mensajes de prueba enviados. Se conservan 18 posts sent.
+
+- Imagen final 75612ce desplegada: requireGameCover=true, tres canales listos.
+- La búsqueda de BLACK sin caché pasa con el resolver final; no depende del
+  precalentamiento usado para inspeccionar la vista previa durante la compilación.
+
+Cierre de portadas: imagen final 75612ce, 93 pruebas y dos arquitecturas
+correctas. Copia xyz-state-20261208T000117Z.tar.gz.age cifrada, subida y
+verificada en Drive; servicio status 0 y aviso rutinario silenciado.

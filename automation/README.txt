@@ -1,13 +1,13 @@
 XYZ GAMES — AUTOMATIZACIÓN N8N EN UNA IMAGEN DOCKER
 
-ESTADO COMPROBADO — 2026-12-07
+ESTADO COMPROBADO — 2026-12-08
 Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:fbe927253a17eb3acefd89a1aab6e5ebf15dabec
+  ghcr.io/jvrdgz/xyzgames-automation:75612ce4ffd0966c57c6bd3f2138af23fbda6c19
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/47723476779
+  https://github.com/JvRdgz/xyzgames/actions/runs/47948863558
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -73,11 +73,13 @@ ETAPAS IMPLEMENTADAS
    Un push de respuesta perdida se reconoce por el SHA remoto.
 7. Se espera al workflow deploy.yml de ese SHA y se comprueba que la ficha
    pública inglesa devuelve el título y el enlace de lanzamiento esperados.
-8. Se busca un logo PD-textlogo del juego exacto en Wikimedia Commons o se
-   utiliza material con permiso en media-rights.json. Se genera JPG 1080x1920,
-   JPG 1200x675 para X y MP4 vertical de 10 s con marca XYZ Games.
-   Si falta un logo autorizado, el perfil actual genera una portada original
-   con el título (allowTypographicFallback), sin atribuirla al editor del juego.
+8. Los reels nuevos usan una portada identificada del juego, con el logo de
+   XYZ Games en una esquina y fondo derivado de esa misma imagen. Se intenta
+   Google Imágenes y, si pide JavaScript/bloquea el acceso, se consulta una
+   fuente identificada del juego. Se registran fuente, búsqueda y procedencia;
+   no se presenta una portada protegida como dominio público. El perfil del VPS
+   exige requireGameCover=true: no sustituye una portada ausente por tipografía.
+   Se generan JPG 1080x1920, JPG 1200x675 para X y MP4 vertical de 10 s.
    La música solo se incorpora si hay un archivo y permiso registrado; si no,
    se usa una pista silenciosa. No se busca ni descarga un soundtrack sin permiso.
 9. Se suben archivos directamente al servicio de uploads de Buffer (tus), se
@@ -316,7 +318,7 @@ Operación: ciclo cada 30 minutos, descubrimiento externo cada 6 horas, hasta
 La conversación tiene contador independiente, sin ese tope diario de aplicación.
 Las fuentes incluyen proyectos de navegador y búsquedas GitHub por temática.
 La investigación lee documentación enlazada, no ejecuta instrucciones de las
-fuentes. Si falta un logo específico, se genera una portada propia con el título;
+fuentes. En la configuración actual del VPS se exige una portada del juego;
 la procedencia se registra y no se inventan licencias de imágenes.
 La identidad de los anuncios se comparte con las órdenes de Telegram para no
 duplicar un juego ya anunciado automáticamente.
@@ -485,3 +487,26 @@ Verificación final: evento interno 208 silenciado (muted=1, delivered=0).
 Copia xyz-state-20261207T004434Z.tar.gz.age cifrada, subida y verificada en
 Drive; servicio status 0. Su evento quedó registrado sin aviso Telegram, como
 pide la nueva política (delivered=0). No se enviaron avisos de prueba.
+
+PORTADAS Y DESCRIPCIONES — 2026-12-08
+El propietario confirma solo reels con portada, sin alternar carruseles.
+requireGameCover=true obliga a obtener la portada; los logos y la tipografía
+original dejan de ser sustitutos automáticos en producción. La búsqueda de
+Google Imágenes ha devuelto una pantalla enablejs desde el VPS; el respaldo
+por fuente identificada se probó con la portada de BLACK (Black, video game).
+Los casos con varios juegos/ediciones requieren selección del agente elegido;
+no se aceptan secuelas, logos de franquicia ni resultados sin identidad fiable.
+La imagen seleccionada y su procedencia se guardan en la caché persistente.
+La ficha web conserva su tratamiento de imágenes independiente.
+
+La redacción v2 genera un texto breve coherente, con el título una sola vez en
+la prosa y el tipo de edición integrado en la frase. Ya no se añade una segunda
+línea título: edición ni otro párrafo genérico que repita la misma idea.
+El linter recibe como términos de búsqueda el juego y su edición de navegador,
+sin forzar la cadena genérica «browser games» si empeora la naturalidad.
+Se conservan CTA única, hashtags pertinentes y créditos cuando proceden.
+Los posts ya enviados o con una creación iniciada conservan su texto/IDs.
+
+Cierre de portadas: imagen final 75612ce, 93 pruebas y dos arquitecturas
+correctas. Copia xyz-state-20261208T000117Z.tar.gz.age cifrada, subida y
+verificada en Drive; servicio status 0 y aviso rutinario silenciado.
