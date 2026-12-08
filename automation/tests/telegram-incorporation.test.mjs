@@ -91,3 +91,48 @@ test('cancellation never claims to withdraw already-submitted social publication
  for(let i=0;i<8;i++){await bot.tick();advance();}
  assert.equal(calls.created.length,3);const cancel=bot.add('cancel-submitted','/cancelar '+task.id);await bot.tick();assert.equal(bot.task(task.id).status,'waiting');assert.match(bot.task(cancel.id).result.text,/No se ha cancelado/);assert.equal(store.posts(bot.task(task.id).job_id).length,3);
 });
+
+test('temporary research outages beyond three attempts resume and finish without owner retry, even after restart',async t=>{
+ const {bot,p,store,calls,remote,advance}=await fixture(t);remote.pendingDeploy=false;remote.sent=true;
+ const research=p.research.bind(p);let failures=0;p.research=async job=>{if(failures++<4)throw new Deferred('network_request_failed');return research(job);};
+ const task=bot.add('long-outage','https://game.example/play/');
+ for(let i=0;i<4;i++){await bot.tick();const current=bot.task(task.id);assert.equal(current.status,'waiting');assert.equal(store.job(current.job_id).state,'discovered');advance(Math.max(31_000,(bot.task(task.id).next_at||0)-Date.now()+1000));}
+ bot.recover();for(let i=0;i<10;i++){await bot.tick();advance(Math.max(31_000,(bot.task(task.id).next_at||0)-Date.now()+1000));}
+ assert.equal(bot.task(task.id).status,'completed');assert.equal(calls.deploy,1);assert.equal(calls.created.length,3);assert.equal(calls.messages.length,2);
+});
+test('outages before job creation preserve the Telegram request beyond three failures',async t=>{
+ const {bot,p,calls,remote,advance}=await fixture(t);remote.pendingDeploy=false;remote.sent=true;
+ const snapshot=p.repository.snapshot;let failures=0;p.repository.snapshot=async(...args)=>{if(failures++<4)throw new Deferred('network_request_failed');return snapshot(...args);};
+ const task=bot.add('snapshot-outage','/anadir https://game.example/play/');
+ for(let i=0;i<4;i++){await bot.tick();assert.equal(bot.task(task.id).status,'waiting');assert.equal(bot.task(task.id).job_id,null);advance(Math.max(31_000,(bot.task(task.id).next_at||0)-Date.now()+1000));}
+ for(let i=0;i<10;i++){await bot.tick();advance(Math.max(31_000,(bot.task(task.id).next_at||0)-Date.now()+1000));}
+ assert.equal(bot.task(task.id).status,'completed');assert.equal(calls.created.length,3);
+});
+test('disconnected channel waits past three attempts and resumes all networks when restored',async t=>{
+ const {bot,p,store,calls,remote,advance}=await fixture(t);remote.pendingDeploy=false;remote.sent=true;
+ let connected=false;const channels=p.buffer.channels;p.buffer.channels=async()=> (await channels()).map(c=>({...c,isDisconnected:c.service==='instagram'&&!connected}));
+ const task=bot.add('channel-outage','https://game.example/play/');
+ for(let i=0;i<12;i++){await bot.tick();advance(Math.max(31_000,(bot.task(task.id).next_at||0)-Date.now()+1000));}
+ const id=bot.task(task.id).job_id;assert.equal(bot.task(task.id).status,'waiting');assert.equal(store.job(id).state,'creative');assert.ok(store.job(id).attempts.publish>3);assert.equal(calls.created.length,0);
+ connected=true;await bot.tick();assert.equal(bot.task(task.id).status,'completed');assert.equal(calls.created.length,3);assert.equal(calls.messages.length,2);
+});
+test('permanent website validation failures retain the safety gate instead of deploying unchecked data',async t=>{
+ const {bot,p,store,calls,advance}=await fixture(t);p.repository.validate=async()=>{throw new Deferred('website_check_failed:test');};
+ const task=bot.add('invalid-site','https://game.example/play/');
+ for(let i=0;i<8;i++){await bot.tick();advance(Math.max(31_000,(bot.task(task.id).next_at||0)-Date.now()+1000));}
+ assert.equal(bot.task(task.id).status,'needs_review');assert.equal(store.job(bot.task(task.id).job_id).state,'needs_review');assert.equal(calls.deploy,0);assert.equal(calls.created.length,0);
+});
+
+test('a linked recoverable job moved aside by an older worker resumes automatically with existing progress',async t=>{
+ const {bot,store,calls,remote,advance}=await fixture(t);remote.pendingDeploy=false;remote.sent=true;
+ const task=bot.add('legacy-outage','https://game.example/play/');await bot.tick();
+ const id=bot.task(task.id).job_id;store.update(id,'needs_review',{lastError:{stage:'verify',code:'network_request_failed',at:Date.now()}});
+ for(let i=0;i<9;i++){advance();await bot.tick();}
+ assert.equal(bot.task(task.id).status,'completed');assert.equal(calls.deploy,1);assert.equal(calls.created.length,3);
+});
+test('ineligible games remain rejected and never enter automatic publication retries',async t=>{
+ const {bot,p,store,calls,advance}=await fixture(t);p.research=async()=>{throw new Rejected('not_eligible_one_click');};
+ const task=bot.add('ineligible','https://game.example/play/');await bot.tick();
+ for(let i=0;i<5;i++){advance(86_400_000);await bot.tick();}
+ assert.equal(store.job(bot.task(task.id).job_id).state,'rejected');assert.equal(calls.created.length,0);assert.equal(calls.deploy,0);assert.equal(calls.messages.length,0);
+});

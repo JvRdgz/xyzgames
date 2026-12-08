@@ -1,4 +1,5 @@
 import {fileURLToPath} from 'node:url';
+import {isRecoverableFailure,retryDelayMs} from './lib/retry-policy.mjs';
 import { existsSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -74,10 +75,11 @@ export class Pipeline {
         const code=e.code || (e.rejected?'rejected':'unexpected_failure');
         const count=this.store.attempt(job.id,stage);
         const configuration=e.deferred && /missing|not_configured|disabled|quota|auth|daily_|deployment_pending|artwork_missing|rights_cleared|buffer_.*(401|403|429)|repository_advanced/.test(code);
-        const state=e.rejected?'rejected':(!configuration && count>=this.cfg.maxAttemptsPerStage?'needs_review':job.state);
+        const recoverable=e.deferred && (configuration || isRecoverableFailure(code));
+        const state=e.rejected?'rejected':(!recoverable && count>=this.cfg.maxAttemptsPerStage?'needs_review':job.state);
         // A concurrent website update needs a fresh data patch and all checks again.
         const nextState=code==='repository_advanced_revalidate'?'implemented':state;
-        this.store.update(job.id,nextState,{lastError:{stage,code,at:Date.now()}},Date.now()+(code==='deployment_pending'?60_000:this.cfg.retryMinutes*60_000));
+        this.store.update(job.id,nextState,{lastError:{stage,code,at:Date.now()}},Date.now()+(code==='deployment_pending'?60_000:recoverable?retryDelayMs(count,this.cfg.retryMinutes):this.cfg.retryMinutes*60_000));
         if (job.data.lastError?.code!==code || Date.now()-job.data.lastError.at>86_400_000) this.event(job,'attention',`${job.data.research?.title || job.data.title}: ${stage} pendiente (${code}). Estado: ${nextState}.`);
         result.push({id:job.id,ok:false,code,state:nextState});
       }

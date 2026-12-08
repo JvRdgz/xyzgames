@@ -1,4 +1,5 @@
 import {Deferred,NETWORKS} from './config.mjs';
+import {isRecoverableFailure,retryDelayMs} from './retry-policy.mjs';
 import {GAME_STAGE_FOR_STATE} from '../pipeline.mjs';
 import {prepareCatalogAnnouncement,resolveCatalogUrl,advanceAnnouncement} from './catalog-announcement.mjs';
 
@@ -21,14 +22,17 @@ export async function incorporateFromTelegram(p,task,command) {
     }
     store.db.prepare('UPDATE telegram_tasks SET job_id=? WHERE id=?').run(job.id,task.id);
   }
+  if(job.state==='needs_review' && isRecoverableFailure(job.data.lastError?.code)) {
+    p.retryJob(job.id);job=store.job(job.id);
+  }
   const alreadyComplete=job.state==='complete';
   if(['rejected','needs_review'].includes(job.state))throw new Deferred(job.data.lastError?.code || 'incorporation_needs_review');
   if(job.next_at>Date.now())return {done:false,reply:false,jobId:job.id,stage:job.state,nextAt:job.next_at};
   if(job.data.manualCatalog && !alreadyComplete) {
     try {job=await advanceAnnouncement(p,job);}
     catch(e){
-      if(!e.deferred || !/deployment_pending|network_|timeout|transport|daily_|quota_or_auth|buffer_.*(429|401|403)/.test(e.code||''))throw e;
-      return {done:false,reply:false,jobId:job.id,stage:store.job(job.id).state,nextAt:Date.now()+(e.code==='deployment_pending'?60_000:(cfg.retryMinutes||30)*60_000),code:e.code};
+      if(!e.deferred || !isRecoverableFailure(e.code))throw e;
+      return {done:false,reply:false,jobId:job.id,stage:store.job(job.id).state,nextAt:Date.now()+(e.code==='deployment_pending'?60_000:retryDelayMs(task.attempts+1,cfg.retryMinutes)),code:e.code};
     }
   } else if(!alreadyComplete) {
     const stage=GAME_STAGE_FOR_STATE[job.state];

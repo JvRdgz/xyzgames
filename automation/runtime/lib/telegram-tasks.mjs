@@ -1,4 +1,5 @@
 import {conversationCall} from './agents.mjs';
+import {isRecoverableFailure,retryDelayMs} from './retry-policy.mjs';
 import {incorporateFromTelegram} from './game-incorporation.mjs';
 const CONVERSATION_ACTIONS=new Set(['reply','status','tasks','help','growth','strategy','seo','community_draft','analyze','watchlist','ideas','model']);
 const modelCommand=text=>/^\/(model|modelo)(?:@\w+)?(?:\s|$)/i.test(text.trim());
@@ -200,8 +201,9 @@ export class TelegramTasks {
     const code=e.code || 'task_failed';
     this.store.db.prepare('UPDATE telegram_tasks SET attempts=attempts+1 WHERE id=?').run(task.id);
     const attempts=this.task(task.id).attempts;
-    const retry=e.deferred && /network_|timeout|transport|daily_|quota_or_auth|operation_busy|buffer_http_429/.test(code) && attempts<3;
-    this.update(task.id,retry?'waiting':'needs_review',{code},retry?this.now()+60_000:0);
+    const durable=!conversation && ['add_game','publish','discover'].includes(this.task(task.id).command?.action) && isRecoverableFailure(code);
+    const retry=e.deferred && (durable || /network_|timeout|transport|daily_|quota_or_auth|operation_busy|buffer_http_429/.test(code) && attempts<3);
+    this.update(task.id,retry?'waiting':'needs_review',{code},retry?this.now()+(durable?retryDelayMs(attempts,this.cfg.retryMinutes):60_000):0);
     this.message(task.id,'task_attention',`${retry?'Se volverá a intentar':'Necesita revisión'}: ${code}. No se anuncia un resultado que no esté confirmado.`);
     if(conversation && !retry)this.p.event(null,'task_reply','No he podido resolver tu consulta ahora. Puedes consultar /tareas o volver a intentarlo más tarde.');
   }
