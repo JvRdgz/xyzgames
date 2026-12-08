@@ -5,9 +5,9 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:ca0dbc62a14bebaad9e5ac9b2163b06e36be2718
+  ghcr.io/jvrdgz/xyzgames-automation:f98bd1688040b842a4414dfa79a4bbdfdbc644f0
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/48162594523
+  https://github.com/JvRdgz/xyzgames/actions/runs/48168569642
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -667,3 +667,27 @@ Imagen ca0dbc6; 120 pruebas Node y seis Python correctas en ambas arquitecturas.
 
 Copia de cierre: xyz-state-20261208T211954Z.tar.gz.age, cifrada y verificada
 en Google Drive; servicio success y sin avisos rutinarios.
+
+PRUEBA REAL TELEGRAM — NFS PORSCHE UNLEASHED (2026-12-08)
+- Tarea #19 /añadir https://nfspu.com/, trabajo d241e576c42f15c48085.
+- Corregida la investigación de páginas mínimas: una búsqueda web adicional
+  con Codex localiza documentación primaria, conserva la URL exacta y verifica
+  las fuentes por HTTPS. Mantiene los filtros de cuenta/archivos propios y no
+  inicia partidas. Usa la suscripción y el presupuesto de investigación.
+- Fuentes: https://github.com/dllu/nfs5-web#readme y
+  https://daniel.lawrence.lu/blog/2026-11-10-nfs-porsche-unleashed-in-browser/
+- Corregida en main (959740d) una prueba de orden editorial que fijaba cinco
+  NFS: ahora usa datos de prueba independientes del crecimiento del catálogo.
+- 89 pruebas del sitio, build, check:dist y test:e2e correctos con el candidato.
+- Despliegue 26f46e6fc828ede6f2ba77580e3425f34ebcf3b4 confirmado:
+  https://github.com/JvRdgz/xyzgames/actions/runs/48171342882
+- Ficha pública HTTP 200, título y enlace nfspu.com comprobados:
+  https://xyzgamesonline.com/en/juego/need-for-speed-porsche-unleashed/
+- Renovada la conexión existente de Instagram con Buffer. Los tres canales
+  vuelven a estar conectados. Publicaciones reales confirmadas sent:
+  Instagram: https://www.instagram.com/reel/DgtCM8usyNJ/
+  TikTok: https://tiktok.com/@xyzgamesonline/video/7717057138786340129
+  X: https://x.com/2128992635998162944/status/2130422810921046176
+- Reel de portada real, MP4 H.264/AAC, 1080x1920, 10 segundos; textos de Claude.
+- Trabajo complete y tarea completed. Avisos de juego válido y final de tres
+  redes entregados por Telegram; los pasos rutinarios permanecen silenciados.

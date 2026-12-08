@@ -2,15 +2,15 @@ XYZ Games — comprobaciones
 Fecha: 2026-12-08 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 120 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 123 pruebas Node y 6 Python correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
 - Verificación de sintaxis JS, 51 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:ca0dbc62a14bebaad9e5ac9b2163b06e36be2718
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/48162594523
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:f98bd1688040b842a4414dfa79a4bbdfdbc644f0
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/48168569642
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -298,7 +298,7 @@ INCORPORACIÓN TELEGRAM COMPLETA — 2026-12-08
 - Cancelación antes de los posts detiene el job y su reactivación automática;
   una nueva orden explícita puede reanudarlo. No se promete retirar posts que
   ya están en Buffer.
-- Imagen ca0dbc6 desplegada y sana; run 48162594523 correcto en AMD64/ARM64.
+- Imagen ca0dbc6 desplegada y sana; run 48168569642 correcto en AMD64/ARM64.
 - /anadir registrado realmente entre los 19 comandos de Telegram.
 - Codex real: orden positiva -> add_game; orden negativa -> reply.
 - Reutilización de GTA IV comprobada con copia aislada de los registros reales,
@@ -308,3 +308,27 @@ INCORPORACIÓN TELEGRAM COMPLETA — 2026-12-08
 Copia final de incorporación Telegram: xyz-state-20261208T211954Z.tar.gz.age,
 100170080 bytes, cifrada y verificada en Drive. Servicio success después de
 un fallo transitorio; aviso rutinario silenciado.
+
+PRUEBA REAL TELEGRAM — NFS PORSCHE UNLEASHED (2026-12-08)
+- Tarea #19 /añadir https://nfspu.com/, trabajo d241e576c42f15c48085.
+- Corregida la investigación de páginas mínimas: una búsqueda web adicional
+  con Codex localiza documentación primaria, conserva la URL exacta y verifica
+  las fuentes por HTTPS. Mantiene los filtros de cuenta/archivos propios y no
+  inicia partidas. Usa la suscripción y el presupuesto de investigación.
+- Fuentes: https://github.com/dllu/nfs5-web#readme y
+  https://daniel.lawrence.lu/blog/2026-11-10-nfs-porsche-unleashed-in-browser/
+- Corregida en main (959740d) una prueba de orden editorial que fijaba cinco
+  NFS: ahora usa datos de prueba independientes del crecimiento del catálogo.
+- 89 pruebas del sitio, build, check:dist y test:e2e correctos con el candidato.
+- Despliegue 26f46e6fc828ede6f2ba77580e3425f34ebcf3b4 confirmado:
+  https://github.com/JvRdgz/xyzgames/actions/runs/48171342882
+- Ficha pública HTTP 200, título y enlace nfspu.com comprobados:
+  https://xyzgamesonline.com/en/juego/need-for-speed-porsche-unleashed/
+- Renovada la conexión existente de Instagram con Buffer. Los tres canales
+  vuelven a estar conectados. Publicaciones reales confirmadas sent:
+  Instagram: https://www.instagram.com/reel/DgtCM8usyNJ/
+  TikTok: https://tiktok.com/@xyzgamesonline/video/7717057138786340129
+  X: https://x.com/2128992635998162944/status/2130422810921046176
+- Reel de portada real, MP4 H.264/AAC, 1080x1920, 10 segundos; textos de Claude.
+- Trabajo complete y tarea completed. Avisos de juego válido y final de tres
+  redes entregados por Telegram; los pasos rutinarios permanecen silenciados.
