@@ -81,3 +81,13 @@ test('an existing unpublished catalog game retains its task link while website d
  const task=bot.add('existing-pending','/anadir https://game.example/play/');await bot.tick();assert.equal(bot.task(task.id).status,'waiting');assert.ok(bot.task(task.id).job_id);assert.equal(calls.deploy,0);assert.equal(calls.created.length,0);
  remote.pendingDeploy=false;remote.sent=true;advance(61_000);await bot.tick();assert.equal(bot.task(task.id).status,'completed');assert.equal(calls.created.length,3);assert.equal(calls.deploy,0);
 });
+test('cancelling an unposted incorporation stops the underlying pipeline and only a fresh owner request resumes it',async t=>{
+ const {bot,store,p,advance}=await fixture(t);const original=bot.add('start','/anadir https://game.example/play/');await bot.tick();const jobId=bot.task(original.id).job_id;
+ const cancel=bot.add('stop','/cancelar '+original.id);await bot.tick();assert.equal(bot.task(original.id).status,'cancelled');assert.equal(store.job(jobId).data.lastError.code,'owner_cancelled');await assert.rejects(p.stage('verify',jobId),/job_not_ready_for_stage/);assert.equal(bot.task(cancel.id).status,'completed');
+ const fresh=bot.add('resume','https://game.example/play/');advance();await bot.tick();assert.equal(bot.task(fresh.id).job_id,jobId);assert.equal(store.job(jobId).state,'verified');
+});
+test('cancellation never claims to withdraw already-submitted social publications',async t=>{
+ const {bot,store,calls,remote,advance}=await fixture(t);remote.pendingDeploy=false;const task=bot.add('submit','/anadir https://game.example/play/');
+ for(let i=0;i<8;i++){await bot.tick();advance();}
+ assert.equal(calls.created.length,3);const cancel=bot.add('cancel-submitted','/cancelar '+task.id);await bot.tick();assert.equal(bot.task(task.id).status,'waiting');assert.match(bot.task(cancel.id).result.text,/No se ha cancelado/);assert.equal(store.posts(bot.task(task.id).job_id).length,3);
+});

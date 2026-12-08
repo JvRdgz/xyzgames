@@ -15,6 +15,10 @@ export async function incorporateFromTelegram(p,task,command) {
     const root=await p.repository.snapshot();
     const existing=resolveCatalogUrl(root,command.url,cfg.productionUrl);
     job=existing?await prepareCatalogAnnouncement(p,existing.game.title,{deferProduction:true}):store.insert({title:command.title || new URL(command.url).hostname,sourceUrl:command.url,url:command.url,telegramRequested:true});
+    if(job.data.lastError?.code==='owner_cancelled') {
+      const state=job.data.manualCatalog?'manual_preparing':[['creative','creative'],['production','production'],['deployed','deployed'],['validated','validated'],['implementation','implemented'],['evidence','verified'],['research','researched']].find(([field])=>job.data[field])?.[1] || 'discovered';
+      job=store.update(job.id,state,{lastError:null});
+    }
     store.db.prepare('UPDATE telegram_tasks SET job_id=? WHERE id=?').run(job.id,task.id);
   }
   const alreadyComplete=job.state==='complete';

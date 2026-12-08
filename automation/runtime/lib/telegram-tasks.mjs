@@ -153,6 +153,11 @@ export class TelegramTasks {
       if(!target || target.id===task.id)return {done:true,text:'Indica el número de una tarea existente.'};
       if(cmd.action==='cancel') {
         if(!['queued','waiting','needs_review','failed'].includes(target.status))return {done:true,text:'Esa tarea ya terminó o está en ejecución. Cancelar no elimina publicaciones ya enviadas.'};
+        const job=target.job_id?this.store.job(target.job_id):null;
+        if(target.command?.action==='add_game' && job) {
+          if(this.store.posts(job.id).length)return {done:true,text:'No se ha cancelado: ya hay publicaciones tramitándose en Buffer. Se conservan sus IDs y el seguimiento para confirmar el resultado; no se pueden retirar con este comando.'};
+          this.store.update(job.id,'rejected',{lastError:{stage:'telegram',code:'owner_cancelled',at:this.now()}});
+        }
         this.update(target.id,'cancelled');return {done:true,text:`Tarea #${target.id} cancelada. Los posts ya enviados se conservan.`};
       }
       if(!['needs_review','failed'].includes(target.status))return {done:true,text:'Solo se reintentan tareas fallidas o que requieren revisión; no se repiten tareas completadas.'};
