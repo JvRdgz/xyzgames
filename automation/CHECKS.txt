@@ -2,15 +2,15 @@ XYZ Games — comprobaciones
 Fecha: 2026-12-08 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 93 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 98 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
 - Verificación de sintaxis JS, 51 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:75612ce4ffd0966c57c6bd3f2138af23fbda6c19
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/47948863558
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:ec985c5a0eefe1dc3f6315665dbc107a8740b7e1
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/48139797415
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -25,8 +25,9 @@ INTEGRACIONES
 - Buffer: API/organización y los tres canales conectados y disponibles;
   acortamiento desactivado. Primera publicación manual en los tres canales
   confirmada (GTA IV).
-- Codex y Claude autenticados con suscripciones mediante clientes oficiales;
-  ambos han devuelto JSON válido mediante los adaptadores reales.
+- Claude validado con una respuesta real. Codex respondió en comprobaciones
+  anteriores, pero su autenticación falla el 8 de diciembre; pendiente renovar
+  con la cuenta de pago. No se valida una cuenta gratuita como sustituto.
 - Propietario n8n creado; tres workflows importados y visibles. Asistente
   opcional omitido; no se ha configurado una API de modelo de pago en n8n.
 - Workflow de estado ejecutado desde la UI real con resultado correcto.
@@ -35,7 +36,7 @@ INTEGRACIONES
 
 COPIAS EXTERNAS
 - Timer systemd activo: diario 04:15 Europe/Madrid, hasta cinco minutos de
-  variación, retención local/Drive de 14 días. Telegram informa del resultado.
+  variación, retención local/Drive de 14 días. Los avisos rutinarios están silenciados.
 - Google Drive autorizado con drive.file, limitado a archivos de la aplicación.
 - Copia cifrada con age antes de subir; tamaño y MD5 del objeto verificados.
 - Descarga y descifrado reales con comparación byte a byte del archivo original.
@@ -205,3 +206,27 @@ PORTADAS Y DESCRIPCIONES — 2026-12-08
 Cierre de portadas: imagen final 75612ce, 93 pruebas y dos arquitecturas
 correctas. Copia xyz-state-20261208T000117Z.tar.gz.age cifrada, subida y
 verificada en Drive; servicio status 0 y aviso rutinario silenciado.
+
+AUDITORÍA OPERATIVA — 2026-12-08 (tarde)
+- Imagen ec985c5 desplegada; 98 pruebas correctas. AMD64/ARM64 y smoke tests:
+  https://github.com/JvRdgz/xyzgames/actions/runs/48139797415
+- VPS/contenedor, n8n y recepción Telegram sanos; web inglesa HTTP 200.
+- Dos workflows activos y canales Buffer disponibles. Claude devuelve JSON real.
+- Codex falla autenticación: sesión de suscripción pendiente de renovar.
+- Investigación/análisis agotó agent-calls (32/32); publicación ahora tiene
+  contador independiente. No se ha reiniciado artificialmente el contador.
+- Burnout 3 devuelve 404. Selección diaria lo omite y conserva el motivo.
+- Nueva selección Call of Duty 4: Modern Warfare, job 57c99b9336b2d46ae31f,
+  daily complete=true; sent confirmado en las tres redes (21 posts acumulados).
+  Evento complete delivered=1; pasos intermedios muted=1.
+- Rotación hasta tres candidatos sin acceso/portada, únicamente con cero posts;
+  prueba confirma que una campaña parcial no se sustituye.
+- Portadas: archivo sin cover y alias documentado admitidos con identificación
+  de juego, dimensiones y exclusión de capturas/logos; pruebas incluidas.
+- No se abrió una partida ni se publicó contenido de prueba.
+- Última copia diaria xyz-state-20261208T031846Z.tar.gz.age, 92313714 bytes:
+  encrypted=true, verified=true, servicio success, aviso rutinario silenciado.
+- Monitor externo activo; última ejecución observada 48097034922, 16:43 Madrid.
+  Intervalos reales de hasta 11–13 horas: cron */5 NO acredita cobertura de 5 min.
+- Feeds IG/TikTok siguen sujetos a autenticación/bloqueos; no se acredita lectura
+  completa y continua de las cuentas vigiladas.

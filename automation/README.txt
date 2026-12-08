@@ -5,9 +5,9 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:75612ce4ffd0966c57c6bd3f2138af23fbda6c19
+  ghcr.io/jvrdgz/xyzgames-automation:ec985c5a0eefe1dc3f6315665dbc107a8740b7e1
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/47948863558
+  https://github.com/JvRdgz/xyzgames/actions/runs/48139797415
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -17,9 +17,10 @@ La publicación manual de GTA IV en los tres canales está confirmada, con aviso
 final entregado por Telegram. La incorporación automática de DOOM (demo shareware) a la web y su publicación
 en los tres canales han pasado la prueba real desde el VPS.
 El VPS netcup funciona con Debian 13 y Docker/Compose. El contenedor está sano,
-los tres workflows están importados y Codex ha respondido con la suscripción.
-El propietario de n8n está creado y Claude está autenticado. Ambos agentes
-han devuelto JSON válido mediante el adaptador de suscripción. La comprobación
+los tres workflows están importados. El propietario de n8n está creado y
+Claude está autenticado y ha respondido con JSON válido. La sesión de Codex
+necesita renovarse con la cuenta de suscripción (auditoría del 8 de diciembre);
+la conversación libre y la investigación que lo usan quedan pendientes. La comprobación
 de infraestructura también ha pasado desde la interfaz real de n8n.
 El flujo general, el despliegue y la publicación están habilitados en el VPS.
 El planificador y el workflow de errores están publicados y activos en n8n;
@@ -314,7 +315,10 @@ marcar los nuevos juegos como «partida probada».
 
 Operación: ciclo cada 30 minutos, descubrimiento externo cada 6 horas, hasta
 3 juegos anunciados por día (contador UTC). El perfil del VPS permite hasta
-32 llamadas diarias para automatización, con las suscripciones y sin API de pago.
+32 llamadas diarias para investigación y análisis, con las suscripciones y sin
+API de pago. implementation, social-copy y cover-choice usan publishing-calls
+independiente para que esa cuota no bloquee una publicación ya preparada.
+Se conservan los límites de campañas, reintentos y las cuotas de suscripción.
 La conversación tiene contador independiente, sin ese tope diario de aplicación.
 Las fuentes incluyen proyectos de navegador y búsquedas GitHub por temática.
 La investigación lee documentación enlazada, no ejecuta instrucciones de las
@@ -461,8 +465,9 @@ servicio terminado con status 0 y aviso Telegram entregado.
 
 CONVERSACIÓN Y AVISOS — 2026-12-07
 Las consultas se interpretan con presupuesto conversation-calls independiente.
-No tienen el tope interno de 32 llamadas, que queda en agent-calls para tareas
-automáticas. Siguen aplicándose las cuotas reales de las suscripciones.
+No tienen el tope interno de 32 llamadas, que queda en agent-calls para
+investigación/análisis. La preparación de publicaciones tiene publishing-calls
+independiente. Siguen aplicándose las cuotas reales de las suscripciones.
 Consultas y trabajo tienen carriles de ejecución distintos: una operación
 activa no bloquea /estado ni las preguntas; las mutaciones/publicaciones siguen
 serializadas. El catálogo consultado por conversación tiene checkout separado.
@@ -510,3 +515,25 @@ Los posts ya enviados o con una creación iniciada conservan su texto/IDs.
 Cierre de portadas: imagen final 75612ce, 93 pruebas y dos arquitecturas
 correctas. Copia xyz-state-20261208T000117Z.tar.gz.age cifrada, subida y
 verificada en Drive; servicio status 0 y aviso rutinario silenciado.
+
+AUDITORÍA OPERATIVA — 2026-12-08
+98 pruebas correctas e imagen ec985c5 desplegada. VPS, n8n, recepción Telegram,
+web pública y canales Buffer disponibles. Claude ha respondido realmente.
+Codex necesita una sesión nueva de la cuenta de pago; una sesión gratuita no
+se considera validación de la suscripción. No se copian tokens desde el Mac.
+
+La campaña diaria se bloqueó por el enlace 404 de Burnout 3. Ahora se omite un
+candidato sin acceso/portada y se busca otro (hasta tres por ciclo), solo si
+todavía no tiene posts. Una campaña parcialmente publicada conserva sus IDs
+y se reintenta, evitando duplicados. Call of Duty 4: Modern Warfare se publicó
+en Instagram, TikTok y X: sent confirmado en las tres y aviso conjunto entregado.
+No se ha iniciado ninguna partida. El enlace de Burnout no se ha reparado.
+Las portadas identificadas admiten nombres de archivo sin la palabra cover y
+alias documentados; siguen excluyéndose logos, capturas e imágenes ambiguas.
+
+El monitor de GitHub conserva el cron */5 y su última ejecución observada
+(48097034922, 8 de diciembre 16:43 Europe/Madrid) fue correcta. Los intervalos
+observados llegan a 11–13 horas: NO ofrece vigilancia fiable cada cinco minutos.
+Hace falta complementar con un monitor externo de frecuencia fiable. No se ha
+creado una cuenta ni contratado otro servicio durante esta revisión. La lectura
+continua de feeds Instagram/TikTok también depende de bloqueos de plataforma.
