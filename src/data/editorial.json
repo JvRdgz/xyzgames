@@ -730,6 +730,20 @@
         "CS2 Web",
         "CS2GO Early Beta"
       ]
+    },
+    "Need for Speed: Porsche Unleashed": {
+      "id": "g087",
+      "slug": "need-for-speed-porsche-unleashed",
+      "genre": "racing",
+      "aliases": [
+        "Need for Speed Porsche Unleashed",
+        "NFS Porsche Unleashed",
+        "NFS: Porsche Unleashed",
+        "Need for Speed V: Porsche Unleashed",
+        "NFS5",
+        "NFS Porsche",
+        "Porsche Unleashed"
+      ]
     }
   }
 }

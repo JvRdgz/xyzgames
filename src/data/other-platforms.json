@@ -114,6 +114,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Need for Speed: Porsche Unleashed",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/dllu/nfs5-web#readme",
+      "editorialRank": 86,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-08",
+      "destinations": [
+        {
+          "url": "https://nfspu.com/",
+          "source": "https://daniel.lawrence.lu/blog/2026-11-10-nfs-porsche-unleashed-in-browser/",
+          "edition": "Original Windows PC edition, statically recompiled to WebAssembly for the browser",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

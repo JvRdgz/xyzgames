@@ -1080,6 +1080,15 @@
       "title": "CS2GO",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://nfspu.com/": {
+      "url": "https://nfspu.com/",
+      "checkedAt": "2026-12-08T21:52:01.307Z",
+      "httpStatus": 200,
+      "finalUrl": "https://nfspu.com/",
+      "title": "Need for Speed: Porsche Unleashed",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
