@@ -5,9 +5,9 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:ec985c5a0eefe1dc3f6315665dbc107a8740b7e1
+  ghcr.io/jvrdgz/xyzgames-automation:fab7e90aa887c98d4ee9ee163d6012e7335e1192
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/48139797415
+  https://github.com/JvRdgz/xyzgames/actions/runs/48158343283
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -315,8 +315,8 @@ marcar los nuevos juegos como «partida probada».
 
 Operación: ciclo cada 30 minutos, descubrimiento externo cada 6 horas, hasta
 3 juegos anunciados por día (contador UTC). El perfil del VPS permite hasta
-32 llamadas diarias para investigación y análisis, con las suscripciones y sin
-API de pago. implementation, social-copy y cover-choice usan publishing-calls
+24 llamadas diarias reservadas a investigar juegos y ocho a vigilancia/análisis
+social, con las suscripciones y sin API de pago. implementation, social-copy y cover-choice usan publishing-calls
 independiente para que esa cuota no bloquee una publicación ya preparada.
 Se conservan los límites de campañas, reintentos y las cuotas de suscripción.
 La conversación tiene contador independiente, sin ese tope diario de aplicación.
@@ -465,8 +465,7 @@ servicio terminado con status 0 y aviso Telegram entregado.
 
 CONVERSACIÓN Y AVISOS — 2026-12-07
 Las consultas se interpretan con presupuesto conversation-calls independiente.
-No tienen el tope interno de 32 llamadas, que queda en agent-calls para
-investigación/análisis. La preparación de publicaciones tiene publishing-calls
+No consumen las reservas de research-calls (24) ni social-agent-calls (8). La preparación de publicaciones tiene publishing-calls
 independiente. Siguen aplicándose las cuotas reales de las suscripciones.
 Consultas y trabajo tienen carriles de ejecución distintos: una operación
 activa no bloquea /estado ni las preguntas; las mutaciones/publicaciones siguen
@@ -577,5 +576,55 @@ como PRUEBA. Nombre normal restaurado, señales reanudadas y estado Up confirmad
 La recuperación temporal de seguridad de la prueba se retiró al terminar.
 CI de scripts: 98 pruebas Node y seis Python correctas; imagen multiarch
 b145eb4 verificada: https://github.com/JvRdgz/xyzgames/actions/runs/48149121027
-El runtime desplegado conserva ec985c5; estos scripts se ejecutan en el host,
+El runtime de esa comprobación fue ec985c5; estos scripts se ejecutan en el host,
 fuera del contenedor que vigilan. No requieren instalar nada en el Mac.
+
+FUENTES Y CUOTAS INDEPENDIENTES — 2026-12-08
+Fuentes: catálogo mantenido Carter54git/Ultimate-Catalog-Of-Web-Game-Ports
+(https://github.com/Carter54git/Ultimate-Catalog-Of-Web-Game-Ports), proyecto
+ultrabolido/PrinceJS y consultas GitHub específicas de browser port/remake o
+WebAssembly game. Las consultas exigen un destino HTTPS y filtran herramientas,
+frameworks, listas, forks y repositorios archivados. Las entradas del catálogo
+requieren enlace Play; las que declaran necesitar archivos propios se omiten.
+Se recorren hasta 50 entradas por fuente/ciclo con cursor durable, deduplicación
+por destino y descarte temprano de juegos ya en la web. El catálogo es una
+pista: Codex sigue comprobando proyecto, edición, fuentes y acceso. No se
+considera un juego válido solo por estar en una lista; no se inicia una partida.
+Las fuentes nuevas se aplican en el siguiente ciclo, aunque la última búsqueda
+fuera reciente. Después se conserva la cadencia de seis horas.
+
+Cuotas nuevas por día UTC: research-calls, 24 llamadas reservadas a juegos;
+social-agent-calls, 8 para vigilancia, búsqueda de cuentas y revisión social.
+Se conservan publishing-calls y conversation-calls independientes. Las llamadas
+de vigilancia no pueden consumir la reserva de juegos, ni al revés. El contador
+antiguo agent-calls se conserva como historial; no se atribuye a los nuevos
+contadores al activar esta separación. Las cuotas reales de las suscripciones
+siguen aplicándose. No se usan APIs de modelos de pago ni recargas automáticas.
+
+CATÁLOGO PENDIENTE — UNA CAMPAÑA AL DÍA
+dailyCatalogUnannouncedOnly=true: cada día a partir de las 12:00 Europe/Madrid
+se elige un juego del catálogo todavía sin confirmación sent en las tres redes.
+Se cruza todo el historial gestionado por el sistema, incluso alias, IDs/slugs
+de ficha y redes confirmadas en campañas distintas. Una vez anunciado en las
+tres redes no se repite al pasar siete días. Si todos están anunciados, espera
+sin crear una campaña repetida. Las publicaciones ajenas al sistema no están
+representadas automáticamente en este historial.
+
+Las campañas parciales reutilizan el job, creatividades y IDs existentes, incluso
+si se retoman otro día. Solo se crean las redes que falten. Un enlace caído se
+omite y se prueba otro candidato; los casos bloqueados conservan su historial
+y no impiden continuar con otros juegos. La cuota del catálogo es una campaña
+al día, independiente del límite de tres anuncios diarios de juegos nuevos.
+No se cambia un día ya completado ni se publica otra campaña extra ese día.
+No se anuncian candidatos ni pasos: se conserva el aviso conjunto al confirmar
+las tres redes.
+
+Aplicado y comprobado en el VPS: imagen fab7e90, configuración 24/8, cinco
+fuentes y modo de catálogo pendiente activos. Estado actual: 86 juegos, siete
+anunciados en las tres redes y 79 pendientes; uno temporalmente bloqueado por
+el enlace 404 de Burnout 3. La campaña del 8 de diciembre (Call of Duty 4)
+se conserva completada; siguiente selección a partir del 9 de diciembre,
+12:00 Europe/Madrid. Modelo social Claude conservado.
+
+Cierre de esta configuración: copia xyz-state-20261208T205739Z.tar.gz.age
+cifrada y verificada en Drive. Contenedor sano después del reinicio.

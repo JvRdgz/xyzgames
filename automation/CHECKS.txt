@@ -2,15 +2,15 @@ XYZ Games — comprobaciones
 Fecha: 2026-12-08 (Europe/Madrid)
 
 CÓDIGO E IMAGEN
-- 98 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
+- 110 pruebas correctas: deduplicación, tres canales (sin YouTube), reintentos
   por ID, bloqueo antes de producción, credenciales de suscripción y copias.
 - Verificación de sintaxis JS, 51 nodos/conexiones, versiones del lock y
   ausencia de patrones de credenciales en workflows/config.
 - Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
   CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
 - age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
-Imagen: ghcr.io/jvrdgz/xyzgames-automation:ec985c5a0eefe1dc3f6315665dbc107a8740b7e1
-Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/48139797415
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:fab7e90aa887c98d4ee9ee163d6012e7335e1192
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/48158343283
 
 VPS Y ACCESOS
 - Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
@@ -256,3 +256,30 @@ observados en la app real. Dashboard Up, nombre XYZ Games VPS restaurado y
 señales activas. Timer enabled/active; recuperación temporal de seguridad retirada.
 CI del cliente de monitor y seis pruebas Python, además de las 98 Node:
 https://github.com/JvRdgz/xyzgames/actions/runs/48149121027 (success).
+
+CUOTAS, FUENTES Y CATÁLOGO PENDIENTE — 2026-12-08
+- 110 pruebas Node y seis Python correctas; sintaxis, 51 nodos/conexiones y
+  revisión de credenciales correctos.
+- Pruebas de aislamiento bidireccional de cuotas de juegos/vigilancia, reserva
+  de publicación/conversación e historial antiguo conservado al migrar.
+- Fuente real de catálogo HTTP 200: 610 enlaces candidatos extraídos; no son
+  610 juegos verificados. Filtrado de entradas sin Play y archivos propios,
+  cursor por fuente, deduplicación y aplicación inmediata de fuentes nuevas.
+- Herramientas de desarrollo en la cola antigua se rechazan antes del modelo.
+- Pruebas de cobertura de tres redes a través de alias/campañas, agotamiento
+  del catálogo sin repetir y recuperación parcial conservando IDs/creatividades.
+- Imagen fab7e90 desplegada y sana; run 48158343283 correcto en AMD64/ARM64.
+- Preflight GitHub/Telegram/Buffer y ambos clientes de suscripción correctos.
+- Configuración activa: investigación 24, social 8, catálogo pendiente enabled,
+  hora 12 Europe/Madrid; Claude seleccionado y campaña de hoy conservada.
+- Auditoría del catálogo: 86 juegos, siete ya anunciados en tres redes,
+  79 pendientes (uno bloqueado temporalmente por enlace 404).
+
+Primera búsqueda con las nuevas fuentes completada: operación
+5b8e17f5-37dd-4e9d-bad8-f610696a25e7, cinco candidatos añadidos.
+Son candidatos pendientes de investigar; no se anuncian como juegos válidos.
+No se han creado posts extra: 21 sent y campaña diaria de hoy conservadas.
+
+Copia final xyz-state-20261208T205739Z.tar.gz.age, 100354854 bytes: subida,
+cifrada y verificada en Drive; servicio success y aviso de copia silenciado.
+Contenedor sano y monitor externo enabled/active después del reinicio.
