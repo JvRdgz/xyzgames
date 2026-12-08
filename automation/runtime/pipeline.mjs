@@ -13,6 +13,7 @@ import { socialDraft,validateSocialDraft } from './lib/social-agent.mjs';
 import { socialSeo } from './lib/social-seo.mjs';
 import { editorialCycle } from './lib/editorial.mjs';
 import { checkLaunchPage } from './lib/page-availability.mjs';
+import {browserPortCandidates,isBrowserGameRepository,obviousNonGameRepository} from './lib/discovery.mjs';
 
 const INPUT_STATES={research:['discovered'],verify:['researched'],implement:['verified'],validate:['implemented'],deploy:['validated'],production:['deployed'],creative:['production'],publish:['creative','publishing'],monitor:['publishing']};
 const NEXT={research:'researched',verify:'verified',implement:'implemented',validate:'validated',deploy:'deployed',production:'production',creative:'creative',publish:'publishing'};
@@ -84,8 +85,11 @@ export class Pipeline {
   }
   async discover() {
     const now=Date.now(), last=this.store.get('last-discovery',0), added=[];
+    let catalogRoot;
+    const availableRoot=async()=>catalogRoot===undefined?(catalogRoot=await this.repository.snapshot()):catalogRoot;
     const insert=candidate=>{
       if (!candidate.sourceUrl || !candidate.title) return;
+      if(catalogRoot && knownGame(catalogRoot,{title:candidate.title,launchUrl:candidate.url || candidate.sourceUrl}))return;
       const before=this.store.db.prepare('SELECT id FROM jobs WHERE source_key=?').get(new URL(candidate.sourceUrl).href);
       let job=this.store.insert(candidate);
       if(before && candidate.sourceVersion && candidate.sourceVersion!==job.data.sourceVersion
@@ -110,15 +114,31 @@ export class Pipeline {
     for (const source of sources) {
       if (added.length>=this.cfg.maxNewCandidatesPerDiscovery) break;
       try {
-        if (source.type==='github-project') {
+        if (source.type==='github-catalog') {
+          if(!/^[\w.-]+\/[\w.-]+$/.test(source.repository))throw new Rejected('invalid_source_repository');
+          const doc=await this.publicJson(`https://api.github.com/repos/${source.repository}/readme`);
+          const candidates=browserPortCandidates(Buffer.from(doc.content || '','base64').toString(),source.repository);
+          await availableRoot();
+          const key=`discovery-catalog-cursor:${source.repository}`,start=this.store.get(key,0)%Math.max(1,candidates.length);
+          for(let offset=0;offset<Math.min(candidates.length,50);offset++) {
+            const index=(start+offset)%candidates.length,candidate=candidates[index];
+            try{await this.assertPublicUrl(candidate.sourceUrl);}catch{this.store.set(key,index+1);continue;}
+            insert({...candidate,discoveredAt:new Date().toISOString()});
+            this.store.set(key,index+1);
+            if(added.length>=this.cfg.maxNewCandidatesPerDiscovery)break;
+          }
+        } else if (source.type==='github-project') {
           if(!/^[\w.-]+\/[\w.-]+$/.test(source.repository))throw new Rejected('invalid_source_repository');
           const repo=await this.publicJson(`https://api.github.com/repos/${source.repository}`);
+          await availableRoot();
           insert({title:repo.name,description:repo.description || '',sourceUrl:repo.html_url,url:repo.homepage || '',repository:repo.full_name,sourceVersion:repo.pushed_at,discoveredAt:new Date().toISOString()});
         } else if (source.type==='github') {
           const query=new URLSearchParams({q:source.query,sort:'updated',order:'desc',per_page:'5'});
           const data=await this.publicJson(`https://api.github.com/search/repositories?${query}`);
+          await availableRoot();
           for (const repo of data.items || []) {
             if (added.length>=this.cfg.maxNewCandidatesPerDiscovery) break;
+            if(source.playableOnly && !isBrowserGameRepository(repo))continue;
             insert({title:repo.name,description:repo.description || '',sourceUrl:repo.html_url,url:repo.homepage || '',repository:repo.full_name,sourceVersion:repo.pushed_at,discoveredAt:new Date().toISOString()});
           }
         } else if (source.type==='rss') {
@@ -139,6 +159,7 @@ export class Pipeline {
     let evidence={...job.data};
     if (job.data.repository && /^[\w.-]+\/[\w.-]+$/.test(job.data.repository)) {
       const repo=await this.publicJson(`https://api.github.com/repos/${job.data.repository}`);
+      if(obviousNonGameRepository(repo))throw new Rejected('source_not_specific_game');
       const readme=await this.publicJson(`https://api.github.com/repos/${job.data.repository}/readme`);
       evidence={...evidence,homepage:repo.homepage,readme:Buffer.from(readme.content || '','base64').toString().slice(0,22_000)};
       if(repo.homepage) {
@@ -162,7 +183,7 @@ export class Pipeline {
       evidence.links=[...page.body.toString().matchAll(/href=["'](https:\/\/[^"']+)["']/g)].slice(0,80).map(x=>x[1]);
     }
     const r=await this.agents.ask('codex',job.id,'research',
-      `Find one specific playable browser edition of a recognizable PS1/PS2/PS3/PS4/Xbox/PC/Nintendo game in this evidence. A generic emulator/catalog/framework, download, cloud subscription, video or unhosted source code is ineligible. Identify the actual edition, not the entire native game unless documented. Require no account and no own ROM/files. Choose URLs present in the evidence. Historical platforms need an explicit source. The owner only requires an accessible launch page, not a gameplay test. Return actions=[]; do not propose opening the game or claim it was played. A shareware/demo edition is eligible when its limited content is identified explicitly. Distinguish visitors of a hosted demo from developers building or self-hosting the source: local build requirements in a README do not apply to a packaged hosted demo when the linked documentation establishes its content and access. If insufficient evidence eligible=false.\nEVIDENCE: ${JSON.stringify(evidence)}`,researchSchema);
+      `Investigate the specific candidate title in EVIDENCE; do not substitute a different game from its source repository. A curated list entry is only a discovery hint: establish browser access, content/edition and historical platforms from the actual project and linked documentation. Find one specific playable browser edition of a recognizable PS1/PS2/PS3/PS4/Xbox/PC/Nintendo game in this evidence. A generic emulator/catalog/framework, download, cloud subscription, video or unhosted source code is ineligible. Identify the actual edition, not the entire native game unless documented. Require no account and no own ROM/files. Choose URLs present in the evidence. Historical platforms need an explicit source. The owner only requires an accessible launch page, not a gameplay test. Return actions=[]; do not propose opening the game or claim it was played. A shareware/demo edition is eligible when its limited content is identified explicitly. Distinguish visitors of a hosted demo from developers building or self-hosting the source: local build requirements in a README do not apply to a packaged hosted demo when the linked documentation establishes its content and access. If insufficient evidence eligible=false.\nEVIDENCE: ${JSON.stringify(evidence)}`,researchSchema);
     if (!r.eligible || r.requiresAccount || r.requiresOwnFiles) throw new Rejected('not_eligible_one_click');
     if (!r.title.trim() || r.title.length>140 || !r.historicPlatforms.length) throw new Rejected('insufficient_game_evidence');
     for (const url of [r.launchUrl,r.sourceUrl,r.platformSource]) await this.assertPublicUrl(url);
@@ -241,8 +262,8 @@ export class Pipeline {
     }
     const configured=await this.checkChannels();
     if(this.cfg.socialSeoEnabled && (!job.data.socialSeo || job.data.socialSeo.version<2) && !this.store.posts(job.id).length)job=await this.socialPlan(job);
-    const daily=job.data.socialCampaign?.kind==='daily';
-    const day=daily?job.data.socialCampaign.day:new Date().toISOString().slice(0,10), key=`publications:${daily?'daily:':''}${day}`, admitted=this.store.get(key,[]);
+    const daily=!!job.data.dailyCatalogSlotDay || job.data.socialCampaign?.kind==='daily';
+    const day=daily?(job.data.dailyCatalogSlotDay || job.data.socialCampaign.day):new Date().toISOString().slice(0,10), key=`publications:${daily?'daily:':''}${day}`, admitted=this.store.get(key,[]);
     if (!admitted.includes(job.id)) {
       if (admitted.length>=(daily?1:this.cfg.maxPublicationsPerDay)) throw new Deferred('daily_publication_budget');
       this.store.set(key,[...admitted,job.id]);

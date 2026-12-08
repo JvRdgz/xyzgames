@@ -28,9 +28,12 @@ export class Agents {
   budget(name='') {
     const conversation=budgetContext.getStore()==='conversation';
     const publishing=['implementation','social-copy','cover-choice'].includes(name);
-    const key = `${conversation?'conversation-calls':publishing?'publishing-calls':'agent-calls'}:${new Date().toISOString().slice(0,10)}`;
+    const social=['indexed-posts','related-accounts','social-analysis','growth-review','reply-draft'].includes(name);
+    const pool=conversation?'conversation':publishing?'publishing':social?'social-agent':'research';
+    const key = `${pool}-calls:${new Date().toISOString().slice(0,10)}`;
     const count = this.store.get(key, 0);
-    if (!conversation && !publishing && count >= this.cfg.maxAgentCallsPerDay) throw new Deferred('daily_agent_budget');
+    const limit=social?(this.cfg.maxSocialAgentCallsPerDay ?? 8):(this.cfg.maxResearchAgentCallsPerDay ?? this.cfg.maxAgentCallsPerDay);
+    if (!conversation && !publishing && count >= limit) throw new Deferred(social?'daily_social_agent_budget':'daily_research_budget');
     this.store.set(key, count + 1);
   }
   async ask(provider, jobId, name, prompt, schema, images = [], {webSearch=false} = {}) {

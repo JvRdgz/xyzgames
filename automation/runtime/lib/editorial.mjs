@@ -1,4 +1,4 @@
-import {readJson,Deferred,canonical} from './config.mjs';
+import {readJson,Deferred,canonical,NETWORKS} from './config.mjs';
 import {resolve} from 'node:path';
 import {catalogEntries} from './repository.mjs';
 import {prepareCatalogAnnouncement,advanceAnnouncement} from './catalog-announcement.mjs';
@@ -16,6 +16,26 @@ export function chooseDailyGame(games,editorial,history,now=Date.now()) {
     .sort((a,b)=>(Math.max(0,...history.filter(h=>canonical(h.title)===canonical(a.title)).map(h=>h.at))-
       Math.max(0,...history.filter(h=>canonical(h.title)===canonical(b.title)).map(h=>h.at))) || a.title.localeCompare(b.title))[0];
 }
+export function catalogPromotionQueue(store,games,editorial,now=Date.now()) {
+  const jobs=store.db.prepare("SELECT id FROM jobs WHERE json_extract(data,'$.research.title') IS NOT NULL").all().map(r=>{
+    const job=store.job(r.id);return {...job,posts:store.posts(r.id)};
+  });
+  const entries=[...new Map(games.map(g=>[canonical(g.title),g])).values()].filter(g=>editorial[g.title]?.slug && (g.url || g.destinations?.some(d=>d.variant!=='download' && d.url))).map(game=>{
+    const meta=editorial[game.title],aliases=new Set([game.title,...(meta.aliases||[])].map(canonical));
+    const matches=jobs.filter(j=>aliases.has(canonical(j.data.research.title)) || (meta.id && j.data.validated?.id===meta.id) || (meta.slug && j.data.validated?.slug===meta.slug));
+    const sent=new Map();for(const j of matches)for(const post of j.posts)if(post.state==='sent' && NETWORKS.includes(post.network))sent.set(post.network,{...post,jobId:j.id});
+    const complete=NETWORKS.every(n=>sent.has(n));
+    const active=matches.filter(j=>!['complete','rejected','needs_review'].includes(j.state));
+    const reusable=active.filter(j=>j.data.production && (j.posts.length || j.data.manualCatalog)).sort((a,b)=>Number(b.posts.length>0)-Number(a.posts.length>0)||a.created_at-b.created_at)[0];
+    const blocked=matches.some(j=>j.state==='needs_review' && j.posts.length)
+      || active.some(j=>!j.data.manualCatalog && !j.posts.length)
+      || (!reusable && matches.some(j=>j.data.manualCatalog && !j.posts.length && ['needs_review','rejected'].includes(j.state) && now-j.updated_at<7*86_400_000));
+    return {game,complete,blocked,jobId:reusable?.id || null,sent:[...sent.values()]};
+  });
+  return {total:entries.length,published:entries.filter(e=>e.complete).length,pending:entries.filter(e=>!e.complete).length,
+    blocked:entries.filter(e=>!e.complete && e.blocked).length,
+    queue:entries.filter(e=>!e.complete && !e.blocked).sort((a,b)=>Number(!!b.jobId)-Number(!!a.jobId)||a.game.title.localeCompare(b.game.title))};
+}
 export async function dailyCatalog(p,{now=new Date(),force=false,attempt=0}={}) {
   const {cfg,store}=p;if(!cfg.dailyCatalogEnabled || !cfg.publishEnabled)return {enabled:false};
   const {day,hour}=localDay(now,cfg.editorialTimezone),key=`daily-catalog:${day}`;
@@ -23,6 +43,18 @@ export async function dailyCatalog(p,{now=new Date(),force=false,attempt=0}={}) 
   let record=store.get(key);
   if(record?.complete)return record;
   if(!record?.jobId) {
+    if(cfg.dailyCatalogUnannouncedOnly) {
+      const root=await p.repository.snapshot(),progress=catalogPromotionQueue(store,catalogEntries(root),readJson(resolve(root,'src/data/editorial.json')).games,now.getTime());
+      store.set('catalog-promotion-progress',{at:now.getTime(),total:progress.total,published:progress.published,pending:progress.pending,blocked:progress.blocked});
+      const next=progress.queue[0];
+      if(!next)return {day,complete:progress.pending===0,backlogComplete:progress.pending===0,pending:progress.pending,blocked:progress.blocked};
+      let job=next.jobId?store.job(next.jobId):await prepareCatalogAnnouncement(p,next.game.title,{campaign:{kind:'daily',day}});
+      // Reuse a partial campaign, its media and provider IDs, even across dates.
+      job=store.update(job.id,job.state,{dailyCatalogSlotDay:day});
+      for(const post of next.sent)if(!store.post(job.id,post.network))store.savePost(job.id,post.network,'sent',{...post.data,reusedFromJobId:post.jobId});
+      record={day,title:next.game.title,jobId:job.id,complete:false,...(record?.skipped?{skipped:record.skipped}:{})};store.set(key,record);
+      p.event(job,'daily_catalog_selected',`Pendiente del catálogo: ${next.game.title}. Campaña diaria independiente de juegos nuevos.`);
+    } else {
     const root=await p.repository.snapshot(),history=store.db.prepare("SELECT data,created_at FROM jobs WHERE json_extract(data,'$.socialCampaign.kind')='daily'").all().map(r=>({title:JSON.parse(r.data).research?.title,at:r.created_at}));
     // Avoid promoting a game that has just been announced by the new-game flow.
     for(const r of store.db.prepare("SELECT data,created_at FROM jobs WHERE state='complete' AND created_at>?").all(now.getTime()-7*86_400_000))history.push({title:JSON.parse(r.data).research?.title,at:r.created_at});
@@ -31,6 +63,7 @@ export async function dailyCatalog(p,{now=new Date(),force=false,attempt=0}={}) 
     const job=await prepareCatalogAnnouncement(p,game.title,{campaign:{kind:'daily',day}});
     record={day,title:game.title,jobId:job.id,complete:false,...(record?.skipped?{skipped:record.skipped}:{})};store.set(key,record);
     p.event(job,'daily_catalog_selected',`Selección diaria del catálogo: ${game.title}. No es un anuncio de juego nuevo.`);
+    }
   }
   let job=store.job(record.jobId);
   if(job.state==='needs_review' || job.state==='rejected')return {...record,needsReview:true};
