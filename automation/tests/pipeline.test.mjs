@@ -229,3 +229,34 @@ test('research reads linked project documentation before judging a hosted demo a
  const result=await Pipeline.prototype.research.call(p,job);
  assert.equal(result.eligible,true);assert.match(prompt,/Hosted shareware demo of Example Racing for PC/);assert.match(prompt,/https:\/\/blog.example.org\/project/);
 });
+
+test('minimal launch metadata gets one primary-source web research pass without playing or changing the requested URL',async t=>{
+ const {p,store,dir}=await fixture(t);const {copyFile}=await import('node:fs/promises');
+ await mkdir(resolve(dir,'src/data'),{recursive:true});
+ for(const f of ['catalogo-ps2.json','src/data/other-platforms.json','src/data/editorial.json'])await copyFile(resolve(import.meta.dirname,'../..',f),resolve(dir,f));
+ p.repository.snapshot=async()=>dir;
+ const job=store.insert({title:'example.org',url:research.launchUrl,sourceUrl:research.launchUrl});
+ const calls=[];p.agents.ask=async(...args)=>{calls.push(args);return calls.length===1?{...research,eligible:false,reason:'Missing edition/platform documentation',historicPlatforms:[],platformSource:'',edition:'Unverified'}:{...research,actions:[]};};
+ const fetched=[];p.publicRequest=async url=>{fetched.push(url);return{status:200,body:Buffer.from('Public project documentation')};};
+ const result=await Pipeline.prototype.research.call(p,job);
+ assert.equal(result.eligible,true);assert.equal(calls.length,2);
+ assert.equal(calls[1][2],'research-web');assert.deepEqual(calls[1][6],{webSearch:true});
+ assert.match(calls[1][3],/never start or play/);assert.match(calls[1][3],/primary-source citation/);
+ assert.ok(fetched.includes(research.platformSource));assert.equal(result.launchUrl,job.data.url);
+});
+test('research does not use metadata search to override an explicit account or own-files requirement',async t=>{
+ for(const field of ['requiresAccount','requiresOwnFiles']){
+  const {p,store}=await fixture(t);let calls=0;
+  p.agents.ask=async()=>{calls++;return{...research,eligible:false,historicPlatforms:[],platformSource:'',edition:'Unverified',[field]:true};};
+  const job=store.insert({title:'Example',sourceUrl:research.launchUrl});
+  await assert.rejects(Pipeline.prototype.research.call(p,job),/not_eligible_one_click/);assert.equal(calls,1);
+ }
+});
+test('fallback research rejects a substituted game URL and stops after one unresolved search',async t=>{
+ for(const substitution of [true,false]){
+  const {p,store}=await fixture(t);let calls=0;
+  p.agents.ask=async()=>{calls++;return{...research,eligible:false,historicPlatforms:[],platformSource:'',edition:'Unverified',launchUrl:calls===2&&substitution?'https://example.net/another-game/':research.launchUrl};};
+  const job=store.insert({title:'Example',sourceUrl:research.launchUrl});
+  await assert.rejects(Pipeline.prototype.research.call(p,job),substitution?/research_launch_identity_mismatch/:/not_eligible_one_click/);assert.equal(calls,2);
+ }
+});
