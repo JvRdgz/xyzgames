@@ -5,9 +5,9 @@ Imagen multiarch ARM64/AMD64 construida y publicada en GHCR. Ambas arquitecturas
 han superado el arranque de n8n/trabajador, versiones de Codex/Claude,
 Chromium, Pillow, render de imágenes y generación de MP4 con FFmpeg.
 Imagen de código comprobado:
-  ghcr.io/jvrdgz/xyzgames-automation:f98bd1688040b842a4414dfa79a4bbdfdbc644f0
+  ghcr.io/jvrdgz/xyzgames-automation:2431a1cde9c02f16536bd597b19f704a24065957
 Ejecución correcta:
-  https://github.com/JvRdgz/xyzgames/actions/runs/48168569642
+  https://github.com/JvRdgz/xyzgames/actions/runs/48179025262
 No se ha instalado Docker ni ninguna herramienta en el Mac.
 
 Telegram tiene token/chat y una prueba de envío confirmada. Instagram, TikTok
@@ -691,3 +691,32 @@ PRUEBA REAL TELEGRAM — NFS PORSCHE UNLEASHED (2026-12-08)
 - Reel de portada real, MP4 H.264/AAC, 1080x1920, 10 segundos; textos de Claude.
 - Trabajo complete y tarea completed. Avisos de juego válido y final de tres
   redes entregados por Telegram; los pasos rutinarios permanecen silenciados.
+
+CONTINUIDAD AUTÓNOMA DE TAREAS TELEGRAM — 2026-12-08
+- Las incorporaciones siguen esperando ante fallos temporales de red,
+  timeout de agentes, cuotas y canales desconectados, aunque superen tres
+  intentos. El progreso y los IDs de Buffer se conservan; no se recrean posts.
+- Espera progresiva, con máximo de seis horas entre intentos. El despliegue
+  pendiente conserva su comprobación cada minuto.
+- La petición también se conserva si falla la lectura inicial del catálogo,
+  antes de crear el trabajo. Los trabajos recuperables ligados a una tarea
+  pueden salir de needs_review sin que el propietario repita la orden.
+- Se mantienen los rechazos de juegos, destinos privados, cancelaciones,
+  errores desconocidos, fallos de pruebas del sitio y rechazos definitivos de
+  publicación. La automatización no elude esas comprobaciones ni puede
+  concederse permisos de una cuenta externa si su titular debe renovarlos.
+- 130 pruebas Node y 6 Python correctas; imagen AMD64/ARM64 validada:
+  https://github.com/JvRdgz/xyzgames/actions/runs/48179025262
+- Prueba aislada con el código desplegado en el VPS: cinco errores de red
+  de etapa, recuperación automática y cinco fallos previos del adaptador de
+  tareas. Resultado correcto; ninguna publicación externa de prueba.
+- Comprobación real posterior: GitHub/Telegram accesibles, Codex/Claude
+  autenticados y tres canales Buffer conectados, sin bloqueo ni pausa.
+- Docker habilitado al iniciar, contenedor restart=unless-stopped y sano;
+  workflow de descubrimiento/web/redes activo. Estado y cola en volumen.
+- Uso: enviar el enlace HTTPS del juego o /anadir URL a XYZGamesBot. Se
+  comprueba la página sin iniciar una partida y se procesa web + tres redes.
+- Una renovación de permisos exigida por una plataforma o un fallo de código
+  no se puede resolver prometiendo publicaciones confirmadas: se conserva el
+  estado y la seguridad del flujo. Los avisos automáticos siguen limitados a
+  juego válido, publicación completa y alertas externas de caída/recuperación.
