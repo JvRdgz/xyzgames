@@ -4,3 +4,4 @@ backups/
 offsite/
 node_modules/
 *.tar.gz
+__pycache__/

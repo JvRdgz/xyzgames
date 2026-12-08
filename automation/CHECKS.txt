@@ -25,9 +25,8 @@ INTEGRACIONES
 - Buffer: API/organización y los tres canales conectados y disponibles;
   acortamiento desactivado. Primera publicación manual en los tres canales
   confirmada (GTA IV).
-- Claude validado con una respuesta real. Codex respondió en comprobaciones
-  anteriores, pero su autenticación falla el 8 de diciembre; pendiente renovar
-  con la cuenta de pago. No se valida una cuenta gratuita como sustituto.
+- Claude y Codex validados con respuesta JSON real. Sesión Codex renovada el
+  8 de diciembre con la cuenta de pago; no depende del Mac.
 - Propietario n8n creado; tres workflows importados y visibles. Asistente
   opcional omitido; no se ha configurado una API de modelo de pago en n8n.
 - Workflow de estado ejecutado desde la UI real con resultado correcto.
@@ -212,7 +211,8 @@ AUDITORÍA OPERATIVA — 2026-12-08 (tarde)
   https://github.com/JvRdgz/xyzgames/actions/runs/48139797415
 - VPS/contenedor, n8n y recepción Telegram sanos; web inglesa HTTP 200.
 - Dos workflows activos y canales Buffer disponibles. Claude devuelve JSON real.
-- Codex falla autenticación: sesión de suscripción pendiente de renovar.
+- Codex inicialmente falló autenticación; renovada después con cuenta de pago
+  y JSON real {ok:true} confirmado. Proxy/túnel temporal retirados.
 - Investigación/análisis agotó agent-calls (32/32); publicación ahora tiene
   contador independiente. No se ha reiniciado artificialmente el contador.
 - Burnout 3 devuelve 404. Selección diaria lo omite y conserva el motivo.
@@ -230,3 +230,15 @@ AUDITORÍA OPERATIVA — 2026-12-08 (tarde)
   Intervalos reales de hasta 11–13 horas: cron */5 NO acredita cobertura de 5 min.
 - Feeds IG/TikTok siguen sujetos a autenticación/bloqueos; no se acredita lectura
   completa y continua de las cuentas vigiladas.
+
+HEALTHCHECKS EXTERNO GRATUITO — PREPARACIÓN
+- Cliente Python sin dependencias, timer systemd de 60 s preparado en el VPS.
+- Seis pruebas: salud fallida/timeout retienen señal, respuesta 200 not found
+  rechazada, URL privada validada, sin redirecciones ni URL secreta en errores,
+  éxito usa un solo POST vacío. Shell validado con bash -n.
+- systemd-analyze verify correcto y salud real confirmada con ProtectSystem,
+  ProtectHome y NoNewPrivileges, sin enviar un ping de prueba.
+- Falta cuenta gratuita, check 60+180 s e integración Telegram; timer desactivado
+  hasta guardar su URL. No se acredita todavía recepción de alertas externas.
+- Configuración privada fuera del contenedor: offsite/heartbeat.json, root 600.
+- Monitor GitHub conservado mientras se activa y prueba Healthchecks.

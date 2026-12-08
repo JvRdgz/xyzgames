@@ -18,9 +18,9 @@ final entregado por Telegram. La incorporación automática de DOOM (demo sharew
 en los tres canales han pasado la prueba real desde el VPS.
 El VPS netcup funciona con Debian 13 y Docker/Compose. El contenedor está sano,
 los tres workflows están importados. El propietario de n8n está creado y
-Claude está autenticado y ha respondido con JSON válido. La sesión de Codex
-necesita renovarse con la cuenta de suscripción (auditoría del 8 de diciembre);
-la conversación libre y la investigación que lo usan quedan pendientes. La comprobación
+Claude y Codex están autenticados y han respondido con JSON válido. Codex
+renovado el 8 de diciembre con la cuenta de suscripción, sin copiar tokens del Mac.
+La comprobación
 de infraestructura también ha pasado desde la interfaz real de n8n.
 El flujo general, el despliegue y la publicación están habilitados en el VPS.
 El planificador y el workflow de errores están publicados y activos en n8n;
@@ -519,8 +519,9 @@ verificada en Drive; servicio status 0 y aviso rutinario silenciado.
 AUDITORÍA OPERATIVA — 2026-12-08
 98 pruebas correctas e imagen ec985c5 desplegada. VPS, n8n, recepción Telegram,
 web pública y canales Buffer disponibles. Claude ha respondido realmente.
-Codex necesita una sesión nueva de la cuenta de pago; una sesión gratuita no
-se considera validación de la suscripción. No se copian tokens desde el Mac.
+Codex renovado con la cuenta de pago y respuesta JSON real confirmada. La sesión
+queda en el VPS; el túnel/proxy temporal de autenticación se ha retirado.
+No se copian tokens desde el Mac. La cuota de investigación 32/32 no se reinicia.
 
 La campaña diaria se bloqueó por el enlace 404 de Burnout 3. Ahora se omite un
 candidato sin acceso/portada y se busca otro (hasta tres por ciclo), solo si
@@ -537,3 +538,33 @@ observados llegan a 11–13 horas: NO ofrece vigilancia fiable cada cinco minuto
 Hace falta complementar con un monitor externo de frecuencia fiable. No se ha
 creado una cuenta ni contratado otro servicio durante esta revisión. La lectura
 continua de feeds Instagram/TikTok también depende de bloqueos de plataforma.
+
+MONITOR GRATUITO HEALTHCHECKS — PREPARADO
+Plan Hobbyist: 0 USD/mes, hasta 20 comprobaciones (consultado 8 diciembre 2026):
+https://healthchecks.io/pricing/
+Se complementa el monitor GitHub con detección externa por ausencia de señales.
+El host ejecuta xyz-games-heartbeat.timer cada 60 segundos. Solo manda un POST
+vacío si /usr/local/sbin/xyz-games-health confirma Docker, n8n y trabajador sanos.
+Healthchecks espera Period=1 minute y Grace=3 minutes: caída aproximada a los
+cuatro minutos desde la última señal, recuperación en el siguiente ping válido.
+No se abren puertos ni se envían logs, credenciales o contenido de Telegram.
+
+Pendiente: cuenta gratuita e integración nativa con @HealthchecksBot:
+https://healthchecks.io/integrations/telegram/
+Los avisos de caída/recuperación llegarán de HealthchecksBot, independientemente
+de XYZGamesBot y de la disponibilidad del VPS. No se comparte el token de este.
+Crear un check llamado XYZ Games VPS, Period=60 s, Grace=180 s, método POST.
+Guardar su URL UUID https://hc-ping.com/... en un JSON privado (no en Git):
+/opt/xyz-games/offsite/heartbeat.json con clave pingUrl y permisos root:root 600.
+Después: sudo bash /opt/xyz-games/tools/install-heartbeat-timer.sh
+Comprobar: sudo systemctl status xyz-games-heartbeat.timer
+           sudo journalctl -u xyz-games-heartbeat.service -n 10 --no-pager
+
+Las unidades están instaladas y verificadas; el timer queda sin activar hasta
+configurar la URL. La comprobación de salud con las restricciones de systemd
+ya ha respondido healthy=true sin enviar pings. Pruebas de errores y salud:
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p '*_test.py'
+La URL de ping es secreta. No ponerla en chats, documentación pública ni logs.
+Si la copia nocturna detiene el contenedor más de cuatro minutos, avisará; los
+reinicios breves se toleran. GitHub continúa como monitor adicional mientras
+se termina y prueba Healthchecks. No se afirma todavía que envíe alertas reales.

@@ -56,6 +56,7 @@ jobs:
           bash -n xyz
           for file in tools/*.sh; do bash -n "$file"; done
           python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("tools/install-backup-binaries.py").read_text())'
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p '*_test.py'
       - name: Compute lowercase image reference
         id: image
         env:
