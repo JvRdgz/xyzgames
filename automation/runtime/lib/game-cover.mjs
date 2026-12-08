@@ -11,8 +11,9 @@ export function googleCoverCandidates(html,title){
  }
  return [...new Map(found.map(x=>[x.image,x])).values()].slice(0,3);
 }
+export function gameTitleAliases(title){const result=[title],m=title.match(/^(.+?)\s+\(([^()]+)\)$/);if(m&&!/video game|edition|demo|19\d\d|20\d\d/i.test(m[2]))result.push(m[1],m[2]);return [...new Set(result)];}
 export function wikiCoverCandidates(pages,title){
- return pages.filter(p=>canonical(p.title.replace(/\s*\([^)]*\)\s*$/,''))===canonical(title)&&/\b(video game|shooter|platformer|racing game|fighting game|action game)\b/i.test(p.extract||'')&&p.original?.source&&/cover|box|front|key.?art/i.test(p.original.source)&&p.original.width>=180&&p.original.height>=240)
+ return pages.filter(p=>gameTitleAliases(title).map(canonical).includes(canonical(p.title.replace(/\s*\([^)]*\)\s*$/,'')))&&/\b(video game|shooter|platformer|racing game|fighting game|action game)\b/i.test(p.extract||'')&&p.original?.source&&/\.(?:jpe?g|png|webp)(?:\?|$)/i.test(p.original.source)&&!/logo|screenshot|icon|map|flag/i.test(new URL(p.original.source).pathname)&&p.original.width/p.original.height<=1.1&&p.original.width>=180&&p.original.height>=240)
  .map(p=>({image:p.original.source,source:'https://en.wikipedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_')),label:p.title,description:p.extract}));
 }
 export async function discoverGameCover(job,cfg,{request=publicRequest,json=publicJson,choose}={}){
@@ -26,8 +27,8 @@ export async function discoverGameCover(job,cfg,{request=publicRequest,json=publ
  for(const c of candidates){try{const page=await request(c.source);const text=page.body.toString().replace(/<script[\s\S]*?<\/script>/gi,'').replace(/<[^>]+>/g,' ');if(page.status===200&&canonical(text).includes(canonical(title))&&/video game|box art|cover art/i.test(text))verified.push(c);}catch{}}
  candidates=verified;
  if(!candidates.length){
-  const articleCase=title===title.toUpperCase()?title.charAt(0)+title.slice(1).toLowerCase():title;
-  const titles=[...new Set([title,articleCase,`${title} (video game)`,`${articleCase} (video game)`])];const years=[...(r.edition||'').matchAll(/\b(19\d{2}|20\d{2})\b/g)].map(m=>m[1]);for(const year of years)titles.push(`${title} (${year} video game)`);
+  const names=gameTitleAliases(title).flatMap(t=>[t,t===t.toUpperCase()?t.charAt(0)+t.slice(1).toLowerCase():t]);
+  const titles=[...new Set(names.flatMap(t=>[t,`${t} (video game)`]))];const years=[...(r.edition||'').matchAll(/\b(19\d{2}|20\d{2})\b/g)].map(m=>m[1]);for(const year of years)titles.push(`${title} (${year} video game)`);
   const params={action:'query',format:'json',redirects:'1',prop:'pageimages|extracts',piprop:'original',pilicense:'any',exintro:'1',explaintext:'1',exchars:'1800'};
   try{const data=await json('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({...params,titles:titles.join('|')}));candidates=wikiCoverCandidates(Object.values(data.query?.pages||{}),title);}catch{}
   if(!candidates.length){try{const data=await json('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({...params,generator:'search',gsrsearch:'"'+title+'" video game',gsrlimit:'8'}));candidates=wikiCoverCandidates(Object.values(data.query?.pages||{}),title);}catch{}}
