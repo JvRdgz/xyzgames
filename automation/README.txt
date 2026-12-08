@@ -535,11 +535,11 @@ alias documentados; siguen excluyéndose logos, capturas e imágenes ambiguas.
 El monitor de GitHub conserva el cron */5 y su última ejecución observada
 (48097034922, 8 de diciembre 16:43 Europe/Madrid) fue correcta. Los intervalos
 observados llegan a 11–13 horas: NO ofrece vigilancia fiable cada cinco minutos.
-Hace falta complementar con un monitor externo de frecuencia fiable. No se ha
-creado una cuenta ni contratado otro servicio durante esta revisión. La lectura
+Se complementa desde esta revisión con Healthchecks gratuito, probado con
+alertas reales de caída/recuperación (ver configuración siguiente). La lectura
 continua de feeds Instagram/TikTok también depende de bloqueos de plataforma.
 
-MONITOR GRATUITO HEALTHCHECKS — PREPARADO
+MONITOR GRATUITO HEALTHCHECKS — ACTIVO Y VERIFICADO
 Plan Hobbyist: 0 USD/mes, hasta 20 comprobaciones (consultado 8 diciembre 2026):
 https://healthchecks.io/pricing/
 Se complementa el monitor GitHub con detección externa por ausencia de señales.
@@ -549,22 +549,33 @@ Healthchecks espera Period=1 minute y Grace=3 minutes: caída aproximada a los
 cuatro minutos desde la última señal, recuperación en el siguiente ping válido.
 No se abren puertos ni se envían logs, credenciales o contenido de Telegram.
 
-Pendiente: cuenta gratuita e integración nativa con @HealthchecksBot:
+Cuenta gratuita creada con xyzgamesonline@gmail.com, proyecto XYZ Games.
+Integración nativa vinculada al Telegram del propietario con @HealthchecksBot:
 https://healthchecks.io/integrations/telegram/
-Los avisos de caída/recuperación llegarán de HealthchecksBot, independientemente
+Los avisos de caída/recuperación llegan de HealthchecksBot, independientemente
 de XYZGamesBot y de la disponibilidad del VPS. No se comparte el token de este.
-Crear un check llamado XYZ Games VPS, Period=60 s, Grace=180 s, método POST.
-Guardar su URL UUID https://hc-ping.com/... en un JSON privado (no en Git):
+Check XYZ Games VPS activo: Period=60 s, Grace=180 s, método POST.
+Solo Telegram está ON para este check; la notificación por correo está OFF.
+Para reinstalar en otro VPS, recuperar la URL privada desde el servicio y
+guardar su URL UUID https://hc-ping.com/... en un JSON privado (no en Git):
 /opt/xyz-games/offsite/heartbeat.json con clave pingUrl y permisos root:root 600.
 Después: sudo bash /opt/xyz-games/tools/install-heartbeat-timer.sh
 Comprobar: sudo systemctl status xyz-games-heartbeat.timer
            sudo journalctl -u xyz-games-heartbeat.service -n 10 --no-pager
 
-Las unidades están instaladas y verificadas; el timer queda sin activar hasta
-configurar la URL. La comprobación de salud con las restricciones de systemd
-ya ha respondido healthy=true sin enviar pings. Pruebas de errores y salud:
+Las unidades están instaladas y verificadas; el timer está enabled y active.
+La señal inicial y las posteriores han sido aceptadas por el servicio externo.
+La comprobación funciona con las restricciones de systemd. Pruebas de errores y salud:
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p '*_test.py'
 La URL de ping es secreta. No ponerla en chats, documentación pública ni logs.
 Si la copia nocturna detiene el contenedor más de cuatro minutos, avisará; los
-reinicios breves se toleran. GitHub continúa como monitor adicional mientras
-se termina y prueba Healthchecks. No se afirma todavía que envíe alertas reales.
+reinicios breves se toleran. GitHub continúa como
+monitor adicional. Healthchecks ya ha demostrado entrega real de las alertas.
+Prueba del 8 de diciembre: señal suspendida sin parar el VPS; DOWN recibido en
+Telegram a las 21:12:56 y UP a las 21:13:49 Europe/Madrid. Ambos identificados
+como PRUEBA. Nombre normal restaurado, señales reanudadas y estado Up confirmado.
+La recuperación temporal de seguridad de la prueba se retiró al terminar.
+CI de scripts: 98 pruebas Node y seis Python correctas; imagen multiarch
+b145eb4 verificada: https://github.com/JvRdgz/xyzgames/actions/runs/48149121027
+El runtime desplegado conserva ec985c5; estos scripts se ejecutan en el host,
+fuera del contenedor que vigilan. No requieren instalar nada en el Mac.

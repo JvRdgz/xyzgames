@@ -238,7 +238,21 @@ HEALTHCHECKS EXTERNO GRATUITO — PREPARACIÓN
   éxito usa un solo POST vacío. Shell validado con bash -n.
 - systemd-analyze verify correcto y salud real confirmada con ProtectSystem,
   ProtectHome y NoNewPrivileges, sin enviar un ping de prueba.
-- Falta cuenta gratuita, check 60+180 s e integración Telegram; timer desactivado
-  hasta guardar su URL. No se acredita todavía recepción de alertas externas.
+- Cuenta gratuita XYZ creada y check 60+180 s con Telegram vinculado. Timer
+  activado; señales aceptadas y alertas reales comprobadas (detalle al final).
 - Configuración privada fuera del contenedor: offsite/heartbeat.json, root 600.
-- Monitor GitHub conservado mientras se activa y prueba Healthchecks.
+- Monitor GitHub conservado como comprobación adicional a Healthchecks.
+
+Codex renovado y preflight completo correcto: git, ffmpeg, Python, Codex y Claude;
+GitHub y Telegram accesibles. Copia xyz-state-20261208T200035Z.tar.gz.age,
+100383163 bytes, cifrada y verificada en Drive. Contenedor sano tras reiniciar.
+
+Alta Healthchecks autorizada y completada con xyzgamesonline@gmail.com.
+Check configurado: periodo 60 s, margen 180 s, solo POST, Telegram vinculado
+al propietario y correo OFF. Primer ping real aceptado, dashboard Up.
+Prueba de ausencia de señales terminada sin parar el VPS: DOWN a las 21:12:56
+y UP a las 21:13:49 Europe/Madrid. Ambos mensajes recibidos en Telegram y
+observados en la app real. Dashboard Up, nombre XYZ Games VPS restaurado y
+señales activas. Timer enabled/active; recuperación temporal de seguridad retirada.
+CI del cliente de monitor y seis pruebas Python, además de las 98 Node:
+https://github.com/JvRdgz/xyzgames/actions/runs/48149121027 (success).
