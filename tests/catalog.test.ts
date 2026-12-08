@@ -133,8 +133,11 @@ describe('búsqueda', () => {
     expect(titles('Need for Speed: Underground')[0]).toBe('Need for Speed: Underground');
   });
   it('dentro de cada grupo conserva el orden editorial', () => {
-    expect(titles('need for speed')).toEqual([
-      'Need for Speed: Most Wanted (2005)', 'Need for Speed: Underground 2', 'Need for Speed: Carbon', 'Need for Speed: Underground', 'Need for Speed: Hot Pursuit 2',
+    // Test ordering with an unsorted fixture, independently of catalog growth.
+    const entry = (id: string, rank: number) => ({ ...items[0], id, title: `Need for Speed: ${id}`, aliases: [], rank });
+    const sample = [entry('Third', 30), entry('New title', 40), entry('First', 10), entry('Second', 20)];
+    expect(filterAndRank(sample, { q: 'need for speed', platform: '', genre: '' }).map((g) => g.title)).toEqual([
+      'Need for Speed: First', 'Need for Speed: Second', 'Need for Speed: Third', 'Need for Speed: New title',
     ]);
   });
   it('filtra por plataforma y género', () => {
