@@ -85,6 +85,7 @@ export class Pipeline {
   }
   async discover() {
     const now=Date.now(), last=this.store.get('last-discovery',0), added=[];
+    const sourcesSignature=JSON.stringify(this.cfg.sources),sourcesChanged=this.store.get('discovery-sources-signature')!==sourcesSignature;
     let catalogRoot;
     const availableRoot=async()=>catalogRoot===undefined?(catalogRoot=await this.repository.snapshot()):catalogRoot;
     const insert=candidate=>{
@@ -106,9 +107,9 @@ export class Pipeline {
       await this.assertPublicUrl(c.sourceUrl || c.url);
       insert({...c,sourceUrl:c.sourceUrl || c.url,discoveredAt:new Date().toISOString()});
     }
-    if (now-last<this.cfg.discoveryIntervalHours*3_600_000) return {added,searchDeferredUntil:new Date(last+this.cfg.discoveryIntervalHours*3_600_000).toISOString()};
+    if (!sourcesChanged && now-last<this.cfg.discoveryIntervalHours*3_600_000) return {added,searchDeferredUntil:new Date(last+this.cfg.discoveryIntervalHours*3_600_000).toISOString()};
     let success=0;
-    const cursor=this.store.get('source-cursor',0)%Math.max(1,this.cfg.sources.length);
+    const cursor=sourcesChanged?0:this.store.get('source-cursor',0)%Math.max(1,this.cfg.sources.length);
     const sources=[...this.cfg.sources.slice(cursor),...this.cfg.sources.slice(0,cursor)];
     this.store.set('source-cursor',cursor+1);
     for (const source of sources) {
@@ -152,7 +153,7 @@ export class Pipeline {
         success++;
       } catch(e) { this.event(null,'source_error',`Fuente ${source.type}: ${e.code || 'source_unavailable'}. Las otras fuentes continúan.`); }
     }
-    if (success) this.store.set('last-discovery',now);
+    if (success) {this.store.set('last-discovery',now);this.store.set('discovery-sources-signature',sourcesSignature);}
     return {added,sourcesSucceeded:success};
   }
   async research(job) {

@@ -24,3 +24,9 @@ test('obvious developer tooling in the existing queue is rejected before calling
  const p=new Pipeline({env:{}},s,{publicJson:async()=>({description:'A graphics middleware SDK for WebAssembly games'}),agents:{ask:async()=>{calls++;}}});
  await assert.rejects(p.research(j),/source_not_specific_game/);assert.equal(calls,0);
 });
+test('changing discovery sources takes effect immediately without resetting the normal search interval',async t=>{
+ const s=new Store();t.after(()=>s.close());s.set('last-discovery',Date.now());s.set('discovery-sources-signature','old sources');let fetched=0;
+ const cfg={sources:[{type:'github-project',repository:'owner/new-game'}],configDir:'/path/not-present',maxNewCandidatesPerDiscovery:5,discoveryIntervalHours:6};
+ const p=new Pipeline(cfg,s,{repository:{snapshot:async()=>null},publicJson:async()=>{fetched++;return {name:'New game',html_url:'https://github.com/owner/new-game',homepage:'https://example.org/play/',full_name:'owner/new-game'};}});
+ assert.equal((await p.discover()).added.length,1);assert.ok((await p.discover()).searchDeferredUntil);assert.equal(fetched,1);
+});
