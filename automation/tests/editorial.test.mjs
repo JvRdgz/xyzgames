@@ -70,3 +70,9 @@ test('daily backlog resumes a partial campaign across dates without rebuilding o
  const created=[];const p={store:s,cfg:{dailyCatalogEnabled:true,dailyCatalogUnannouncedOnly:true,publishEnabled:true,editorialTimezone:'Europe/Madrid',dailyCatalogHour:12},repository:{snapshot:async()=>root},event:()=>{},publish:async job=>{for(const n of ['instagram','tiktok','twitter'])if(!s.post(job.id,n)){created.push(n);s.savePost(job.id,n,'submitted',{postId:n});}},monitor:async job=>{for(const post of s.posts(job.id))s.savePost(job.id,post.network,'sent',post.data);s.update(job.id,'complete',{});}};
  const result=await dailyCatalog(p,{now:new Date('2026-12-10T15:00:00Z')});assert.equal(result.jobId,j.id);assert.equal(result.complete,true);assert.deepEqual(created,['tiktok']);assert.equal(s.post(j.id,'instagram').data.postId,'existing-ig');assert.equal(s.post(j.id,'twitter').data.postId,'existing-x');assert.equal(s.job(j.id).data.creative.video,'keep.mp4');assert.equal(s.job(j.id).data.dailyCatalogSlotDay,'2026-12-10');
 });
+test('an in-progress new-game campaign cannot take the independent daily catalog slot',async t=>{
+ const {catalogPromotionQueue}=await import('../runtime/lib/editorial.mjs');const s=new Store();t.after(()=>s.close());
+ let j=s.insert({sourceUrl:'https://example.org/new-game'});s.update(j.id,'publishing',{research:{title:'New game'},production:{sha:'s'}});s.savePost(j.id,'instagram','sent',{postId:'new-ig'});
+ const games=['New game','Older game'].map(title=>({title,url:'https://example.org/play'})),e={'New game':{id:'new',slug:'new'},'Older game':{id:'old',slug:'old'}};
+ const result=catalogPromotionQueue(s,games,e);assert.deepEqual(result.queue.map(x=>x.game.title),['Older game']);assert.equal(result.blocked,1);
+});

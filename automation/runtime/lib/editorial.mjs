@@ -28,7 +28,7 @@ export function catalogPromotionQueue(store,games,editorial,now=Date.now()) {
     const active=matches.filter(j=>!['complete','rejected','needs_review'].includes(j.state));
     const reusable=active.filter(j=>j.data.production && (j.posts.length || j.data.manualCatalog)).sort((a,b)=>Number(b.posts.length>0)-Number(a.posts.length>0)||a.created_at-b.created_at)[0];
     const blocked=matches.some(j=>j.state==='needs_review' && j.posts.length)
-      || active.some(j=>!j.data.manualCatalog && !j.posts.length)
+      || active.some(j=>!j.data.manualCatalog)
       || (!reusable && matches.some(j=>j.data.manualCatalog && !j.posts.length && ['needs_review','rejected'].includes(j.state) && now-j.updated_at<7*86_400_000));
     return {game,complete,blocked,jobId:reusable?.id || null,sent:[...sent.values()]};
   });
