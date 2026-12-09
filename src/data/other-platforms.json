@@ -152,6 +152,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Konung (Князь: Легенды лесной страны)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://www.gog.com/en/game/konung_1_2",
+      "editorialRank": 88,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-09",
+      "destinations": [
+        {
+          "url": "https://rgc.zone/ports/konungweb/index.html",
+          "source": "https://rgc.zone/news.html?p=3118",
+          "edition": "RGC browser port of Konung: Legends of the North, based on konung-go",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

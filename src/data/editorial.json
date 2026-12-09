@@ -758,6 +758,19 @@
         "Rage of Mages Web Edition",
         "Rage of Mages II: Necromancer"
       ]
+    },
+    "Konung (Князь: Легенды лесной страны)": {
+      "id": "g089",
+      "slug": "konung",
+      "genre": "rpg",
+      "aliases": [
+        "Konung: Legends of the North",
+        "Konung",
+        "Knyaz: Legends of the Forest Land",
+        "Князь: Легенды лесной страны",
+        "Konung 1",
+        "Konung Web"
+      ]
     }
   }
 }
