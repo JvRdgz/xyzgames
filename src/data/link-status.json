@@ -1089,6 +1089,15 @@
       "title": "Need for Speed: Porsche Unleashed",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://rgc.zone/ports/allodsweb/index.html": {
+      "url": "https://rgc.zone/ports/allodsweb/index.html",
+      "checkedAt": "2026-12-09T03:22:15.867Z",
+      "httpStatus": 200,
+      "finalUrl": "https://rgc.zone/ports/allodsweb/index.html",
+      "title": "Rage of Mages 1–2 (Аллоды 1–2)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

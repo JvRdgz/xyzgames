@@ -744,6 +744,20 @@
         "NFS Porsche",
         "Porsche Unleashed"
       ]
+    },
+    "Rage of Mages 1–2 (Аллоды 1–2)": {
+      "id": "g088",
+      "slug": "rage-of-mages-1-2-1-2",
+      "genre": "rpg",
+      "aliases": [
+        "Rage of Mages 1-2",
+        "Rage of Mages I & II",
+        "Allods 1-2",
+        "Allods I & II",
+        "Аллоды 1–2",
+        "Rage of Mages Web Edition",
+        "Rage of Mages II: Necromancer"
+      ]
     }
   }
 }

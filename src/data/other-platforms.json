@@ -133,6 +133,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Rage of Mages 1–2 (Аллоды 1–2)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://nival.com/games/pc-games/rage-of-mages",
+      "editorialRank": 87,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-09",
+      "destinations": [
+        {
+          "url": "https://rgc.zone/ports/allodsweb/index.html",
+          "source": "https://github.com/Carter54git/Rage-of-Mages-1-2-ported-to-web",
+          "edition": "Rage of Mages I & II · Web Edition (AgainROM)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
