@@ -1107,6 +1107,15 @@
       "title": "Konung (Князь: Легенды лесной страны)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://berrry.wine/?app=diablo_shareware": {
+      "url": "https://berrry.wine/?app=diablo_shareware",
+      "checkedAt": "2026-12-10T01:51:55.582Z",
+      "httpStatus": 200,
+      "finalUrl": "https://berrry.wine/?app=diablo_shareware",
+      "title": "Diablo",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

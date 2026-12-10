@@ -171,6 +171,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Diablo",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/vgrichina/berrry-wine#what-runs",
+      "editorialRank": 89,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-10",
+      "destinations": [
+        {
+          "url": "https://berrry.wine/?app=diablo_shareware",
+          "source": "https://github.com/vgrichina/berrry-wine",
+          "edition": "Diablo Shareware (1997) – browser-hosted demo of the original Windows PC version",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

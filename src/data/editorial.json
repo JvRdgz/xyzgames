@@ -771,6 +771,18 @@
         "Konung 1",
         "Konung Web"
       ]
+    },
+    "Diablo": {
+      "id": "g090",
+      "slug": "diablo",
+      "genre": "rpg",
+      "aliases": [
+        "Diablo Shareware",
+        "Diablo Demo",
+        "Diablo (1997)",
+        "Diablo Shareware Edition",
+        "Diablo Spawn"
+      ]
     }
   }
 }
