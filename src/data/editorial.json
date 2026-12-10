@@ -783,6 +783,17 @@
         "Diablo Shareware Edition",
         "Diablo Spawn"
       ]
+    },
+    "Head over Heels": {
+      "id": "g091",
+      "slug": "head-over-heels",
+      "genre": "adventure",
+      "aliases": [
+        "Head Over Heels Online",
+        "Head over Heels Remake",
+        "Blockstack.ing",
+        "Head over Heels (Browser)"
+      ]
     }
   }
 }

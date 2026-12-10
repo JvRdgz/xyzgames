@@ -1116,6 +1116,15 @@
       "title": "Diablo",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://blockstack.ing": {
+      "url": "https://blockstack.ing",
+      "checkedAt": "2026-12-10T03:22:15.797Z",
+      "httpStatus": 200,
+      "finalUrl": "https://blockstack.ing/",
+      "title": "Head over Heels",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

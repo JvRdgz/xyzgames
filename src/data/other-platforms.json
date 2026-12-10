@@ -190,6 +190,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Head over Heels",
+      "platforms": [
+        "Otras"
+      ],
+      "platformSource": "https://www.reddit.com/r/amiga/comments/1mtjqd0/new_headover_heels_remake/",
+      "editorialRank": 90,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-10",
+      "destinations": [
+        {
+          "url": "https://blockstack.ing",
+          "source": "https://github.com/jimhigson/head-over-heels-online",
+          "edition": "Jim Higson's Blockstack.ing browser remake of Head over Heels, based on the ZX Spectrum original with visual influence from the Amiga version",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
