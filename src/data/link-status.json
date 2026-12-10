@@ -1125,6 +1125,15 @@
       "title": "Head over Heels",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://ksylvestre.itch.io/space-cadet-pinball": {
+      "url": "https://ksylvestre.itch.io/space-cadet-pinball",
+      "checkedAt": "2026-12-10T05:22:15.749Z",
+      "httpStatus": 200,
+      "finalUrl": "https://ksylvestre.itch.io/space-cadet-pinball",
+      "title": "3D Pinball for Windows - Space Cadet",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

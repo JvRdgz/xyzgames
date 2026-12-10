@@ -794,6 +794,18 @@
         "Blockstack.ing",
         "Head over Heels (Browser)"
       ]
+    },
+    "3D Pinball for Windows - Space Cadet": {
+      "id": "g092",
+      "slug": "3d-pinball-for-windows-space-cadet",
+      "genre": "sports",
+      "aliases": [
+        "Space Cadet Pinball",
+        "Space Cadet",
+        "3D Pinball Space Cadet",
+        "3D Pinball for Windows",
+        "Space Cadet Pinball Web"
+      ]
     }
   }
 }
