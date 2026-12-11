@@ -1134,6 +1134,15 @@
       "title": "3D Pinball for Windows - Space Cadet",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://wasm.continuation-labs.com/arxdemo/": {
+      "url": "https://wasm.continuation-labs.com/arxdemo/",
+      "checkedAt": "2026-12-11T05:21:55.586Z",
+      "httpStatus": 200,
+      "finalUrl": "https://wasm.continuation-labs.com/arxdemo/",
+      "title": "Arx Fatalis (Arxwasm Demo)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

@@ -228,6 +228,26 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Arx Fatalis (Arxwasm Demo)",
+      "platforms": [
+        "PC",
+        "Otras"
+      ],
+      "platformSource": "https://en.wikipedia.org/wiki/Arx_Fatalis",
+      "editorialRank": 92,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-11",
+      "destinations": [
+        {
+          "url": "https://wasm.continuation-labs.com/arxdemo/",
+          "source": "https://wasm.continuation-labs.com/arxdemo/",
+          "edition": "Browser demo (WebAssembly port, Arx Fatalis Demo via Arxwasm)",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

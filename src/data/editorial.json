@@ -806,6 +806,18 @@
         "3D Pinball for Windows",
         "Space Cadet Pinball Web"
       ]
+    },
+    "Arx Fatalis (Arxwasm Demo)": {
+      "id": "g093",
+      "slug": "arx-fatalis-arxwasm-demo",
+      "genre": "rpg",
+      "aliases": [
+        "Arx Fatalis Demo",
+        "Arx Fatalis Arxwasm",
+        "Arxwasm Demo",
+        "Arx Fatalis Browser Demo",
+        "Arx Fatalis WebAssembly Demo"
+      ]
     }
   }
 }
