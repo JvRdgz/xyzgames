@@ -1143,6 +1143,15 @@
       "title": "Arx Fatalis (Arxwasm Demo)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://vel.gg/bsz": {
+      "url": "https://vel.gg/bsz",
+      "checkedAt": "2026-12-13T02:52:15.584Z",
+      "httpStatus": 200,
+      "finalUrl": "https://vel.gg/bsz",
+      "title": "Call of Duty: Black Ops Zombies",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

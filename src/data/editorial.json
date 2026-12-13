@@ -818,6 +818,19 @@
         "Arx Fatalis Browser Demo",
         "Arx Fatalis WebAssembly Demo"
       ]
+    },
+    "Call of Duty: Black Ops Zombies": {
+      "id": "g094",
+      "slug": "call-of-duty-black-ops-zombies",
+      "genre": "shooter",
+      "aliases": [
+        "Black Ops Zombies",
+        "BO1 Zombies",
+        "Black Ops 1 Zombies",
+        "CoD Black Ops Zombies",
+        "Call of Duty Black Ops 1 Zombies",
+        "BO1 Zombies in the Browser"
+      ]
     }
   }
 }
