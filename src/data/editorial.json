@@ -831,6 +831,17 @@
         "Call of Duty Black Ops 1 Zombies",
         "BO1 Zombies in the Browser"
       ]
+    },
+    "Brian Lara International Cricket 2007": {
+      "id": "g095",
+      "slug": "brian-lara-international-cricket-2007",
+      "genre": "sports",
+      "aliases": [
+        "Brian Lara Cricket 2007",
+        "Brian Lara 2007",
+        "Brian Lara International Cricket",
+        "Brian Lara Cricket"
+      ]
     }
   }
 }

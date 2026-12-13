@@ -8,6 +8,12 @@
     {
       "date": "2026-12-13",
       "type": "added",
+      "gameId": "g095",
+      "note": "Nueva edición web incorporada tras comprobar el acceso a la página de lanzamiento; sin prueba de partida."
+    },
+    {
+      "date": "2026-12-13",
+      "type": "added",
       "gameId": "g094",
       "note": "Nueva edición web incorporada tras comprobar el acceso a la página de lanzamiento; sin prueba de partida."
     },

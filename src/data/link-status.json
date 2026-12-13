@@ -1152,6 +1152,15 @@
       "title": "Call of Duty: Black Ops Zombies",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://games.mickykharbanda.com/brian-lara/play/": {
+      "url": "https://games.mickykharbanda.com/brian-lara/play/",
+      "checkedAt": "2026-12-13T04:52:15.625Z",
+      "httpStatus": 200,
+      "finalUrl": "https://games.mickykharbanda.com/brian-lara/play/",
+      "title": "Brian Lara International Cricket 2007",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

@@ -267,6 +267,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Brian Lara International Cricket 2007",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://games.mickykharbanda.com/brian-lara/",
+      "editorialRank": 94,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-13",
+      "destinations": [
+        {
+          "url": "https://games.mickykharbanda.com/brian-lara/play/",
+          "source": "https://github.com/mickykharbanda/brian-lara-2007-browser",
+          "edition": "Browser port of the original PC edition",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
