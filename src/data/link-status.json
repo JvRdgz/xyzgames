@@ -1170,6 +1170,15 @@
       "title": "Claude of Duty: Vibe Slops II",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://dos.zone/carmageddon-2": {
+      "url": "https://dos.zone/carmageddon-2",
+      "checkedAt": "2026-12-14T03:21:45.795Z",
+      "httpStatus": 200,
+      "finalUrl": "https://dos.zone/carmageddon-2",
+      "title": "Carmageddon II: Carpocalypse Now",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

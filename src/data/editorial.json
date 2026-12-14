@@ -854,6 +854,18 @@
         "Claude of Duty: Hijacked",
         "Froydinger Claude of Duty"
       ]
+    },
+    "Carmageddon II: Carpocalypse Now": {
+      "id": "g097",
+      "slug": "carmageddon-ii-carpocalypse-now",
+      "genre": "racing",
+      "aliases": [
+        "Carmageddon 2",
+        "Carmageddon II",
+        "Carma 2",
+        "Carmageddon 2: Carpocalypse Now",
+        "Carpocalypse Now"
+      ]
     }
   }
 }

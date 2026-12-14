@@ -305,6 +305,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Carmageddon II: Carpocalypse Now",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/Carter54git/carmageddon-2-ported-to-web#game-files",
+      "editorialRank": 96,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-14",
+      "destinations": [
+        {
+          "url": "https://dos.zone/carmageddon-2",
+          "source": "https://github.com/Carter54git/carmageddon-2-ported-to-web",
+          "edition": "Browser edition on DOS.Zone: full Windows PC version (3Dfx executable)",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
