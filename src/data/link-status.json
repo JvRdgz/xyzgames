@@ -1161,6 +1161,15 @@
       "title": "Brian Lara International Cricket 2007",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://froydinger.github.io/claude-of-duty/": {
+      "url": "https://froydinger.github.io/claude-of-duty/",
+      "checkedAt": "2026-12-14T01:22:55.539Z",
+      "httpStatus": 200,
+      "finalUrl": "https://froydinger.github.io/claude-of-duty/",
+      "title": "Claude of Duty: Vibe Slops II",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

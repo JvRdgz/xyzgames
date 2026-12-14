@@ -286,6 +286,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Claude of Duty: Vibe Slops II",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://git.alterware.dev/zone/OpenAssetTools/src/commit/c00f893b8e5fb129eccaf0a2bf7b496243939ca0/README.md?display=rendered",
+      "editorialRank": 95,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-14",
+      "destinations": [
+        {
+          "url": "https://froydinger.github.io/claude-of-duty/",
+          "source": "https://github.com/Froydinger/claude-of-duty/blob/main/FROYDINGER.md",
+          "edition": "Froydinger browser edition of the unofficial Black Ops II Hijacked reconstruction",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
