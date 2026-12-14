@@ -324,6 +324,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Beneath a Steel Sky (ScummWeb)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://scummweb.tsilva.eu/beneath-a-steel-sky",
+      "editorialRank": 97,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-14",
+      "destinations": [
+        {
+          "url": "https://scummweb.tsilva.eu/beneath-a-steel-sky/play",
+          "source": "https://github.com/tsilva/scummweb#play-online",
+          "edition": "Browser-hosted DOS CD release via ScummWEB",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

@@ -1179,6 +1179,15 @@
       "title": "Carmageddon II: Carpocalypse Now",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://scummweb.tsilva.eu/beneath-a-steel-sky/play": {
+      "url": "https://scummweb.tsilva.eu/beneath-a-steel-sky/play",
+      "checkedAt": "2026-12-14T06:22:15.619Z",
+      "httpStatus": 200,
+      "finalUrl": "https://scummweb.tsilva.eu/beneath-a-steel-sky/play",
+      "title": "Beneath a Steel Sky (ScummWeb)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

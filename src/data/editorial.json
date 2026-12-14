@@ -866,6 +866,18 @@
         "Carmageddon 2: Carpocalypse Now",
         "Carpocalypse Now"
       ]
+    },
+    "Beneath a Steel Sky (ScummWeb)": {
+      "id": "g098",
+      "slug": "beneath-a-steel-sky-scummweb",
+      "genre": "adventure",
+      "aliases": [
+        "Beneath a Steel Sky",
+        "BASS",
+        "Beneath a Steel Sky DOS CD",
+        "Beneath a Steel Sky ScummWEB",
+        "Beneath a Steel Sky (DOS CD)"
+      ]
     }
   }
 }
