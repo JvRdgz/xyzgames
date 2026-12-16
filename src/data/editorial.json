@@ -890,6 +890,18 @@
         "CSS Bunnyhop",
         "Counter-Strike Source Bunnyhop Browser"
       ]
+    },
+    "Crash Bash Online": {
+      "id": "g100",
+      "slug": "crash-bash-online",
+      "genre": "action",
+      "aliases": [
+        "Crash Bash",
+        "Crash Bash Browser",
+        "Crash Bash Web",
+        "Crash Bash Multiplayer",
+        "Crash Bash Unblocked"
+      ]
     }
   }
 }

@@ -1197,6 +1197,15 @@
       "title": "Counter-Strike: Source Bunnyhop",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://crashbash.app/": {
+      "url": "https://crashbash.app/",
+      "checkedAt": "2026-12-16T00:52:45.586Z",
+      "httpStatus": 200,
+      "finalUrl": "https://crashbash.app/",
+      "title": "Crash Bash Online",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

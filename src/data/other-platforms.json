@@ -362,6 +362,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Crash Bash Online",
+      "platforms": [
+        "Otras"
+      ],
+      "platformSource": "https://crashbash.app/",
+      "editorialRank": 99,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-16",
+      "destinations": [
+        {
+          "url": "https://crashbash.app/",
+          "source": "https://crashbash.app/",
+          "edition": "Unofficial browser port of the PS1 game Crash Bash, with solo CPU battles and online multiplayer for 2–4 players",
+          "variant": "multiplayer",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
