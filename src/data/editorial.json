@@ -914,6 +914,18 @@
         "Rugby 08 WebAssembly",
         "EA Rugby 08"
       ]
+    },
+    "Cave Story": {
+      "id": "g102",
+      "slug": "cave-story",
+      "genre": "platformer",
+      "aliases": [
+        "Doukutsu Monogatari",
+        "洞窟物語",
+        "Cave Story NXEngine-evo",
+        "Cave Story WebAssembly",
+        "Cave Story Web"
+      ]
     }
   }
 }

@@ -1215,6 +1215,15 @@
       "title": "Rugby 08",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://midzer.de/wasm/cavestory/": {
+      "url": "https://midzer.de/wasm/cavestory/",
+      "checkedAt": "2026-12-16T07:22:25.524Z",
+      "httpStatus": 200,
+      "finalUrl": "https://midzer.de/wasm/cavestory/",
+      "title": "Cave Story",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

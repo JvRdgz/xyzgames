@@ -400,6 +400,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Cave Story",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://studiopixel.jp/doukutsumonogatari/",
+      "editorialRank": 101,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-16",
+      "destinations": [
+        {
+          "url": "https://midzer.de/wasm/cavestory/",
+          "source": "https://github.com/nxengine/nxengine-evo/issues/291",
+          "edition": "Browser WebAssembly port of the original Windows freeware via NXEngine-evo (midzer build)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
