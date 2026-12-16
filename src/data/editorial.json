@@ -902,6 +902,18 @@
         "Crash Bash Multiplayer",
         "Crash Bash Unblocked"
       ]
+    },
+    "Rugby 08": {
+      "id": "g101",
+      "slug": "rugby-08",
+      "genre": "sports",
+      "aliases": [
+        "Rugby 08 Browser",
+        "Rugby 08 Web",
+        "Rugby 08 PC",
+        "Rugby 08 WebAssembly",
+        "EA Rugby 08"
+      ]
     }
   }
 }

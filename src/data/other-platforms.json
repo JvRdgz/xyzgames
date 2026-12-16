@@ -381,6 +381,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Rugby 08",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/mitchivin/rugby08",
+      "editorialRank": 100,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-16",
+      "destinations": [
+        {
+          "url": "https://mitchivin.github.io/rugby08/",
+          "source": "https://github.com/mitchivin/rugby08",
+          "edition": "Browser recompilation of the 2007 Windows PC game (WebAssembly), with optional online multiplayer for up to four players",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

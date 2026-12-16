@@ -1206,6 +1206,15 @@
       "title": "Crash Bash Online",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://mitchivin.github.io/rugby08/": {
+      "url": "https://mitchivin.github.io/rugby08/",
+      "checkedAt": "2026-12-16T06:51:55.550Z",
+      "httpStatus": 200,
+      "finalUrl": "https://mitchivin.github.io/rugby08/",
+      "title": "Rugby 08",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
