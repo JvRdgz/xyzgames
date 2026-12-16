@@ -1188,6 +1188,15 @@
       "title": "Beneath a Steel Sky (ScummWeb)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://bunnyhop.lol/": {
+      "url": "https://bunnyhop.lol/",
+      "checkedAt": "2026-12-16T00:25:05.750Z",
+      "httpStatus": 200,
+      "finalUrl": "https://bunnyhop.lol/",
+      "title": "Counter-Strike: Source Bunnyhop",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

@@ -343,6 +343,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Counter-Strike: Source Bunnyhop",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://store.steampowered.com/app/240/CounterStrike_Source/",
+      "editorialRank": 98,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-16",
+      "destinations": [
+        {
+          "url": "https://bunnyhop.lol/",
+          "source": "https://bunnyhop.lol/about",
+          "edition": "Browser adaptation of Counter-Strike: Source bunnyhop with 100-tick movement, classic maps, ghost replays and multiplayer servers (WebAssembly, no account or game files required)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

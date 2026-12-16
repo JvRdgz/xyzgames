@@ -878,6 +878,18 @@
         "Beneath a Steel Sky ScummWEB",
         "Beneath a Steel Sky (DOS CD)"
       ]
+    },
+    "Counter-Strike: Source Bunnyhop": {
+      "id": "g099",
+      "slug": "counter-strike-source-bunnyhop",
+      "genre": "shooter",
+      "aliases": [
+        "Bunnyhop",
+        "bunnyhop.lol",
+        "CS:S Bunnyhop",
+        "CSS Bunnyhop",
+        "Counter-Strike Source Bunnyhop Browser"
+      ]
     }
   }
 }
