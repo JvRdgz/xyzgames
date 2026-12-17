@@ -929,6 +929,12 @@
       "title": "Classic DOOM (1993 Shareware)",
       "reason": "no-specific-pd-logo",
       "detail": "La automatización social investiga el material gráfico con procedencia registrada."
+    },
+    "g107": {
+      "status": "pending",
+      "title": "Doom (WebDOOM)",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }

@@ -977,6 +977,19 @@
         "DOOM UZDoom-WASM",
         "DOOM Browser Demo"
       ]
+    },
+    "Doom (WebDOOM)": {
+      "id": "g107",
+      "slug": "doom-webdoom",
+      "genre": "shooter",
+      "aliases": [
+        "WebDOOM",
+        "Doom",
+        "DOOM II",
+        "Doom 2",
+        "DOOM and DOOM II (WebDOOM)",
+        "PrBoom WebDOOM"
+      ]
     }
   }
 }

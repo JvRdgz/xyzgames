@@ -495,6 +495,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Doom (WebDOOM)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://slayersclub.bethesda.net/en-US/news/doom-doomii-release-notes",
+      "editorialRank": 106,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-17",
+      "destinations": [
+        {
+          "url": "https://ustymukhman.github.io/WebDOOM/public/",
+          "source": "https://github.com/UstymUkhman/WebDOOM",
+          "edition": "Browser edition: PrBoom WebAssembly port of DOOM and DOOM II (WebDOOM)",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

@@ -1260,6 +1260,15 @@
       "title": "Classic DOOM (1993 Shareware)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://ustymukhman.github.io/WebDOOM/public/": {
+      "url": "https://ustymukhman.github.io/WebDOOM/public/",
+      "checkedAt": "2026-12-17T09:22:35.536Z",
+      "httpStatus": 200,
+      "finalUrl": "https://ustymukhman.github.io/WebDOOM/public/",
+      "title": "Doom (WebDOOM)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
