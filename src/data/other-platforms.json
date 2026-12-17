@@ -457,6 +457,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Dink Smallwood (GNU FreeDink on PlayChive)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://sources.debian.org/src/freedink/109.6-1/NEWS",
+      "editorialRank": 104,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-17",
+      "destinations": [
+        {
+          "url": "https://playchive.ir/freedink.html",
+          "source": "https://github.com/MahanKenway/PlayChive#live-runtime-index",
+          "edition": "GNU FreeDink WebAssembly browser port with bundled FreeDink game data, hosted on PlayChive",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

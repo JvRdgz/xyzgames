@@ -951,6 +951,18 @@
         "Cube 2: Sauerbraten browser demo",
         "BananaBread Cube 2 demo"
       ]
+    },
+    "Dink Smallwood (GNU FreeDink on PlayChive)": {
+      "id": "g105",
+      "slug": "dink-smallwood-gnu-freedink-on-playchive",
+      "genre": "rpg",
+      "aliases": [
+        "Dink Smallwood",
+        "FreeDink",
+        "GNU FreeDink",
+        "Dink Smallwood FreeDink",
+        "FreeDink PlayChive"
+      ]
     }
   }
 }

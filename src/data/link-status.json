@@ -1242,6 +1242,15 @@
       "title": "Cube 2: Sauerbraten (BananaBread demo)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://playchive.ir/freedink.html": {
+      "url": "https://playchive.ir/freedink.html",
+      "checkedAt": "2026-12-17T04:22:55.726Z",
+      "httpStatus": 200,
+      "finalUrl": "https://playchive.ir/freedink.html",
+      "title": "Dink Smallwood (GNU FreeDink on PlayChive)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
