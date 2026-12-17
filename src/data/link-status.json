@@ -1251,6 +1251,15 @@
       "title": "Dink Smallwood (GNU FreeDink on PlayChive)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://joeheyming.github.io/doom/": {
+      "url": "https://joeheyming.github.io/doom/",
+      "checkedAt": "2026-12-17T08:52:45.559Z",
+      "httpStatus": 200,
+      "finalUrl": "https://joeheyming.github.io/doom/",
+      "title": "Classic DOOM (1993 Shareware)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

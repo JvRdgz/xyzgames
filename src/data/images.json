@@ -923,6 +923,12 @@
       "title": "Dink Smallwood (GNU FreeDink on PlayChive)",
       "reason": "no-specific-pd-logo",
       "detail": "La automatización social investiga el material gráfico con procedencia registrada."
+    },
+    "g106": {
+      "status": "pending",
+      "title": "Classic DOOM (1993 Shareware)",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }

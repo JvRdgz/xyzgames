@@ -963,6 +963,20 @@
         "Dink Smallwood FreeDink",
         "FreeDink PlayChive"
       ]
+    },
+    "Classic DOOM (1993 Shareware)": {
+      "id": "g106",
+      "slug": "classic-doom-1993-shareware",
+      "genre": "shooter",
+      "aliases": [
+        "Classic DOOM",
+        "DOOM 1993 Shareware",
+        "DOOM Shareware",
+        "DOOM Episode 1",
+        "Knee-Deep in the Dead",
+        "DOOM UZDoom-WASM",
+        "DOOM Browser Demo"
+      ]
     }
   }
 }

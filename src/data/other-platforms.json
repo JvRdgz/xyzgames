@@ -476,6 +476,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Classic DOOM (1993 Shareware)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/id-Software/DOOM",
+      "editorialRank": 105,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-17",
+      "destinations": [
+        {
+          "url": "https://joeheyming.github.io/doom/",
+          "source": "https://raw.githubusercontent.com/joeheyming/joeheyming.github.com/master/doom/index.html",
+          "edition": "Browser edition of the original 1993 DOS shareware episode (Knee-Deep in the Dead), running through UZDoom-WASM",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
