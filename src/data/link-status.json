@@ -1233,6 +1233,15 @@
       "title": "Cry of Fear (Web Alpha)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://kripken.github.io/BananaBread/cube2/bb.html": {
+      "url": "https://kripken.github.io/BananaBread/cube2/bb.html",
+      "checkedAt": "2026-12-17T01:22:45.557Z",
+      "httpStatus": 200,
+      "finalUrl": "https://kripken.github.io/BananaBread/cube2/bb.html",
+      "title": "Cube 2: Sauerbraten (BananaBread demo)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

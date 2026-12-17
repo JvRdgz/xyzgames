@@ -438,6 +438,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Cube 2: Sauerbraten (BananaBread demo)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/kripken/BananaBread",
+      "editorialRank": 103,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-17",
+      "destinations": [
+        {
+          "url": "https://kripken.github.io/BananaBread/cube2/bb.html",
+          "source": "https://github.com/kripken/BananaBread",
+          "edition": "BananaBread WebAssembly browser demo with packaged levels and AI bots, without multiplayer",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

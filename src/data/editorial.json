@@ -939,6 +939,18 @@
         "Cry of Fear PortWeb",
         "Cry Of Fear (Browser Port)"
       ]
+    },
+    "Cube 2: Sauerbraten (BananaBread demo)": {
+      "id": "g104",
+      "slug": "cube-2-sauerbraten-bananabread-demo",
+      "genre": "shooter",
+      "aliases": [
+        "BananaBread",
+        "Cube 2 BananaBread",
+        "Sauerbraten BananaBread",
+        "Cube 2: Sauerbraten browser demo",
+        "BananaBread Cube 2 demo"
+      ]
     }
   }
 }
