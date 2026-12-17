@@ -1224,6 +1224,15 @@
       "title": "Cave Story",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://putrefacto669.github.io/Cry-Of-Fear-PortWeb/": {
+      "url": "https://putrefacto669.github.io/Cry-Of-Fear-PortWeb/",
+      "checkedAt": "2026-12-17T00:53:45.570Z",
+      "httpStatus": 200,
+      "finalUrl": "https://putrefacto669.github.io/Cry-Of-Fear-PortWeb/",
+      "title": "Cry of Fear (Web Alpha)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

@@ -926,6 +926,19 @@
         "Cave Story WebAssembly",
         "Cave Story Web"
       ]
+    },
+    "Cry of Fear (Web Alpha)": {
+      "id": "g103",
+      "slug": "cry-of-fear-web-alpha",
+      "genre": "shooter",
+      "aliases": [
+        "Cry of Fear Web Alpha",
+        "Cry of Fear Web",
+        "Cry of Fear Browser",
+        "Cry of Fear WebAssembly",
+        "Cry of Fear PortWeb",
+        "Cry Of Fear (Browser Port)"
+      ]
     }
   }
 }

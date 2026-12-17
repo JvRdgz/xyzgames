@@ -419,6 +419,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Cry of Fear (Web Alpha)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://store.steampowered.com/app/223710/Cry_of_Fear/",
+      "editorialRank": 102,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-17",
+      "destinations": [
+        {
+          "url": "https://putrefacto669.github.io/Cry-Of-Fear-PortWeb/",
+          "source": "https://github.com/Putrefacto669/Cry-Of-Fear-PortWeb",
+          "edition": "Unofficial WebAssembly browser alpha (adaptation) with 11 packaged maps from the prologue, prelude and Chapter 1",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
