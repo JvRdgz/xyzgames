@@ -1287,6 +1287,15 @@
       "title": "Diablo Web",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://midzer.de/wasm/chromium-bsu/": {
+      "url": "https://midzer.de/wasm/chromium-bsu/",
+      "checkedAt": "2026-12-18T02:52:15.510Z",
+      "httpStatus": 200,
+      "finalUrl": "https://midzer.de/wasm/chromium-bsu/",
+      "title": "Chromium B.S.U.",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

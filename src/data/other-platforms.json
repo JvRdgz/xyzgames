@@ -553,6 +553,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Chromium B.S.U.",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://sourceforge.net/projects/chromium-bsu/",
+      "editorialRank": 109,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-18",
+      "destinations": [
+        {
+          "url": "https://midzer.de/wasm/chromium-bsu/",
+          "source": "https://github.com/midzer/chromium-bsu",
+          "edition": "Browser (WebAssembly) port of the original PC game",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

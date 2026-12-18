@@ -1015,6 +1015,16 @@
         "Diablo Browser Demo",
         "Diablo Spawn Demo"
       ]
+    },
+    "Chromium B.S.U.": {
+      "id": "g110",
+      "slug": "chromium-b-s-u",
+      "genre": "shooter",
+      "aliases": [
+        "Chromium BSU",
+        "Chromium B.S.U",
+        "Chromium Bsu"
+      ]
     }
   }
 }

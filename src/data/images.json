@@ -947,6 +947,12 @@
       "title": "Diablo Web",
       "reason": "no-specific-pd-logo",
       "detail": "La automatización social investiga el material gráfico con procedencia registrada."
+    },
+    "g110": {
+      "status": "pending",
+      "title": "Chromium B.S.U.",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }
