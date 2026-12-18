@@ -990,6 +990,19 @@
         "DOOM and DOOM II (WebDOOM)",
         "PrBoom WebDOOM"
       ]
+    },
+    "Descent (DXX-Rebirth)": {
+      "id": "g108",
+      "slug": "descent-dxx-rebirth",
+      "genre": "shooter",
+      "aliases": [
+        "Descent",
+        "Descent 1",
+        "Descent 1 DXX-Rebirth",
+        "DXX-Rebirth Descent 1",
+        "D1X-Rebirth",
+        "Descent WebAssembly"
+      ]
     }
   }
 }

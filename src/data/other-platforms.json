@@ -514,6 +514,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Descent (DXX-Rebirth)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://raw.githubusercontent.com/midzer/dxx-rebirth/master/INSTALL.markdown",
+      "editorialRank": 107,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-18",
+      "destinations": [
+        {
+          "url": "https://midzer.de/wasm/descent1/",
+          "source": "https://github.com/midzer/dxx-rebirth",
+          "edition": "Descent 1 – DXX-Rebirth WebAssembly browser port (unofficial fan adaptation of the PC game)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

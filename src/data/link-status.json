@@ -1269,6 +1269,15 @@
       "title": "Doom (WebDOOM)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://midzer.de/wasm/descent1/": {
+      "url": "https://midzer.de/wasm/descent1/",
+      "checkedAt": "2026-12-18T00:24:25.591Z",
+      "httpStatus": 200,
+      "finalUrl": "https://midzer.de/wasm/descent1/",
+      "title": "Descent (DXX-Rebirth)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
