@@ -533,6 +533,26 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Diablo Web",
+      "platforms": [
+        "PC",
+        "Otras"
+      ],
+      "platformSource": "https://github.com/diasurgical/devilution",
+      "editorialRank": 108,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-18",
+      "destinations": [
+        {
+          "url": "https://johnimril.github.io/diablo_web/",
+          "source": "https://github.com/JohnImril/diablo_web",
+          "edition": "Diablo 1 limited shareware demo in the browser (spawn.mpq), unofficial web port",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

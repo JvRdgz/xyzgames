@@ -1278,6 +1278,15 @@
       "title": "Descent (DXX-Rebirth)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://johnimril.github.io/diablo_web/": {
+      "url": "https://johnimril.github.io/diablo_web/",
+      "checkedAt": "2026-12-18T00:53:05.565Z",
+      "httpStatus": 200,
+      "finalUrl": "https://johnimril.github.io/diablo_web/",
+      "title": "Diablo Web",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

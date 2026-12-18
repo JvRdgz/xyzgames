@@ -1003,6 +1003,18 @@
         "D1X-Rebirth",
         "Descent WebAssembly"
       ]
+    },
+    "Diablo Web": {
+      "id": "g109",
+      "slug": "diablo-web",
+      "genre": "rpg",
+      "aliases": [
+        "Diablo Web Demo",
+        "Diablo Shareware Browser",
+        "Diablo 1 Web",
+        "Diablo Browser Demo",
+        "Diablo Spawn Demo"
+      ]
     }
   }
 }
