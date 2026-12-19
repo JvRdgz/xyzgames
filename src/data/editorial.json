@@ -1025,6 +1025,18 @@
         "Chromium B.S.U",
         "Chromium Bsu"
       ]
+    },
+    "Cro-Mag Rally": {
+      "id": "g111",
+      "slug": "cro-mag-rally",
+      "genre": "racing",
+      "aliases": [
+        "CroMag Rally",
+        "CroMagRally",
+        "Cro Mag Rally",
+        "Cro-Mag Rally WebAssembly",
+        "Cro-Mag Rally Browser Port"
+      ]
     }
   }
 }

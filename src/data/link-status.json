@@ -1296,6 +1296,15 @@
       "title": "Chromium B.S.U.",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://midzer.de/wasm/cromagrally/": {
+      "url": "https://midzer.de/wasm/cromagrally/",
+      "checkedAt": "2026-12-19T01:22:05.497Z",
+      "httpStatus": 200,
+      "finalUrl": "https://midzer.de/wasm/cromagrally/",
+      "title": "Cro-Mag Rally",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
