@@ -629,6 +629,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Descent (d1wasm)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://raw.githubusercontent.com/arbruijn/d1wasm/master/main/inferno.c",
+      "editorialRank": 113,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-19",
+      "destinations": [
+        {
+          "url": "https://descent.2ar.nl/",
+          "source": "https://github.com/arbruijn/d1wasm",
+          "edition": "Descent shareware demo (MS-DOS version), WebAssembly browser port",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

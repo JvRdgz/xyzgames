@@ -1323,6 +1323,15 @@
       "title": "Half-Life",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://descent.2ar.nl/": {
+      "url": "https://descent.2ar.nl/",
+      "checkedAt": "2026-12-19T07:52:25.529Z",
+      "httpStatus": 200,
+      "finalUrl": "https://descent.2ar.nl/",
+      "title": "Descent (d1wasm)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

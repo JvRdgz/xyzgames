@@ -1061,6 +1061,18 @@
         "Half-Life HL1",
         "Half Life"
       ]
+    },
+    "Descent (d1wasm)": {
+      "id": "g114",
+      "slug": "descent-d1wasm",
+      "genre": "shooter",
+      "aliases": [
+        "Descent",
+        "Descent Shareware",
+        "Descent 1 Shareware",
+        "Descent d1wasm",
+        "Descent WebAssembly"
+      ]
     }
   }
 }
