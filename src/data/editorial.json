@@ -1037,6 +1037,18 @@
         "Cro-Mag Rally WebAssembly",
         "Cro-Mag Rally Browser Port"
       ]
+    },
+    "Commander Keen: Marooned on Mars": {
+      "id": "g112",
+      "slug": "commander-keen-marooned-on-mars",
+      "genre": "platformer",
+      "aliases": [
+        "Marooned on Mars",
+        "Commander Keen Episode One",
+        "Commander Keen in Invasion of the Vorticons: Marooned on Mars",
+        "Chocolate Keen",
+        "Keen 1"
+      ]
     }
   }
 }

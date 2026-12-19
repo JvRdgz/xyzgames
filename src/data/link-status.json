@@ -1305,6 +1305,15 @@
       "title": "Cro-Mag Rally",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://www.jamesfmackenzie.com/chocolatekeen/": {
+      "url": "https://www.jamesfmackenzie.com/chocolatekeen/",
+      "checkedAt": "2026-12-19T02:21:55.503Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.jamesfmackenzie.com/chocolatekeen/",
+      "title": "Commander Keen: Marooned on Mars",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
