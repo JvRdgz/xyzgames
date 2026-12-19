@@ -610,6 +610,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Half-Life",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://store.steampowered.com/app/70/HalfLife/",
+      "editorialRank": 112,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-19",
+      "destinations": [
+        {
+          "url": "https://pixelsuft.github.io/hl/",
+          "source": "https://github.com/Pixelsuft/hl",
+          "edition": "Xash3D FWGS Emscripten browser port (English and Russian)",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

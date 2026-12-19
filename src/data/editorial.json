@@ -1049,6 +1049,18 @@
         "Chocolate Keen",
         "Keen 1"
       ]
+    },
+    "Half-Life": {
+      "id": "g113",
+      "slug": "half-life",
+      "genre": "shooter",
+      "aliases": [
+        "Half-Life Web",
+        "Half-Life Browser",
+        "Half-Life Xash3D",
+        "Half-Life HL1",
+        "Half Life"
+      ]
     }
   }
 }

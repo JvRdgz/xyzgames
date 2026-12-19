@@ -1314,6 +1314,15 @@
       "title": "Commander Keen: Marooned on Mars",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://pixelsuft.github.io/hl/": {
+      "url": "https://pixelsuft.github.io/hl/",
+      "checkedAt": "2026-12-19T02:52:15.529Z",
+      "httpStatus": 200,
+      "finalUrl": "https://pixelsuft.github.io/hl/",
+      "title": "Half-Life",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
