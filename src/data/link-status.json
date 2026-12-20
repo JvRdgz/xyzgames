@@ -1341,6 +1341,15 @@
       "title": "FIFA 14 (PSP)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://wasm.continuation-labs.com/d3demo/": {
+      "url": "https://wasm.continuation-labs.com/d3demo/",
+      "checkedAt": "2026-12-20T07:22:25.552Z",
+      "httpStatus": 200,
+      "finalUrl": "https://wasm.continuation-labs.com/d3demo/",
+      "title": "Doom 3 Demo",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

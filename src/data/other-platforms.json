@@ -667,6 +667,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Doom 3 Demo",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://dhewm3.org/",
+      "editorialRank": 115,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-20",
+      "destinations": [
+        {
+          "url": "https://wasm.continuation-labs.com/d3demo/",
+          "source": "https://www.continuation-labs.com/projects/d3wasm/",
+          "edition": "D3wasm WebAssembly browser port of the original Doom 3 Windows PC demo",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

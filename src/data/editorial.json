@@ -1085,6 +1085,18 @@
         "FIFA 14 Browser",
         "FIFA 14 PlayStation Portable"
       ]
+    },
+    "Doom 3 Demo": {
+      "id": "g116",
+      "slug": "doom-3-demo",
+      "genre": "shooter",
+      "aliases": [
+        "Doom 3 Demo (D3wasm)",
+        "D3wasm Doom 3 Demo",
+        "Doom 3 Browser Demo",
+        "Doom 3 Demo WebAssembly",
+        "Doom III Demo"
+      ]
     }
   }
 }
