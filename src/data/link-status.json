@@ -1332,6 +1332,15 @@
       "title": "Descent (d1wasm)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://fifa14.online/": {
+      "url": "https://fifa14.online/",
+      "checkedAt": "2026-12-20T02:21:45.511Z",
+      "httpStatus": 200,
+      "finalUrl": "https://fifa14.online/",
+      "title": "FIFA 14 (PSP)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

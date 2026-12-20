@@ -1073,6 +1073,18 @@
         "Descent d1wasm",
         "Descent WebAssembly"
       ]
+    },
+    "FIFA 14 (PSP)": {
+      "id": "g115",
+      "slug": "fifa-14-psp",
+      "genre": "sports",
+      "aliases": [
+        "FIFA 14",
+        "FIFA 14 PSP",
+        "FIFA 14 Online",
+        "FIFA 14 Browser",
+        "FIFA 14 PlayStation Portable"
+      ]
     }
   }
 }

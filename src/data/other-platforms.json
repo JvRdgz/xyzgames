@@ -648,6 +648,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "FIFA 14 (PSP)",
+      "platforms": [
+        "Otras"
+      ],
+      "platformSource": "https://fifa14.online/",
+      "editorialRank": 114,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-20",
+      "destinations": [
+        {
+          "url": "https://fifa14.online/",
+          "source": "https://fifa14.online/",
+          "edition": "PSP edition running in the browser via PSP Web Recomp, with experimental two-player Ad Hoc multiplayer (unofficial, not authorized by EA)",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
