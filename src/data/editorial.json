@@ -1123,6 +1123,18 @@
         "EDuke32 WebAssembly",
         "Duke 3D Browser"
       ]
+    },
+    "Shadowrun Enhanced": {
+      "id": "g119",
+      "slug": "shadowrun-enhanced",
+      "genre": "rpg",
+      "aliases": [
+        "Shadowrun SNES Enhanced",
+        "Shadowrun (1993)",
+        "Shadowrun SNES",
+        "SNES Shadowrun",
+        "Shadowrun Enhanced Browser Port"
+      ]
     }
   }
 }

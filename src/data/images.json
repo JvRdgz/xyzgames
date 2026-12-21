@@ -1001,6 +1001,12 @@
       "title": "Duke Nukem 3D (EDuke32-WASM)",
       "reason": "no-specific-pd-logo",
       "detail": "La automatización social investiga el material gráfico con procedencia registrada."
+    },
+    "g119": {
+      "status": "pending",
+      "title": "Shadowrun Enhanced",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }

@@ -724,6 +724,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Shadowrun Enhanced",
+      "platforms": [
+        "Otras"
+      ],
+      "platformSource": "https://en.wikipedia.org/wiki/Shadowrun_(1993_video_game)",
+      "editorialRank": 118,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-21",
+      "destinations": [
+        {
+          "url": "https://www.shadowrun-snes.de",
+          "source": "https://github.com/StefanKubsch/SNES_Shadowrun",
+          "edition": "Shadowrun Enhanced browser port of the 1993 Super Nintendo game, with English and German localization, customizable controls and optional bug fixes",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

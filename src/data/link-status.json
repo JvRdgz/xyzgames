@@ -1368,6 +1368,15 @@
       "title": "Duke Nukem 3D (EDuke32-WASM)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://www.shadowrun-snes.de": {
+      "url": "https://www.shadowrun-snes.de",
+      "checkedAt": "2026-12-21T03:51:55.712Z",
+      "httpStatus": 200,
+      "finalUrl": "https://shadowrun-snes.de/",
+      "title": "Shadowrun Enhanced",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
