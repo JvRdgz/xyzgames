@@ -995,6 +995,12 @@
       "title": "Duke Nukem 3D",
       "reason": "no-specific-pd-logo",
       "detail": "La automatización social investiga el material gráfico con procedencia registrada."
+    },
+    "g118": {
+      "status": "pending",
+      "title": "Duke Nukem 3D (EDuke32-WASM)",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }

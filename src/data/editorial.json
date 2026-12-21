@@ -1110,6 +1110,19 @@
         "Belgian Chocolate Duke3D",
         "Duke 3D"
       ]
+    },
+    "Duke Nukem 3D (EDuke32-WASM)": {
+      "id": "g118",
+      "slug": "duke-nukem-3d-eduke32-wasm",
+      "genre": "shooter",
+      "aliases": [
+        "Duke Nukem 3D",
+        "Duke Nukem 3D Shareware",
+        "Duke Nukem 3D Shareware 1.3d",
+        "EDuke32 WASM",
+        "EDuke32 WebAssembly",
+        "Duke 3D Browser"
+      ]
     }
   }
 }

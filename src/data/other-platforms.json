@@ -705,6 +705,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Duke Nukem 3D (EDuke32-WASM)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/digitalcybersoft/eduke32-wasm",
+      "editorialRank": 117,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-21",
+      "destinations": [
+        {
+          "url": "https://digitalcybersoft.github.io/eduke32-wasm/",
+          "source": "https://github.com/digitalcybersoft/eduke32-wasm",
+          "edition": "Browser WebAssembly port of EDuke32 with the bundled Duke Nukem 3D Shareware 1.3d episode and browser multiplayer",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
