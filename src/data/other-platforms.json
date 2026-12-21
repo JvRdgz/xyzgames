@@ -686,6 +686,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Duke Nukem 3D",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://fabiensanglard.net/duke3d/",
+      "editorialRank": 116,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-21",
+      "destinations": [
+        {
+          "url": "https://midzer.de/wasm/duke3d/",
+          "source": "https://github.com/midzer/BelgianChocolateDuke3D",
+          "edition": "Belgian Chocolate Duke3D browser port (WebAssembly) of the DOS PC game",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

@@ -1097,6 +1097,19 @@
         "Doom 3 Demo WebAssembly",
         "Doom III Demo"
       ]
+    },
+    "Duke Nukem 3D": {
+      "id": "g117",
+      "slug": "duke-nukem-3d",
+      "genre": "shooter",
+      "aliases": [
+        "Duke Nukem 3D (Web)",
+        "Duke3D",
+        "Duke Nukem 3D Browser Edition",
+        "Chocolate Duke Nukem 3D",
+        "Belgian Chocolate Duke3D",
+        "Duke 3D"
+      ]
     }
   }
 }

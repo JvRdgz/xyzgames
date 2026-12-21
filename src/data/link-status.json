@@ -1350,6 +1350,15 @@
       "title": "Doom 3 Demo",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://midzer.de/wasm/duke3d/": {
+      "url": "https://midzer.de/wasm/duke3d/",
+      "checkedAt": "2026-12-21T01:52:35.521Z",
+      "httpStatus": 200,
+      "finalUrl": "https://midzer.de/wasm/duke3d/",
+      "title": "Duke Nukem 3D",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
