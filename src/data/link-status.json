@@ -1377,6 +1377,15 @@
       "title": "Shadowrun Enhanced",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://atkins.github.io/cripple-smash/": {
+      "url": "https://atkins.github.io/cripple-smash/",
+      "checkedAt": "2026-12-22T06:51:55.513Z",
+      "httpStatus": 200,
+      "finalUrl": "https://atkins.github.io/cripple-smash/",
+      "title": "Cripple Smash",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

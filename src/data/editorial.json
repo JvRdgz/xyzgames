@@ -1135,6 +1135,16 @@
         "SNES Shadowrun",
         "Shadowrun Enhanced Browser Port"
       ]
+    },
+    "Cripple Smash": {
+      "id": "g120",
+      "slug": "cripple-smash",
+      "genre": "action",
+      "aliases": [
+        "Cripple Smash BBS",
+        "Cripple Smash Door Game",
+        "Cripple Smash Web Port"
+      ]
     }
   }
 }
