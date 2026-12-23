@@ -1145,6 +1145,17 @@
         "Cripple Smash Door Game",
         "Cripple Smash Web Port"
       ]
+    },
+    "Grand Theft Auto III": {
+      "id": "g121",
+      "slug": "grand-theft-auto-iii",
+      "genre": "action",
+      "aliases": [
+        "GTA III",
+        "GTA 3",
+        "GTA3",
+        "Grand Theft Auto 3"
+      ]
     }
   }
 }

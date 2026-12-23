@@ -762,6 +762,26 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Grand Theft Auto III",
+      "platforms": [
+        "PS2",
+        "PC"
+      ],
+      "platformSource": "https://wasmarcade.com/gta3",
+      "editorialRank": 120,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-23",
+      "destinations": [
+        {
+          "url": "https://wasmarcade.com/gta3",
+          "source": "https://wasmarcade.com/gta3",
+          "edition": "WASM Arcade re3 WebAssembly browser port",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

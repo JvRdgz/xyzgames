@@ -1386,6 +1386,15 @@
       "title": "Cripple Smash",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://wasmarcade.com/gta3": {
+      "url": "https://wasmarcade.com/gta3",
+      "checkedAt": "2026-12-23T00:24:15.647Z",
+      "httpStatus": 200,
+      "finalUrl": "https://wasmarcade.com/gta3",
+      "title": "Grand Theft Auto III",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
