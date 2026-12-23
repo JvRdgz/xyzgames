@@ -1395,6 +1395,15 @@
       "title": "Grand Theft Auto III",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://hammadshakeelai.github.io/gta5-web/": {
+      "url": "https://hammadshakeelai.github.io/gta5-web/",
+      "checkedAt": "2026-12-23T07:53:05.552Z",
+      "httpStatus": 200,
+      "finalUrl": "https://hammadshakeelai.github.io/gta5-web/",
+      "title": "Grand Theft Auto V — PlayGTA5 WebGPU Browser Edition",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

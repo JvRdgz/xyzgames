@@ -782,6 +782,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Grand Theft Auto V — PlayGTA5 WebGPU Browser Edition",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://ai.thesatyajit.com/articles/gta5-in-the-browser",
+      "editorialRank": 121,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-23",
+      "destinations": [
+        {
+          "url": "https://hammadshakeelai.github.io/gta5-web/",
+          "source": "https://github.com/hammadshakeelai/gta5-web",
+          "edition": "PC-derived WebAssembly and WebGPU browser snapshot (unofficial PlayGTA5 adaptation) with Story and Sandbox modes, excluding GTA Online",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

@@ -1156,6 +1156,20 @@
         "GTA3",
         "Grand Theft Auto 3"
       ]
+    },
+    "Grand Theft Auto V — PlayGTA5 WebGPU Browser Edition": {
+      "id": "g122",
+      "slug": "grand-theft-auto-v-playgta5-webgpu-browser-edition",
+      "genre": "action",
+      "aliases": [
+        "GTA V",
+        "GTA 5",
+        "GTA5",
+        "Grand Theft Auto 5",
+        "PlayGTA5",
+        "GTA5 Web",
+        "GTA V WebGPU"
+      ]
     }
   }
 }
