@@ -1413,6 +1413,15 @@
       "title": "Grand Theft Auto 2",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://scummweb.tsilva.eu/drascula-the-vampire-strikes-back": {
+      "url": "https://scummweb.tsilva.eu/drascula-the-vampire-strikes-back",
+      "checkedAt": "2026-12-24T10:51:55.547Z",
+      "httpStatus": 200,
+      "finalUrl": "https://scummweb.tsilva.eu/drascula-the-vampire-strikes-back",
+      "title": "Drascula: The Vampire Strikes Back",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

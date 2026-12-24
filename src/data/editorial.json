@@ -1181,6 +1181,17 @@
         "Grand Theft Auto II",
         "GTA 2 Browser"
       ]
+    },
+    "Drascula: The Vampire Strikes Back": {
+      "id": "g124",
+      "slug": "drascula-the-vampire-strikes-back",
+      "genre": "adventure",
+      "aliases": [
+        "Drascula",
+        "Drascula The Vampire Strikes Back",
+        "Drascula: La Vampiro Strikes Back",
+        "Drascula Vampire Strikes Back"
+      ]
     }
   }
 }

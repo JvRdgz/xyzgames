@@ -1031,6 +1031,12 @@
       "title": "Grand Theft Auto 2",
       "reason": "no-specific-pd-logo",
       "detail": "La automatización social investiga el material gráfico con procedencia registrada."
+    },
+    "g124": {
+      "status": "pending",
+      "title": "Drascula: The Vampire Strikes Back",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }

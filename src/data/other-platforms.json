@@ -820,6 +820,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Drascula: The Vampire Strikes Back",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://scummweb.tsilva.eu/drascula-the-vampire-strikes-back",
+      "editorialRank": 123,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-24",
+      "destinations": [
+        {
+          "url": "https://scummweb.tsilva.eu/drascula-the-vampire-strikes-back",
+          "source": "https://github.com/tsilva/scummweb",
+          "edition": "English DOS edition played in the browser via ScummWEB (ScummVM)",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
