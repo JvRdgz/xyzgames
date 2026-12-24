@@ -801,6 +801,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Grand Theft Auto 2",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/M1sterMo/gta2-browser",
+      "editorialRank": 122,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-24",
+      "destinations": [
+        {
+          "url": "https://m1stermo.github.io/gta2/",
+          "source": "https://github.com/M1sterMo/gta2-browser",
+          "edition": "Unofficial browser port (WebAssembly) of the 2004 PC freeware release",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

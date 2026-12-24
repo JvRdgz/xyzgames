@@ -1025,6 +1025,12 @@
       "title": "Grand Theft Auto V — PlayGTA5 WebGPU Browser Edition",
       "reason": "no-specific-pd-logo",
       "detail": "La automatización social investiga el material gráfico con procedencia registrada."
+    },
+    "g123": {
+      "status": "pending",
+      "title": "Grand Theft Auto 2",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }

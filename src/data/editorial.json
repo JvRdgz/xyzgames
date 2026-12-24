@@ -1170,6 +1170,17 @@
         "GTA5 Web",
         "GTA V WebGPU"
       ]
+    },
+    "Grand Theft Auto 2": {
+      "id": "g123",
+      "slug": "grand-theft-auto-2",
+      "genre": "action",
+      "aliases": [
+        "GTA 2",
+        "GTA2",
+        "Grand Theft Auto II",
+        "GTA 2 Browser"
+      ]
     }
   }
 }

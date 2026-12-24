@@ -1404,6 +1404,15 @@
       "title": "Grand Theft Auto V — PlayGTA5 WebGPU Browser Edition",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://m1stermo.github.io/gta2/": {
+      "url": "https://m1stermo.github.io/gta2/",
+      "checkedAt": "2026-12-24T10:21:45.487Z",
+      "httpStatus": 200,
+      "finalUrl": "https://m1stermo.github.io/gta2/",
+      "title": "Grand Theft Auto 2",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
