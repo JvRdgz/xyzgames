@@ -1431,6 +1431,15 @@
       "title": "Grand Theft Auto: Vice City (quenq)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://d1qh2ou2210k6v.cloudfront.net/": {
+      "url": "https://d1qh2ou2210k6v.cloudfront.net/",
+      "checkedAt": "2026-12-25T06:21:55.597Z",
+      "httpStatus": 200,
+      "finalUrl": "https://d1qh2ou2210k6v.cloudfront.net/",
+      "title": "Hollow Knight: Silksong",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

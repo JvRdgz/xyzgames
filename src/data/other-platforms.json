@@ -858,6 +858,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Hollow Knight: Silksong",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/30nnguyen/silksong-webport",
+      "editorialRank": 125,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-25",
+      "destinations": [
+        {
+          "url": "https://d1qh2ou2210k6v.cloudfront.net/",
+          "source": "https://github.com/30nnguyen/silksong-webport",
+          "edition": "Unofficial browser port by 30nnguyen (WebGPU/WebGL 2)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

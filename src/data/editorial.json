@@ -1205,6 +1205,17 @@
         "Grand Theft Auto Vice City Web",
         "reVC Vice City"
       ]
+    },
+    "Hollow Knight: Silksong": {
+      "id": "g126",
+      "slug": "hollow-knight-silksong",
+      "genre": "adventure",
+      "aliases": [
+        "Silksong",
+        "Hollow Knight Silksong",
+        "Silksong Web Port",
+        "Silksong Browser Edition"
+      ]
     }
   }
 }
