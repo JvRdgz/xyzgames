@@ -1227,6 +1227,18 @@
         "Homeworld (Gardens of Kadesh)",
         "Homeworld Web Demo"
       ]
+    },
+    "Hopmon 2.0 (Browser Edition)": {
+      "id": "g128",
+      "slug": "hopmon-2-0-browser-edition",
+      "genre": "action",
+      "aliases": [
+        "Hopmon",
+        "Hopmon Ver 2.0",
+        "Hopmon 2.0",
+        "Hopmon Web",
+        "Hopmon Browser Edition"
+      ]
     }
   }
 }

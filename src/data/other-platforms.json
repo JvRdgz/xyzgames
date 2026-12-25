@@ -896,6 +896,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Hopmon 2.0 (Browser Edition)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://raw.githubusercontent.com/ShishirN21/hopmon-web/main/Manual_E.htm",
+      "editorialRank": 127,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-25",
+      "destinations": [
+        {
+          "url": "https://shishirn21.github.io/hopmon-web/",
+          "source": "https://github.com/ShishirN21/hopmon-web",
+          "edition": "Unofficial WebAssembly/WebGL browser port of the Hopmon Ver 2.0 freeware PC game",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
