@@ -1239,6 +1239,18 @@
         "Hopmon Web",
         "Hopmon Browser Edition"
       ]
+    },
+    "Dune II: The Building of a Dynasty": {
+      "id": "g129",
+      "slug": "dune-ii-the-building-of-a-dynasty",
+      "genre": "action",
+      "aliases": [
+        "Dune II",
+        "Dune 2",
+        "Dune2JS",
+        "Dune II: Battle for Arrakis",
+        "Dune 2: The Building of a Dynasty"
+      ]
     }
   }
 }

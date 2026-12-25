@@ -1458,6 +1458,15 @@
       "title": "Hopmon 2.0 (Browser Edition)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://dune2js.com/": {
+      "url": "https://dune2js.com/",
+      "checkedAt": "2026-12-25T11:52:25.552Z",
+      "httpStatus": 200,
+      "finalUrl": "https://dune2js.com/",
+      "title": "Dune II: The Building of a Dynasty",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

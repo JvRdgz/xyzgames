@@ -915,6 +915,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Dune II: The Building of a Dynasty",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/OpenDUNE/OpenDUNE/wiki/Dune-II-file-formats",
+      "editorialRank": 128,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-25",
+      "destinations": [
+        {
+          "url": "https://dune2js.com/",
+          "source": "https://github.com/oklemenz/Dune2JS",
+          "edition": "Dune2JS: browser HTML5/JavaScript reimplementation of the MS-DOS version",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
