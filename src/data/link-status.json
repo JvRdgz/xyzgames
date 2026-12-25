@@ -1422,6 +1422,15 @@
       "title": "Drascula: The Vampire Strikes Back",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://vc.quenq.com/": {
+      "url": "https://vc.quenq.com/",
+      "checkedAt": "2026-12-25T00:25:25.766Z",
+      "httpStatus": 200,
+      "finalUrl": "https://vc.quenq.com/",
+      "title": "Grand Theft Auto: Vice City (quenq)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

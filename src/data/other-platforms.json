@@ -839,6 +839,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Grand Theft Auto: Vice City (quenq)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://quenq.com/blog/ultimate-gta-vice-city-cheats/",
+      "editorialRank": 124,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-25",
+      "destinations": [
+        {
+          "url": "https://vc.quenq.com/",
+          "source": "https://quenq.com/apps/vice-city/",
+          "edition": "Full PC version — Quenq Web Edition (reVCDOS/reVC), browser WebAssembly port",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

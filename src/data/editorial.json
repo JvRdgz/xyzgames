@@ -1192,6 +1192,19 @@
         "Drascula: La Vampiro Strikes Back",
         "Drascula Vampire Strikes Back"
       ]
+    },
+    "Grand Theft Auto: Vice City (quenq)": {
+      "id": "g125",
+      "slug": "grand-theft-auto-vice-city-quenq",
+      "genre": "action",
+      "aliases": [
+        "GTA Vice City",
+        "GTA: Vice City",
+        "Vice City",
+        "GTA VC",
+        "Grand Theft Auto Vice City Web",
+        "reVC Vice City"
+      ]
     }
   }
 }
