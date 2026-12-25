@@ -1216,6 +1216,17 @@
         "Silksong Web Port",
         "Silksong Browser Edition"
       ]
+    },
+    "Homeworld": {
+      "id": "g127",
+      "slug": "homeworld",
+      "genre": "action",
+      "aliases": [
+        "Homeworld Demo",
+        "Homeworld Browser Demo",
+        "Homeworld (Gardens of Kadesh)",
+        "Homeworld Web Demo"
+      ]
     }
   }
 }

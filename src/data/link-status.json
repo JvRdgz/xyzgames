@@ -1440,6 +1440,15 @@
       "title": "Hollow Knight: Silksong",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://gardens-of-kadesh.gitlab.io/gardens-of-kadesh/": {
+      "url": "https://gardens-of-kadesh.gitlab.io/gardens-of-kadesh/",
+      "checkedAt": "2026-12-25T06:51:56.302Z",
+      "httpStatus": 200,
+      "finalUrl": "https://gardens-of-kadesh.gitlab.io/gardens-of-kadesh/",
+      "title": "Homeworld",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

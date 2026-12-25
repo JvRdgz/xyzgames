@@ -877,6 +877,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Homeworld",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://gardens-of-kadesh.gitlab.io/",
+      "editorialRank": 126,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-25",
+      "destinations": [
+        {
+          "url": "https://gardens-of-kadesh.gitlab.io/gardens-of-kadesh/",
+          "source": "https://gardens-of-kadesh.gitlab.io/",
+          "edition": "Gardens of Kadesh browser port of the original Homeworld PC demo (demo assets only)",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
