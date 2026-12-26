@@ -1467,6 +1467,15 @@
       "title": "Dune II: The Building of a Dynasty",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://gd-webport.pages.dev/": {
+      "url": "https://gd-webport.pages.dev/",
+      "checkedAt": "2026-12-26T00:53:45.649Z",
+      "httpStatus": 200,
+      "finalUrl": "https://gd-webport.pages.dev/",
+      "title": "Geometry Dash (Ale7208)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

@@ -934,6 +934,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Geometry Dash (Ale7208)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://raw.githubusercontent.com/Ale7208/geometry-dash-wasm/main/gd_assets.json",
+      "editorialRank": 129,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-26",
+      "destinations": [
+        {
+          "url": "https://gd-webport.pages.dev/",
+          "source": "https://github.com/Ale7208/Geometry-Dash-Webport",
+          "edition": "Unofficial browser webport of Geometry Dash 2.2091 (adapted from the Windows Steam build 26002420)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

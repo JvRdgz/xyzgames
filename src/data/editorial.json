@@ -1251,6 +1251,18 @@
         "Dune II: Battle for Arrakis",
         "Dune 2: The Building of a Dynasty"
       ]
+    },
+    "Geometry Dash (Ale7208)": {
+      "id": "g130",
+      "slug": "geometry-dash-ale7208",
+      "genre": "platformer",
+      "aliases": [
+        "Geometry Dash Webport",
+        "Geometry Dash Web",
+        "Geometry Dash 2.2091 Webport",
+        "GD Webport",
+        "Geometry Dash Ale7208"
+      ]
     }
   }
 }
