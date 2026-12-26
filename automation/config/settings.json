@@ -1,0 +1,70 @@
+{
+  "repository": "JvRdgz/xyzgames",
+  "branch": "main",
+  "productionUrl": "https://xyzgamesonline.com",
+  "deployWorkflow": "deploy.yml",
+  "maxJobsPerStage": 1,
+  "maxNewCandidatesPerDiscovery": 5,
+  "discoveryIntervalHours": 6,
+  "maxAgentCallsPerDay": 12,
+  "maxResearchAgentCallsPerDay": 24,
+  "maxSocialAgentCallsPerDay": 8,
+  "agentTimeoutSeconds": 300,
+  "maxAttemptsPerStage": 3,
+  "retryMinutes": 30,
+  "maxPublicationsPerDay": 3,
+  "requireAllChannels": true,
+  "allowTypographicFallback": true,
+  "channels": {
+    "instagram": "",
+    "twitter": "",
+    "tiktok": ""
+  },
+  "bufferOrganizationId": "",
+  "socialHashtags": [
+    "XYZGames",
+    "BrowserGaming",
+    "RetroGaming"
+  ],
+  "sources": [
+    {
+      "type": "github-catalog",
+      "repository": "Carter54git/Ultimate-Catalog-Of-Web-Game-Ports"
+    },
+    {
+      "type": "github-project",
+      "repository": "ultrabolido/PrinceJS"
+    },
+    {
+      "type": "github",
+      "query": "\"browser\" \"port\" in:description archived:false fork:false stars:>5",
+      "playableOnly": true
+    },
+    {
+      "type": "github",
+      "query": "\"browser\" \"remake\" in:description archived:false fork:false stars:>5",
+      "playableOnly": true
+    },
+    {
+      "type": "github",
+      "query": "\"webassembly\" \"game\" in:description archived:false fork:false stars:>5",
+      "playableOnly": true
+    }
+  ],
+  "dailyCatalogEnabled": false,
+  "dailyCatalogUnannouncedOnly": true,
+  "dailyCatalogHour": 12,
+  "editorialTimezone": "Europe/Madrid",
+  "socialWatchEnabled": false,
+  "socialWatchIntervalHours": 6,
+  "maxSocialSourcesPerCycle": 2,
+  "maxSocialPostsPerAnalysis": 4,
+  "maxSocialAnalysesPerDay": 4,
+  "socialIndexedSearchEnabled": false,
+  "maxSocialSearchesPerDay": 6,
+  "socialSeoEnabled": false,
+  "socialGrowthEnabled": false,
+  "socialMetricsIntervalHours": 24,
+  "socialGrowthReportDays": 7,
+  "requireGameCover": false
+}

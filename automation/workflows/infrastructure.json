@@ -1,0 +1,21 @@
+{
+  "id": "xyzInfraStatus01",
+  "name": "XYZ Games - comprobar infraestructura",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {}, "id": "manual", "name": "Comprobar ahora",
+      "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": { "url": "http://127.0.0.1:8765/status", "options": { "timeout": 10000 } },
+      "id": "status", "name": "Estado de XYZ Games",
+      "type": "n8n-nodes-base.httpRequest", "typeVersion": 4.2,
+      "position": [260, 0]
+    }
+  ],
+  "connections": { "Comprobar ahora": { "main": [[{ "node": "Estado de XYZ Games", "type": "main", "index": 0 }]] } },
+  "settings": { "executionOrder": "v1", "timezone": "Europe/Madrid" },
+  "pinData": {}
+}

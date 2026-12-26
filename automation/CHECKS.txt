@@ -1,0 +1,363 @@
+XYZ Games — comprobaciones
+Fecha: 2026-12-08 (Europe/Madrid)
+
+CÓDIGO E IMAGEN
+- 130 pruebas Node y 6 Python correctas: deduplicación, tres canales (sin YouTube), reintentos
+  por ID, bloqueo antes de producción, credenciales de suscripción y copias.
+- Verificación de sintaxis JS, 51 nodos/conexiones, versiones del lock y
+  ausencia de patrones de credenciales en workflows/config.
+- Imagen AMD64 y ARM64 construida y publicada; healthcheck n8n/trabajador,
+  CLIs Codex/Claude, Chromium, Pillow, JPG y MP4 vertical comprobados.
+- age/rclone disponibles; cifrado/descifrado real correcto en ambas arquitecturas.
+Imagen: ghcr.io/jvrdgz/xyzgames-automation:2431a1cde9c02f16536bd597b19f704a24065957
+Evidencia: https://github.com/JvRdgz/xyzgames/actions/runs/48179025262
+
+VPS Y ACCESOS
+- Debian 13 amd64, Docker 29.10.1 y Compose 5.8.1; contenedor sano.
+- Puertos 5678/8787 solo localhost; editor accesible por túnel SSH.
+- Auditoría confirma cambio de contraseña de root el 2026-12-05.
+- Usuario xyzadmin por clave y sudo probado en sesiones nuevas; sshd -t correcto.
+- SSH directo root/password desactivado; nueva conexión root rechazada.
+
+INTEGRACIONES
+- GitHub validado: token del trabajador, lectura Actions y push --dry-run.
+- Telegram: bot/chat validados y mensajes reales entregados desde el VPS.
+- Buffer: API/organización y los tres canales conectados y disponibles;
+  acortamiento desactivado. Primera publicación manual en los tres canales
+  confirmada (GTA IV).
+- Claude y Codex validados con respuesta JSON real. Sesión Codex renovada el
+  8 de diciembre con la cuenta de pago; no depende del Mac.
+- Propietario n8n creado; tres workflows importados y visibles. Asistente
+  opcional omitido; no se ha configurado una API de modelo de pago en n8n.
+- Workflow de estado ejecutado desde la UI real con resultado correcto.
+- Primera prueba sin producción: 11 etapas coordinadas, cinco candidatos,
+  uno rechazado y cuatro pendientes; ningún juego incorporado/publicado.
+
+COPIAS EXTERNAS
+- Timer systemd activo: diario 04:15 Europe/Madrid, hasta cinco minutos de
+  variación, retención local/Drive de 14 días. Los avisos rutinarios están silenciados.
+- Google Drive autorizado con drive.file, limitado a archivos de la aplicación.
+- Copia cifrada con age antes de subir; tamaño y MD5 del objeto verificados.
+- Descarga y descifrado reales con comparación byte a byte del archivo original.
+- Clave de recuperación exportada al Mac (600), SHA256 comparado y clave
+  privada retirada del VPS. Tokens Drive fuera del volumen principal/imagen/Git.
+- Servicio completo probado otra vez usando solo clave pública en el VPS:
+  copia local, subida cifrada verificada y aviso Telegram entregado.
+- No se ha instalado software en el Mac.
+
+INCORPORACIÓN AUTOMÁTICA Y PUBLICACIÓN
+- DOOM: descubierto desde fuente configurada, documentación investigada por
+  Codex, acceso HTTPS comprobado y metadatos preparados por Claude.
+- 89 pruebas unitarias del sitio, build, rastreo y 93 pruebas de interfaz
+  correctas con el nuevo juego. Despliegue confirmado por SHA y ficha pública.
+- Ejecución real n8n #4 correcta: DOOM enviado por Buffer a los tres canales
+  con confirmación sent y URLs. Aviso final entregado por Telegram.
+- Campos de partida probada conservados: solo se ha comprobado el acceso.
+- Monitor externo implementado y probado desde el Mac. Activación en GitHub
+  pendiente de guardar su secret y verificar una ejecución del runner.
+
+TAREAS TELEGRAM — CÓDIGO
+- 63 pruebas locales correctas, incluidas autorización por usuario y chat,
+  transacción tarea/cursor, recuperación tras reinicio, exclusión de mensajes
+  antiguos, serialización con n8n y bloqueo de publicaciones sin acceso confirmado al enlace.
+- Recepción mediante long polling en el mismo trabajador del contenedor.
+- Permiso de publicación manual separado del programador automático.
+- Recepción real de «Estado» desde la cuenta del propietario y respuesta
+  Telegram entregada, con tarea/cursor persistidos.
+- GTA IV publicado con confirmación sent y enlace en Instagram, TikTok y X;
+  tarea completada y aviso final entregado por Telegram.
+- Intérprete probado con el Codex real: acepta el pedido con idioma inglés
+  y aviso final sin aclaraciones innecesarias.
+
+- Prueba adicional del controlador manual: tres posts confirmados, repetición
+  del pedido sin duplicados, con el programador general desactivado durante
+  aquella prueba manual. El programador general está ahora activo.
+- Por indicación del propietario, las publicaciones manuales comprueban
+  únicamente ficha y enlace; no inician ni prueban una partida.
+
+- Imagen final sana en el VPS; comprobación de código del intérprete actual
+  y de los tres posts conservados tras reemplazar el contenedor.
+- Aviso final «Configuración terminada / listo para recibir tareas» entregado
+  por Telegram. No depende del Mac ni del túnel del editor.
+
+- Copia final del estado con las tareas/posts subidos a Drive, cifrada y
+  verificada. El servicio systemd terminó con éxito y entregó el aviso.
+- Reintentos de copia externa limitados a tres, con 20 segundos de espera:
+  prueba de fallo transitorio/permanente y recuperación real al tercer intento.
+
+ACTIVACIÓN DEL PROGRAMADOR
+- Workflow principal y avisos de error publicados, active=1 y versión activa
+  comprobados tras reiniciar n8n. Intervalo de ciclo: 30 minutos.
+- Búsqueda cada seis horas, máximo tres juegos anunciados por día UTC y
+  hasta 32 llamadas diarias de modelo con las suscripciones existentes.
+- Copia final xyz-state-20261205T232415Z.tar.gz.age subida a Drive, cifrada
+  y verificada. Servicio terminado con status 0 y aviso Telegram entregado.
+- Tras esta copia/reinicio: contenedor sano, dos workflows activos, seis posts
+  confirmados y ningún aviso pendiente. Aviso de activación entregado.
+
+AMPLIACIÓN DE TELEGRAM, CATÁLOGO DIARIO Y VIGILANCIA
+- /codex respondió con el Codex real y el contexto del catálogo/horario (tarea 7).
+- Selección diaria Battle Stadium D.O.N: confirmada sent en los tres canales.
+- Repetición del ciclo conserva la misma campaña y no crea anuncios nuevos.
+- Cuatro perfiles configurados de los tres creadores indicados; perfil público
+  verificado, con feed de publicaciones bloqueado/limitado desde el VPS.
+- Búsqueda web nativa de Codex ejecutada realmente para cuentas relacionadas
+  y publicaciones indexadas. No se encontraron posts legibles de naprincetv y
+  pispeo.play en la primera revisión; se notificó, sin inventar contenido nuevo.
+- Análisis/propuestas deduplicados y búsqueda parcial diferenciada de un feed
+  completo; cuotas conservan prioridad de cuentas y avisan una vez por día.
+- Acceso xyzmonitor probado: incluso solicitar «id» devuelve solo XYZ_HEALTHY.
+- Monitor ejecutado desde fuera del VPS: healthy=true y dos alertas explícitas
+  de PRUEBA entregadas a Telegram. El secret se guardó y se verificó después
+  en una ejecución real de GitHub (ver segunda comprobación).
+- Revisión final de las cuatro fuentes terminada sin posts utilizables. La
+  lectura real regular de estos feeds NO está verificada; el bot lo comunica.
+- Copia final xyz-state-20261206T153057Z.tar.gz.age cifrada, subida y verificada
+  en Drive; servicio status 0. Después: contenedor sano, workflows activos,
+  15 posts sent y aviso final entregado sin notificaciones pendientes.
+
+AGENTE SOCIAL Y MONITOR — SEGUNDA COMPROBACIÓN
+- Secret GitHub guardado por el propietario; ejecución 47668202698 correcta
+  desde un runner de GitHub. Healthy true y avisos TEST de caída/recuperación
+  aceptados por Telegram; workflow activo, programación configurada.
+- 76 pruebas correctas: SEO, demos, fecha diaria, atribución, alt text, cuotas,
+  publicación parcial heredada, métricas ausentes frente a cero y ventanas.
+- Instagram Creador confirmado y sugerencias de perfiles ON; bios de las tres
+  redes optimizadas y persistidas, web agregada al perfil de X.
+- Primer informe del agente real obtenido de Codex y enviado a Telegram, con
+  métricas por red de Buffer y limitaciones de cobertura indicadas.
+- Vista previa renderizada en el contenedor e inspeccionada visualmente.
+- Interacción externa continua no habilitada. Solo borradores de respuesta.
+- X Creador confirmado tras aprobación expresa de la política, sin compras.
+  Tipo TikTok no verificado; bio pública optimizada y herramientas disponibles.
+
+- Imagen a51e1ce desplegada: dos workflows activos, 15 posts sent conservados.
+- Instagram requirió refrescar su autorización de Buffer después del cambio;
+  reconexión completada y preflight de los tres canales correcto.
+- Segunda revisión real guarda estrategia title-first y entrega el informe.
+- Tarea 8 /seo Doom completada por el daemon y entregada por Telegram;
+  devuelve los textos de las tres redes sin crear publicaciones.
+- Cadencia del monitor: cron estándar */5 guardado en main a9cf522; la primera
+  ejecución schedule se verificó en la revisión del 7 de diciembre (abajo).
+
+Copia final de esta revisión: xyz-state-20261206T162605Z.tar.gz.age, cifrada,
+subida y verificada en Drive. El primer servicio falló por cuota temporal de
+Drive y entregó su alerta. Tras la pausa, un nuevo servicio terminó con status 0
+y aviso de éxito entregado. Se conserva la copia anterior verificada.
+
+SELECTOR SOCIAL Y MONITOR — 2026-12-07
+- Evento schedule real 47712495251 correcto: healthy true, cero fallos, sin
+  alertas porque el VPS estaba sano. No acredita intervalos exactos de 5 min.
+- Imagen dcdf211 desplegada, 81 pruebas y ambos smoke tests correctos.
+- Claude por defecto, /model confirmado por el daemon (tarea 11).
+- /seo Doom con Claude real completado y entregado (tarea 12).
+- /model chatgpt completado (13), /seo Doom con Codex real completado y
+  entregado (14), sin añadir posts: el contador sigue en 15 sent.
+- /model claude vuelve al predeterminado; elección durable en SQLite.
+- Skill oficial vendorizada con MIT/pin; ig-caption e ig-human en el prompt,
+  humanización local solo de hooks y linter ejecutados antes de preparar texto.
+- El límite interno de 32 llamadas se respetó: las dos vistas previas reales
+  se ejecutaron después de su renovación UTC, sin APIs ni pagos adicionales.
+
+Cierre del selector: Claude confirmado tras reiniciar el contenedor. Copia
+xyz-state-20261207T000319Z.tar.gz.age cifrada, subida y verificada en Drive;
+servicio terminado con status 0 y aviso Telegram entregado.
+
+CONVERSACIÓN SEPARADA Y AVISOS REDUCIDOS — 2026-12-07
+- 87 pruebas correctas: independencia de presupuestos, aislamiento del contexto
+  asíncrono, conversación con cuota automática agotada y operación activa,
+  consultas durante publicaciones manuales, avisos conjuntos y deduplicación.
+- Solo game_validated y complete son avisos espontáneos del trabajador;
+  task_reply conserva respuestas directas a peticiones del propietario.
+- Completar requiere sent en los tres canales. No se envían candidatos,
+  descartes, pasos, reintentos, backups ni reportes sociales rutinarios.
+- Los eventos silenciados siguen en SQLite con muted=1 y delivered=0.
+- La excepción de caída/recuperación del VPS fue confirmada por el propietario:
+  el monitor externo permanece intacto.
+
+- Imagen fbe9272 desplegada, preflight de los tres canales correcto y dos
+  workflows activos. Se conservan 15 posts sent y Claude seleccionado.
+- Prueba aislada con Codex real: cuota automática 32/32, conversación responde
+  con su propio contador y conserva el lock de la operación simulada. La
+  respuesta se interceptó; cero mensajes de prueba enviados a Telegram.
+
+Verificación final: evento interno 208 silenciado (muted=1, delivered=0).
+Copia xyz-state-20261207T004434Z.tar.gz.age cifrada, subida y verificada en
+Drive; servicio status 0. Su evento quedó registrado sin aviso Telegram, como
+pide la nueva política (delivered=0). No se enviaron avisos de prueba.
+
+PORTADAS Y DESCRIPCIONES — 2026-12-08
+- 93 pruebas: título único en prosa, etiqueta de edición obligatoria, rechazo
+  de títulos duplicados, extracción de originales de Google Imágenes, respaldo
+  identificado/caché y exclusión de secuelas/logos sin correspondencia.
+- Diferencia BLACK/Black corregida y cubierta por una prueba de coincidencia.
+- El propietario confirma solo reels con portada, sin alternar carruseles.
+- Vista previa real de BLACK con Claude: JPG vertical y horizontal, MP4 de
+  10 s validado con ffprobe; imagen vertical inspeccionada visualmente.
+- Google devuelve enablejs en el VPS; la portada de BLACK proviene del artículo
+  identificado Black (video game), con fuente y estado de búsqueda registrados.
+- Cero posts o mensajes de prueba enviados. Se conservan 18 posts sent.
+
+- Imagen final 75612ce desplegada: requireGameCover=true, tres canales listos.
+- La búsqueda de BLACK sin caché pasa con el resolver final; no depende del
+  precalentamiento usado para inspeccionar la vista previa durante la compilación.
+
+Cierre de portadas: imagen final 75612ce, 93 pruebas y dos arquitecturas
+correctas. Copia xyz-state-20261208T000117Z.tar.gz.age cifrada, subida y
+verificada en Drive; servicio status 0 y aviso rutinario silenciado.
+
+AUDITORÍA OPERATIVA — 2026-12-08 (tarde)
+- Imagen ec985c5 desplegada; 98 pruebas correctas. AMD64/ARM64 y smoke tests:
+  https://github.com/JvRdgz/xyzgames/actions/runs/48139797415
+- VPS/contenedor, n8n y recepción Telegram sanos; web inglesa HTTP 200.
+- Dos workflows activos y canales Buffer disponibles. Claude devuelve JSON real.
+- Codex inicialmente falló autenticación; renovada después con cuenta de pago
+  y JSON real {ok:true} confirmado. Proxy/túnel temporal retirados.
+- Investigación/análisis agotó agent-calls (32/32); publicación ahora tiene
+  contador independiente. No se ha reiniciado artificialmente el contador.
+- Burnout 3 devuelve 404. Selección diaria lo omite y conserva el motivo.
+- Nueva selección Call of Duty 4: Modern Warfare, job 57c99b9336b2d46ae31f,
+  daily complete=true; sent confirmado en las tres redes (21 posts acumulados).
+  Evento complete delivered=1; pasos intermedios muted=1.
+- Rotación hasta tres candidatos sin acceso/portada, únicamente con cero posts;
+  prueba confirma que una campaña parcial no se sustituye.
+- Portadas: archivo sin cover y alias documentado admitidos con identificación
+  de juego, dimensiones y exclusión de capturas/logos; pruebas incluidas.
+- No se abrió una partida ni se publicó contenido de prueba.
+- Última copia diaria xyz-state-20261208T031846Z.tar.gz.age, 92313714 bytes:
+  encrypted=true, verified=true, servicio success, aviso rutinario silenciado.
+- Monitor externo activo; última ejecución observada 48097034922, 16:43 Madrid.
+  Intervalos reales de hasta 11–13 horas: cron */5 NO acredita cobertura de 5 min.
+- Feeds IG/TikTok siguen sujetos a autenticación/bloqueos; no se acredita lectura
+  completa y continua de las cuentas vigiladas.
+
+HEALTHCHECKS EXTERNO GRATUITO — PREPARACIÓN
+- Cliente Python sin dependencias, timer systemd de 60 s preparado en el VPS.
+- Seis pruebas: salud fallida/timeout retienen señal, respuesta 200 not found
+  rechazada, URL privada validada, sin redirecciones ni URL secreta en errores,
+  éxito usa un solo POST vacío. Shell validado con bash -n.
+- systemd-analyze verify correcto y salud real confirmada con ProtectSystem,
+  ProtectHome y NoNewPrivileges, sin enviar un ping de prueba.
+- Cuenta gratuita XYZ creada y check 60+180 s con Telegram vinculado. Timer
+  activado; señales aceptadas y alertas reales comprobadas (detalle al final).
+- Configuración privada fuera del contenedor: offsite/heartbeat.json, root 600.
+- Monitor GitHub conservado como comprobación adicional a Healthchecks.
+
+Codex renovado y preflight completo correcto: git, ffmpeg, Python, Codex y Claude;
+GitHub y Telegram accesibles. Copia xyz-state-20261208T200035Z.tar.gz.age,
+100383163 bytes, cifrada y verificada en Drive. Contenedor sano tras reiniciar.
+
+Alta Healthchecks autorizada y completada con xyzgamesonline@gmail.com.
+Check configurado: periodo 60 s, margen 180 s, solo POST, Telegram vinculado
+al propietario y correo OFF. Primer ping real aceptado, dashboard Up.
+Prueba de ausencia de señales terminada sin parar el VPS: DOWN a las 21:12:56
+y UP a las 21:13:49 Europe/Madrid. Ambos mensajes recibidos en Telegram y
+observados en la app real. Dashboard Up, nombre XYZ Games VPS restaurado y
+señales activas. Timer enabled/active; recuperación temporal de seguridad retirada.
+CI del cliente de monitor y seis pruebas Python, además de las 98 Node:
+https://github.com/JvRdgz/xyzgames/actions/runs/48149121027 (success).
+
+CUOTAS, FUENTES Y CATÁLOGO PENDIENTE — 2026-12-08
+- 110 pruebas Node y seis Python correctas; sintaxis, 51 nodos/conexiones y
+  revisión de credenciales correctos.
+- Pruebas de aislamiento bidireccional de cuotas de juegos/vigilancia, reserva
+  de publicación/conversación e historial antiguo conservado al migrar.
+- Fuente real de catálogo HTTP 200: 610 enlaces candidatos extraídos; no son
+  610 juegos verificados. Filtrado de entradas sin Play y archivos propios,
+  cursor por fuente, deduplicación y aplicación inmediata de fuentes nuevas.
+- Herramientas de desarrollo en la cola antigua se rechazan antes del modelo.
+- Pruebas de cobertura de tres redes a través de alias/campañas, agotamiento
+  del catálogo sin repetir y recuperación parcial conservando IDs/creatividades.
+- Imagen fab7e90 desplegada y sana; run 48158343283 correcto en AMD64/ARM64.
+- Preflight GitHub/Telegram/Buffer y ambos clientes de suscripción correctos.
+- Configuración activa: investigación 24, social 8, catálogo pendiente enabled,
+  hora 12 Europe/Madrid; Claude seleccionado y campaña de hoy conservada.
+- Auditoría del catálogo: 86 juegos, siete ya anunciados en tres redes,
+  79 pendientes (uno bloqueado temporalmente por enlace 404).
+
+Primera búsqueda con las nuevas fuentes completada: operación
+5b8e17f5-37dd-4e9d-bad8-f610696a25e7, cinco candidatos añadidos.
+Son candidatos pendientes de investigar; no se anuncian como juegos válidos.
+No se han creado posts extra: 21 sent y campaña diaria de hoy conservadas.
+
+Copia final xyz-state-20261208T205739Z.tar.gz.age, 100354854 bytes: subida,
+cifrada y verificada en Drive; servicio success y aviso de copia silenciado.
+Contenedor sano y monitor externo enabled/active después del reinicio.
+
+INCORPORACIÓN TELEGRAM COMPLETA — 2026-12-08
+- 120 pruebas Node y seis Python correctas; sintaxis, 51 nodos/conexiones y
+  revisión de credenciales correctos.
+- Entrada autorizada por Telegram -> investigación -> validación -> despliegue
+  pendiente -> producción -> tres posts pendientes -> confirmación completa.
+- No se ejecuta gameplay. La tarea espera durante más de veinte minutos,
+  recupera tras reinicio y no repite despliegue ni posts al repetir la URL.
+- Enlaces de fichas o juegos existentes se reutilizan sin modificar la web;
+  esperas por producción conservan el vínculo tarea/job desde el principio.
+- Cuotas agotadas dejan la tarea pendiente. Interruptores desactivados y
+  destinos privados impiden crear un juego o publicar.
+- Cancelación antes de los posts detiene el job y su reactivación automática;
+  una nueva orden explícita puede reanudarlo. No se promete retirar posts que
+  ya están en Buffer.
+- Imagen ca0dbc6 desplegada y sana; run 48179025262 correcto en AMD64/ARM64.
+- /anadir registrado realmente entre los 19 comandos de Telegram.
+- Codex real: orden positiva -> add_game; orden negativa -> reply.
+- Reutilización de GTA IV comprobada con copia aislada de los registros reales,
+  base original abierta solo para lectura: mismo job, tres redes, cero
+  escrituras externas. No se han creado publicaciones de prueba.
+
+Copia final de incorporación Telegram: xyz-state-20261208T211954Z.tar.gz.age,
+100170080 bytes, cifrada y verificada en Drive. Servicio success después de
+un fallo transitorio; aviso rutinario silenciado.
+
+PRUEBA REAL TELEGRAM — NFS PORSCHE UNLEASHED (2026-12-08)
+- Tarea #19 /añadir https://nfspu.com/, trabajo d241e576c42f15c48085.
+- Corregida la investigación de páginas mínimas: una búsqueda web adicional
+  con Codex localiza documentación primaria, conserva la URL exacta y verifica
+  las fuentes por HTTPS. Mantiene los filtros de cuenta/archivos propios y no
+  inicia partidas. Usa la suscripción y el presupuesto de investigación.
+- Fuentes: https://github.com/dllu/nfs5-web#readme y
+  https://daniel.lawrence.lu/blog/2026-11-10-nfs-porsche-unleashed-in-browser/
+- Corregida en main (959740d) una prueba de orden editorial que fijaba cinco
+  NFS: ahora usa datos de prueba independientes del crecimiento del catálogo.
+- 89 pruebas del sitio, build, check:dist y test:e2e correctos con el candidato.
+- Despliegue 26f46e6fc828ede6f2ba77580e3425f34ebcf3b4 confirmado:
+  https://github.com/JvRdgz/xyzgames/actions/runs/48171342882
+- Ficha pública HTTP 200, título y enlace nfspu.com comprobados:
+  https://xyzgamesonline.com/en/juego/need-for-speed-porsche-unleashed/
+- Renovada la conexión existente de Instagram con Buffer. Los tres canales
+  vuelven a estar conectados. Publicaciones reales confirmadas sent:
+  Instagram: https://www.instagram.com/reel/DgtCM8usyNJ/
+  TikTok: https://tiktok.com/@xyzgamesonline/video/7717057138786340129
+  X: https://x.com/2128992635998162944/status/2130422810921046176
+- Reel de portada real, MP4 H.264/AAC, 1080x1920, 10 segundos; textos de Claude.
+- Trabajo complete y tarea completed. Avisos de juego válido y final de tres
+  redes entregados por Telegram; los pasos rutinarios permanecen silenciados.
+
+CONTINUIDAD AUTÓNOMA DE TAREAS TELEGRAM — 2026-12-08
+- Las incorporaciones siguen esperando ante fallos temporales de red,
+  timeout de agentes, cuotas y canales desconectados, aunque superen tres
+  intentos. El progreso y los IDs de Buffer se conservan; no se recrean posts.
+- Espera progresiva, con máximo de seis horas entre intentos. El despliegue
+  pendiente conserva su comprobación cada minuto.
+- La petición también se conserva si falla la lectura inicial del catálogo,
+  antes de crear el trabajo. Los trabajos recuperables ligados a una tarea
+  pueden salir de needs_review sin que el propietario repita la orden.
+- Se mantienen los rechazos de juegos, destinos privados, cancelaciones,
+  errores desconocidos, fallos de pruebas del sitio y rechazos definitivos de
+  publicación. La automatización no elude esas comprobaciones ni puede
+  concederse permisos de una cuenta externa si su titular debe renovarlos.
+- 130 pruebas Node y 6 Python correctas; imagen AMD64/ARM64 validada:
+  https://github.com/JvRdgz/xyzgames/actions/runs/48179025262
+- Prueba aislada con el código desplegado en el VPS: cinco errores de red
+  de etapa, recuperación automática y cinco fallos previos del adaptador de
+  tareas. Resultado correcto; ninguna publicación externa de prueba.
+- Comprobación real posterior: GitHub/Telegram accesibles, Codex/Claude
+  autenticados y tres canales Buffer conectados, sin bloqueo ni pausa.
+- Docker habilitado al iniciar, contenedor restart=unless-stopped y sano;
+  workflow de descubrimiento/web/redes activo. Estado y cola en volumen.
+- Uso: enviar el enlace HTTPS del juego o /anadir URL a XYZGamesBot. Se
+  comprueba la página sin iniciar una partida y se procesa web + tres redes.
+- Una renovación de permisos exigida por una plataforma o un fallo de código
+  no se puede resolver prometiendo publicaciones confirmadas: se conserva el
+  estado y la seguridad del flujo. Los avisos automáticos siguen limitados a
+  juego válido, publicación completa y alertas externas de caída/recuperación.

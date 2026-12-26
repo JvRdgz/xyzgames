@@ -1,0 +1,52 @@
+{
+  "id": "xyzGamesErrors01",
+  "name": "XYZ Games — avisos de error de n8n",
+  "active": false,
+  "nodes": [
+    {
+      "id": "error",
+      "name": "Error de n8n",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "notify",
+      "name": "Registrar y avisar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/workflow-error",
+        "options": {
+          "timeout": 15000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error de n8n": {
+      "main": [
+        [
+          {
+            "node": "Registrar y avisar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
