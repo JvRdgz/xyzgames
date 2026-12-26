@@ -953,6 +953,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Geometry Dash (Web Dashers)",
+      "platforms": [
+        "Otras"
+      ],
+      "platformSource": "https://github.com/web-dashers/web-dashers.github.io/blob/main/index.html",
+      "editorialRank": 130,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-26",
+      "destinations": [
+        {
+          "url": "https://web-dashers.github.io/",
+          "source": "https://github.com/web-dashers/web-dashers.github.io",
+          "edition": "Web Dashers – fan-made browser modification of the Geometry Dash Web Demo (in development)",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

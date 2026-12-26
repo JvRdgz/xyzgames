@@ -1263,6 +1263,18 @@
         "GD Webport",
         "Geometry Dash Ale7208"
       ]
+    },
+    "Geometry Dash (Web Dashers)": {
+      "id": "g131",
+      "slug": "geometry-dash-web-dashers",
+      "genre": "platformer",
+      "aliases": [
+        "Web Dashers",
+        "Geometry Dash Web Dashers",
+        "Geometry Dash Web Demo Mod",
+        "Geometry Dash Web Demo (Web Dashers)",
+        "GD Web Dashers"
+      ]
     }
   }
 }

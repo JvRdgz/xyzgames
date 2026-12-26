@@ -1476,6 +1476,15 @@
       "title": "Geometry Dash (Ale7208)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://web-dashers.github.io/": {
+      "url": "https://web-dashers.github.io/",
+      "checkedAt": "2026-12-26T01:22:35.544Z",
+      "httpStatus": 200,
+      "finalUrl": "https://web-dashers.github.io/",
+      "title": "Geometry Dash (Web Dashers)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
