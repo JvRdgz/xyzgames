@@ -1299,6 +1299,18 @@
         "ROLLER",
         "Fatal Racing (Whiplash demo)"
       ]
+    },
+    "OpenTES3": {
+      "id": "g134",
+      "slug": "opentes3",
+      "genre": "rpg",
+      "aliases": [
+        "OpenTES3 Demo",
+        "OpenTES3 Browser Demo",
+        "OpenMW Example Suite Demo",
+        "OpenMW in the Browser",
+        "Virtastic OpenTES3"
+      ]
     }
   }
 }

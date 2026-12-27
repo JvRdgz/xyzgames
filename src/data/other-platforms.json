@@ -1010,6 +1010,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "OpenTES3",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://openmw.org/faq/",
+      "editorialRank": 133,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-27",
+      "destinations": [
+        {
+          "url": "https://play.opentes3.com",
+          "source": "https://github.com/Virtastic/OpenTES3",
+          "edition": "Browser demo with the OpenMW Example Suite (free, single-player, no account or game files needed)",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

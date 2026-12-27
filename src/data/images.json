@@ -1091,6 +1091,12 @@
       "title": "Fatal Racing",
       "reason": "no-specific-pd-logo",
       "detail": "La automatización social investiga el material gráfico con procedencia registrada."
+    },
+    "g134": {
+      "status": "pending",
+      "title": "OpenTES3",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }

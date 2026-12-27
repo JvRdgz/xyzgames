@@ -1503,6 +1503,15 @@
       "title": "Fatal Racing",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://play.opentes3.com": {
+      "url": "https://play.opentes3.com",
+      "checkedAt": "2026-12-27T06:22:15.850Z",
+      "httpStatus": 200,
+      "finalUrl": "https://play.opentes3.com/",
+      "title": "OpenTES3",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
