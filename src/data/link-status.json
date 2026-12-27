@@ -1494,6 +1494,15 @@
       "title": "Kino der Toten (GoofyAhhBro69420 mirror)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://play.fatal.racing/": {
+      "url": "https://play.fatal.racing/",
+      "checkedAt": "2026-12-27T04:52:15.581Z",
+      "httpStatus": 200,
+      "finalUrl": "https://play.fatal.racing/",
+      "title": "Fatal Racing",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

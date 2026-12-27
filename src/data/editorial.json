@@ -1287,6 +1287,18 @@
         "Black Ops Kino der Toten",
         "COD-ZOMBIES"
       ]
+    },
+    "Fatal Racing": {
+      "id": "g133",
+      "slug": "fatal-racing",
+      "genre": "racing",
+      "aliases": [
+        "Whiplash",
+        "Whiplash Demo",
+        "Fatal Racing Demo",
+        "ROLLER",
+        "Fatal Racing (Whiplash demo)"
+      ]
     }
   }
 }

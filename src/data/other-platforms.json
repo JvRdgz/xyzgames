@@ -991,6 +991,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Fatal Racing",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://fatal.racing/",
+      "editorialRank": 132,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-27",
+      "destinations": [
+        {
+          "url": "https://play.fatal.racing/",
+          "source": "https://github.com/FatalDecomp/ROLLER",
+          "edition": "ROLLER browser port of the bundled Whiplash freeware demo (original DOS PC game)",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
