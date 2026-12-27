@@ -1,0 +1,128 @@
+name: Build XYZ automation image
+on:
+  workflow_dispatch:
+  push:
+    branches: [automation-infrastructure]
+    paths:
+      - automation/**
+      - .github/workflows/automation-image.yml
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: xyz-automation-image-native-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  image:
+    permissions:
+      contents: read
+      packages: write
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    steps:
+      - name: Cancel superseded image builds on this branch
+        if: matrix.arch == 'amd64'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const branch = context.ref.replace(/^refs\/heads\//, '');
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              ...context.repo, workflow_id: 'automation-image.yml', branch, per_page: 100,
+            });
+            for (const run of data.workflow_runs) {
+              if (run.id < context.runId && ['in_progress', 'queued', 'pending', 'waiting', 'requested'].includes(run.status)) {
+                try { await github.request('POST /repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel', { ...context.repo, run_id: run.id }); }
+                catch (error) { if (error.status !== 409) throw error; }
+              }
+            }
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify source without installing dependencies
+        working-directory: automation
+        run: |
+          npm test
+          npm run verify
+          bash -n xyz
+          for file in tools/*.sh; do bash -n "$file"; done
+          python3 -c 'import ast,pathlib; ast.parse(pathlib.Path("tools/install-backup-binaries.py").read_text())'
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p '*_test.py'
+      - name: Compute lowercase image reference
+        id: image
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          image="ghcr.io/${REPOSITORY,,}-automation"
+          echo "name=$image" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build native image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./automation
+          platforms: linux/${{ matrix.arch }}
+          push: true
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          tags: ${{ steps.image.outputs.name }}:${{ github.sha }}-${{ matrix.arch }}
+          cache-from: type=gha,scope=xyz-${{ matrix.arch }}
+          cache-to: type=gha,mode=max,scope=xyz-${{ matrix.arch }}
+          provenance: true
+      - name: Smoke test the built image (no external accounts)
+        env:
+          XYZ_TEST_IMAGE: ${{ steps.image.outputs.name }}:${{ github.sha }}-${{ matrix.arch }}
+        run: |
+          key=$(openssl rand -hex 32)
+          docker run -d --name xyz-smoke -e N8N_ENCRYPTION_KEY="$key" -e N8N_USER_FOLDER=/state/home -e HOME=/state/home -e N8N_DIAGNOSTICS_ENABLED=false "$XYZ_TEST_IMAGE"
+          ready=false
+          for attempt in $(seq 1 90); do
+            if docker exec xyz-smoke node /opt/xyz/runtime/healthcheck.mjs; then ready=true; break; fi
+            sleep 5
+          done
+          if [ "$ready" != true ]; then docker logs xyz-smoke; exit 1; fi
+          docker exec xyz-smoke codex --version
+          docker exec xyz-smoke claude --version
+          docker exec xyz-smoke rclone version
+          docker exec xyz-smoke age --version
+          docker exec xyz-smoke sh -c 'age-keygen -o /state/smoke-age.key; age-keygen -y /state/smoke-age.key > /state/smoke-age.recipient; printf "%s" "XYZ backup smoke test" > /state/plain.txt; age -R /state/smoke-age.recipient -o /state/encrypted.age /state/plain.txt; age -d -i /state/smoke-age.key -o /state/restored.txt /state/encrypted.age; cmp /state/plain.txt /state/restored.txt'
+          docker exec xyz-smoke python3 -c 'from PIL import Image; print("Pillow OK")'
+          docker exec xyz-smoke node --input-type=module -e 'import {chromium} from "playwright";const b=await chromium.launch();await b.close();'
+          docker exec xyz-smoke node -e 'const fs=require("fs");fs.mkdirSync("/state/media/smoke",{recursive:true});fs.writeFileSync("/state/smoke-render.json",JSON.stringify({title:"Example Racing",image:null,output:"/state/media/smoke"}));'
+          docker exec xyz-smoke python3 /opt/xyz/runtime/render.py /state/smoke-render.json
+          docker exec xyz-smoke ffmpeg -hide_banner -loglevel error -loop 1 -i /state/media/smoke/portrait.jpg -t 1 -r 30 -c:v libx264 -pix_fmt yuv420p -threads 2 /state/media/smoke/test.mp4
+          docker exec xyz-smoke ffprobe -v error -show_entries stream=width,height -of json /state/media/smoke/test.mp4
+      - name: Remove smoke-test container
+        if: always()
+        run: docker rm -f xyz-smoke || true
+  manifest:
+    needs: image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish multiarch reference after both architectures pass
+        env:
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          image="ghcr.io/${REPOSITORY,,}-automation"
+          docker buildx imagetools create --tag "$image:$COMMIT_SHA" --tag "$image:prepared" "$image:$COMMIT_SHA-amd64" "$image:$COMMIT_SHA-arm64"
+          docker buildx imagetools inspect "$image:$COMMIT_SHA"

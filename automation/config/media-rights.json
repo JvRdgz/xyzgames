@@ -1,0 +1,4 @@
+{
+  "description": "Optional rights-cleared artwork/music by canonical game title. Files are relative to config/assets; source/license/permission required. Never add credentials here.",
+  "games": {}
+}
