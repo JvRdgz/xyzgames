@@ -1485,6 +1485,15 @@
       "title": "Geometry Dash (Web Dashers)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://goofyahhbro69420.github.io/COD-ZOMBIES/": {
+      "url": "https://goofyahhbro69420.github.io/COD-ZOMBIES/",
+      "checkedAt": "2026-12-27T00:54:45.613Z",
+      "httpStatus": 200,
+      "finalUrl": "https://goofyahhbro69420.github.io/COD-ZOMBIES/",
+      "title": "Kino der Toten (GoofyAhhBro69420 mirror)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

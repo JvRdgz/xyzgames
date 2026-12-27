@@ -972,6 +972,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Kino der Toten (GoofyAhhBro69420 mirror)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/Laupetin/OpenAssetTools",
+      "editorialRank": 131,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-27",
+      "destinations": [
+        {
+          "url": "https://goofyahhbro69420.github.io/COD-ZOMBIES/",
+          "source": "https://github.com/GoofyAhhBro69420/COD-ZOMBIES/actions/runs/36649937070",
+          "edition": "Call of Duty: Black Ops (2010 PC edition) — Kino der Toten solo survival browser reconstruction (fan-made adaptation)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
