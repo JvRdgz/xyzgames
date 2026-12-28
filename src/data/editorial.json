@@ -1311,6 +1311,18 @@
         "OpenMW in the Browser",
         "Virtastic OpenTES3"
       ]
+    },
+    "Lethal Company": {
+      "id": "g135",
+      "slug": "lethal-company",
+      "genre": "action",
+      "aliases": [
+        "Lethal Company Browser",
+        "Lethal Company Web",
+        "Lethal Company WASM",
+        "Lethal Company wasm.rip",
+        "Lethal Company crax port"
+      ]
     }
   }
 }

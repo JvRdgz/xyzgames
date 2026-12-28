@@ -1029,6 +1029,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Lethal Company",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://store.steampowered.com/app/1966720/Lethal_Company/",
+      "editorialRank": 134,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-28",
+      "destinations": [
+        {
+          "url": "https://wasm.rip/files/lethal/index.html",
+          "source": "https://raw.githubusercontent.com/wasm-rip/wasmrip/main/games.json",
+          "edition": "Third-party WebAssembly browser adaptation by crax (hosted on wasm.rip)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
