@@ -1323,6 +1323,17 @@
         "Lethal Company wasm.rip",
         "Lethal Company crax port"
       ]
+    },
+    "The Man From the Window 2": {
+      "id": "g136",
+      "slug": "the-man-from-the-window-2",
+      "genre": "adventure",
+      "aliases": [
+        "The Man From The Window 2",
+        "Man From the Window 2",
+        "MFDW2",
+        "MFTW2"
+      ]
     }
   }
 }

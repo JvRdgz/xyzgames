@@ -1048,6 +1048,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "The Man From the Window 2",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://zed-technician.itch.io/the-man-from-the-window-2",
+      "editorialRank": 135,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-29",
+      "destinations": [
+        {
+          "url": "https://wasm.rip/files/MFDW2/index.html",
+          "source": "https://raw.githubusercontent.com/wasm-rip/wasmrip/main/games.json",
+          "edition": "Unity browser port of the Windows PC game (ported by dude, hosted by wasm.rip)",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
