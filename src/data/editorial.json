@@ -1334,6 +1334,16 @@
         "MFDW2",
         "MFTW2"
       ]
+    },
+    "Heaven for Death": {
+      "id": "g137",
+      "slug": "heaven-for-death",
+      "genre": "rpg",
+      "aliases": [
+        "Heaven For Death",
+        "HeavenForDeath",
+        "heavenfordeath"
+      ]
     }
   }
 }

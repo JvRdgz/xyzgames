@@ -1530,6 +1530,15 @@
       "title": "The Man From the Window 2",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://ymdryo.github.io/heavenfordeath/": {
+      "url": "https://ymdryo.github.io/heavenfordeath/",
+      "checkedAt": "2026-12-29T05:52:05.493Z",
+      "httpStatus": 200,
+      "finalUrl": "https://ymdryo.github.io/heavenfordeath/",
+      "title": "Heaven for Death",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

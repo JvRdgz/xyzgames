@@ -1067,6 +1067,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Heaven for Death",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://yiminghack.itch.io/heaven-for-death",
+      "editorialRank": 136,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-29",
+      "destinations": [
+        {
+          "url": "https://ymdryo.github.io/heavenfordeath/",
+          "source": "https://github.com/YmdRyo/heavenfordeath",
+          "edition": "Unofficial seven-language HTML5 browser port of the Windows RPG Maker MV fan game",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
