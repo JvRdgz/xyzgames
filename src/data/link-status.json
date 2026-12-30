@@ -1548,6 +1548,15 @@
       "title": "Hexen II (Hexenwail)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://rgc.zone/ports/minidayz/index.html": {
+      "url": "https://rgc.zone/ports/minidayz/index.html",
+      "checkedAt": "2026-12-30T06:52:55.664Z",
+      "httpStatus": 200,
+      "finalUrl": "https://rgc.zone/ports/minidayz/index.html",
+      "title": "Mini DayZ",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

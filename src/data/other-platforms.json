@@ -1105,6 +1105,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Mini DayZ",
+      "platforms": [
+        "Otras"
+      ],
+      "platformSource": "https://github.com/NextDev65/MiniDayZ",
+      "editorialRank": 138,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-30",
+      "destinations": [
+        {
+          "url": "https://rgc.zone/ports/minidayz/index.html",
+          "source": "https://rgc.zone/news.html?p=2740",
+          "edition": "Browser port (Classic and Plus mod)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

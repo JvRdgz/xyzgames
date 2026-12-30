@@ -1356,6 +1356,17 @@
         "Hexen II Demo",
         "Hexen II Browser"
       ]
+    },
+    "Mini DayZ": {
+      "id": "g139",
+      "slug": "mini-dayz",
+      "genre": "action",
+      "aliases": [
+        "MiniDayZ",
+        "Mini DayZ Classic",
+        "Mini DayZ Plus",
+        "MiniDayZ Plus"
+      ]
     }
   }
 }
