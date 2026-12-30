@@ -1344,6 +1344,18 @@
         "HeavenForDeath",
         "heavenfordeath"
       ]
+    },
+    "Hexen II (Hexenwail)": {
+      "id": "g138",
+      "slug": "hexen-ii-hexenwail",
+      "genre": "shooter",
+      "aliases": [
+        "Hexen II",
+        "Hexen 2",
+        "Hexenwail",
+        "Hexen II Demo",
+        "Hexen II Browser"
+      ]
     }
   }
 }

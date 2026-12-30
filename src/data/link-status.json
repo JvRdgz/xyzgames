@@ -1539,6 +1539,15 @@
       "title": "Heaven for Death",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://hexenwail.github.io/hexenwail/": {
+      "url": "https://hexenwail.github.io/hexenwail/",
+      "checkedAt": "2026-12-30T00:24:55.608Z",
+      "httpStatus": 200,
+      "finalUrl": "https://hexenwail.github.io/hexenwail/",
+      "title": "Hexen II (Hexenwail)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

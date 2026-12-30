@@ -1086,6 +1086,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Hexen II (Hexenwail)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://www.ravensoftware.com/our-games",
+      "editorialRank": 137,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2026-12-30",
+      "destinations": [
+        {
+          "url": "https://hexenwail.github.io/hexenwail/",
+          "source": "https://github.com/hexenwail/hexenwail",
+          "edition": "Browser build of the Hexenwail source port running Raven Software's free November 1997 three-level Hexen II demo (demo1–demo3)",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
