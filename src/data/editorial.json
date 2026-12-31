@@ -1367,6 +1367,16 @@
         "Mini DayZ Plus",
         "MiniDayZ Plus"
       ]
+    },
+    "Invasiones": {
+      "id": "g140",
+      "slug": "invasiones",
+      "genre": "action",
+      "aliases": [
+        "Invasiones Web",
+        "Invasiones — Web Port",
+        "invasiones-web"
+      ]
     }
   }
 }

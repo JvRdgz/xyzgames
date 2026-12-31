@@ -1557,6 +1557,15 @@
       "title": "Mini DayZ",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://luciavmf.github.io/invasiones-web/": {
+      "url": "https://luciavmf.github.io/invasiones-web/",
+      "checkedAt": "2026-12-31T05:52:15.507Z",
+      "httpStatus": 200,
+      "finalUrl": "https://luciavmf.github.io/invasiones-web/",
+      "title": "Invasiones",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
