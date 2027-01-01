@@ -1593,6 +1593,15 @@
       "title": "NHL '94",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://playnolf.com/": {
+      "url": "https://playnolf.com/",
+      "checkedAt": "2027-01-01T04:22:05.548Z",
+      "httpStatus": 200,
+      "finalUrl": "https://playnolf.com/",
+      "title": "No One Lives Forever",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

@@ -1413,6 +1413,18 @@
         "King of 94",
         "King of 94 Online Arena"
       ]
+    },
+    "No One Lives Forever": {
+      "id": "g144",
+      "slug": "no-one-lives-forever",
+      "genre": "shooter",
+      "aliases": [
+        "NOLF",
+        "The Operative: No One Lives Forever",
+        "No One Lives Forever GOTY",
+        "No One Lives Forever Game of the Year Edition",
+        "PlayNOLF"
+      ]
     }
   }
 }

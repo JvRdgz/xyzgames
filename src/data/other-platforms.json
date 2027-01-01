@@ -1200,6 +1200,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "No One Lives Forever",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://playnolf.com/nolf1/making-of/",
+      "editorialRank": 143,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2027-01-01",
+      "destinations": [
+        {
+          "url": "https://playnolf.com/",
+          "source": "https://playnolf.com/nolf1/making-of/",
+          "edition": "Browser adaptation of the Game of the Year Edition v1.004 (Windows PC), with additional PS2 chapters",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
