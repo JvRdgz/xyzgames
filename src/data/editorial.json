@@ -1377,6 +1377,19 @@
         "Invasiones — Web Port",
         "invasiones-web"
       ]
+    },
+    "NetQuake.io": {
+      "id": "g141",
+      "slug": "netquake-io",
+      "genre": "shooter",
+      "aliases": [
+        "NetQuake",
+        "NetQuake io",
+        "Quake",
+        "Quake Shareware",
+        "Quake Episode 1",
+        "Quake Browser"
+      ]
     }
   }
 }

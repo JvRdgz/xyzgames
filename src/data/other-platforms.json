@@ -1143,6 +1143,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "NetQuake.io",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://github.com/id-Software/Quake",
+      "editorialRank": 140,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2027-01-01",
+      "destinations": [
+        {
+          "url": "https://www.netquake.io/",
+          "source": "https://gitlab.com/joe.lukacovic/netquake.io/-/raw/master/README.md",
+          "edition": "Quake shareware Episode 1 — NetQuake.io WebGL browser port (GLQuake-derived)",
+          "variant": "demo",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

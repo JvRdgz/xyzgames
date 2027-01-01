@@ -1566,6 +1566,15 @@
       "title": "Invasiones",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://www.netquake.io/": {
+      "url": "https://www.netquake.io/",
+      "checkedAt": "2027-01-01T02:52:15.619Z",
+      "httpStatus": 200,
+      "finalUrl": "https://www.netquake.io/",
+      "title": "NetQuake.io",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
