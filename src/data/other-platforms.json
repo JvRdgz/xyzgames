@@ -1181,6 +1181,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "NHL '94",
+      "platforms": [
+        "Otras"
+      ],
+      "platformSource": "https://kingof94.web.app/",
+      "editorialRank": 142,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2027-01-01",
+      "destinations": [
+        {
+          "url": "https://kingof94.web.app/",
+          "source": "https://kingof94.web.app/",
+          "edition": "King of 94 Online Arena — Genesis '94 Online Edition (browser adaptation, guest single-player vs. original CPU)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

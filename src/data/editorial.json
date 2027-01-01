@@ -1401,6 +1401,18 @@
         "Play Neverball",
         "Neverball Online"
       ]
+    },
+    "NHL '94": {
+      "id": "g143",
+      "slug": "nhl-94",
+      "genre": "sports",
+      "aliases": [
+        "NHL 94",
+        "NHL Hockey '94",
+        "NHL '94 Online",
+        "King of 94",
+        "King of 94 Online Arena"
+      ]
     }
   }
 }

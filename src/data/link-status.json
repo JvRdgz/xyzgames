@@ -1584,6 +1584,15 @@
       "title": "Neverball",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://kingof94.web.app/": {
+      "url": "https://kingof94.web.app/",
+      "checkedAt": "2027-01-01T03:51:45.504Z",
+      "httpStatus": 200,
+      "finalUrl": "https://kingof94.web.app/",
+      "title": "NHL '94",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
