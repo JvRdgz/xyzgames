@@ -1162,6 +1162,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Neverball",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://neverball.org/",
+      "editorialRank": 141,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2027-01-01",
+      "destinations": [
+        {
+          "url": "https://play.neverball.org/",
+          "source": "https://neverball.org/blog/play-neverball-in-your-browser",
+          "edition": "Official Neverball browser edition (web version of the open-source PC game)",
+          "variant": "original",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }

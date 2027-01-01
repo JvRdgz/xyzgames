@@ -1390,6 +1390,17 @@
         "Quake Episode 1",
         "Quake Browser"
       ]
+    },
+    "Neverball": {
+      "id": "g142",
+      "slug": "neverball",
+      "genre": "platformer",
+      "aliases": [
+        "Neverball Web",
+        "Neverball Browser Edition",
+        "Play Neverball",
+        "Neverball Online"
+      ]
     }
   }
 }

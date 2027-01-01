@@ -1575,6 +1575,15 @@
       "title": "NetQuake.io",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://play.neverball.org/": {
+      "url": "https://play.neverball.org/",
+      "checkedAt": "2027-01-01T03:22:01.099Z",
+      "httpStatus": 200,
+      "finalUrl": "https://play.neverball.org/",
+      "title": "Neverball",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }
