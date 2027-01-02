@@ -1602,6 +1602,15 @@
       "title": "No One Lives Forever",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://wasmarcade.com/minecraft": {
+      "url": "https://wasmarcade.com/minecraft",
+      "checkedAt": "2027-01-02T02:21:55.662Z",
+      "httpStatus": 200,
+      "finalUrl": "https://wasmarcade.com/minecraft",
+      "title": "Minecraft 1.8.8 (EaglercraftX)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

@@ -1157,6 +1157,12 @@
       "title": "No One Lives Forever",
       "reason": "no-specific-pd-logo",
       "detail": "La automatización social investiga el material gráfico con procedencia registrada."
+    },
+    "g145": {
+      "status": "pending",
+      "title": "Minecraft 1.8.8 (EaglercraftX)",
+      "reason": "no-specific-pd-logo",
+      "detail": "La automatización social investiga el material gráfico con procedencia registrada."
     }
   }
 }

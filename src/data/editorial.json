@@ -1425,6 +1425,21 @@
         "No One Lives Forever Game of the Year Edition",
         "PlayNOLF"
       ]
+    },
+    "Minecraft 1.8.8 (EaglercraftX)": {
+      "id": "g145",
+      "slug": "minecraft-1-8-8-eaglercraftx",
+      "genre": "sandbox",
+      "aliases": [
+        "EaglercraftX",
+        "EaglercraftX 1.8",
+        "Eaglercraft",
+        "Eaglercraft 1.8.8",
+        "Minecraft 1.8.8",
+        "Minecraft Java Edition 1.8.8",
+        "Minecraft Browser Edition",
+        "Minecraft WASM"
+      ]
     }
   }
 }

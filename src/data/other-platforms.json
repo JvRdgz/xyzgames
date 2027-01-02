@@ -1219,6 +1219,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Minecraft 1.8.8 (EaglercraftX)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://wasmarcade.com/minecraft",
+      "editorialRank": 144,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2027-01-02",
+      "destinations": [
+        {
+          "url": "https://wasmarcade.com/minecraft",
+          "source": "https://wasmarcade.com/minecraft",
+          "edition": "EaglercraftX WebAssembly community browser port of Minecraft Java Edition 1.8.8 (single-player)",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
