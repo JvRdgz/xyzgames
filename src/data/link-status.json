@@ -1611,6 +1611,15 @@
       "title": "Minecraft 1.8.8 (EaglercraftX)",
       "outcome": "ok",
       "detail": "Página accesible por HTTPS. Partida no probada."
+    },
+    "https://dos.zone/hexen-2-fteqw/": {
+      "url": "https://dos.zone/hexen-2-fteqw/",
+      "checkedAt": "2027-01-02T03:51:55.900Z",
+      "httpStatus": 200,
+      "finalUrl": "https://dos.zone/hexen-2-fteqw/",
+      "title": "Hexen II (FTEQW)",
+      "outcome": "ok",
+      "detail": "Página accesible por HTTPS. Partida no probada."
     }
   }
 }

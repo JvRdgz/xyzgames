@@ -1440,6 +1440,18 @@
         "Minecraft Browser Edition",
         "Minecraft WASM"
       ]
+    },
+    "Hexen II (FTEQW)": {
+      "id": "g146",
+      "slug": "hexen-ii-fteqw",
+      "genre": "shooter",
+      "aliases": [
+        "Hexen II",
+        "Hexen 2",
+        "Hexen II FTEQW",
+        "Hexen 2 FTEQW",
+        "Hexen II browser"
+      ]
     }
   }
 }

@@ -1238,6 +1238,25 @@
           "browserPlatform": "Web"
         }
       ]
+    },
+    {
+      "title": "Hexen II (FTEQW)",
+      "platforms": [
+        "PC"
+      ],
+      "platformSource": "https://dos.zone/hexen-2-fteqw/",
+      "editorialRank": 145,
+      "rankReason": "Incorporación automática verificada; añadida al final del catálogo existente.",
+      "reviewDate": "2027-01-02",
+      "destinations": [
+        {
+          "url": "https://dos.zone/hexen-2-fteqw/",
+          "source": "https://dos.zone/hexen-2-fteqw/",
+          "edition": "FTEQW engine browser port (PC), hosted by DOS Zone",
+          "variant": "adaptation",
+          "browserPlatform": "Web"
+        }
+      ]
     }
   ]
 }
